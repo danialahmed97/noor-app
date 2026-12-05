@@ -18,9 +18,9 @@ const STATE_DIR = path.join(ROOT_DIR, 'state');
 
 const ANTHROPIC_API_URL = 'https://api.anthropic.com/v1/messages';
 const ANTHROPIC_VERSION = '2023-06-01';
-const MODEL = 'claude-sonnet-4-5';
+const MODEL = 'claude-sonnet-5-5';
 const GENERATION_MAX_TOKENS = 16000;
-const THEME_MAX_TOKENS = 1024;
+const THEME_MAX_TOKENS = 4096; // room for adaptive thinking (on by default in current models)
 
 const CARDS_PER_BATCH = 15;
 const MIN_VALID_CARDS = 10;
@@ -210,6 +210,9 @@ async function callAnthropic({ apiKey, system, messages, maxTokens }) {
   const data = await response.json();
   if (!Array.isArray(data.content)) {
     throw new Error(`Unexpected Anthropic API response shape: ${JSON.stringify(data)}`);
+  }
+  if (data.stop_reason === 'max_tokens' || data.stop_reason === 'refusal') {
+    throw new Error(`Anthropic API stopped early (stop_reason: ${data.stop_reason})`);
   }
 
   return data.content.map((block) => (block.type === 'text' ? block.text : '')).join('');
