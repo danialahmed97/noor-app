@@ -19,8 +19,8 @@ const STATE_DIR = path.join(ROOT_DIR, 'state');
 const ANTHROPIC_API_URL = 'https://api.anthropic.com/v1/messages';
 const ANTHROPIC_VERSION = '2023-06-01';
 const MODEL = 'claude-sonnet-5-5';
-const GENERATION_MAX_TOKENS = 16000;
-const THEME_MAX_TOKENS = 4096; // room for adaptive thinking (on by default in current models)
+const GENERATION_MAX_TOKENS = 24000;
+const THEME_MAX_TOKENS = 2048;
 
 const CARDS_PER_BATCH = 15;
 const MIN_VALID_CARDS = 10;
@@ -197,6 +197,9 @@ async function callAnthropic({ apiKey, system, messages, maxTokens }) {
     body: JSON.stringify({
       model: MODEL,
       max_tokens: maxTokens,
+      // Sonnet 5.5 thinks by default and the thinking counts toward max_tokens.
+      // between_tools turns extended thinking off (same as Sonnet 4.5 behaviour).
+      thinking: { type: 'between_tools' },
       system,
       messages,
     }),
