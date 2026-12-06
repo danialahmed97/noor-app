@@ -1148,17 +1148,6 @@ export const content = [
     tag: "Companionship",
   },
 
-  {
-    id: "hadith_abu_dawud_4903b",
-    category: "Hadith",
-    arabic: "إِيَّاكُمْ وَالْحَسَدَ فَإِنَّ الْحَسَدَ يَأْكُلُ الْحَسَنَاتِ كَمَا تَأْكُلُ النَّارُ الْحَطَبَ",
-    transliteration: null,
-    translation: "\"Beware of envy, for envy devours good deeds just as fire devours wood.\"",
-    explanation: "Hasad does not harm the envied person — it destroys the one who carries it, consuming their good deeds from the inside. Wishing for another's blessing to be removed is a spiritual cancer. The antidote is gratitude for your own blessings and du'a for others.",
-    source: "Sunan Abu Dawud • 4903",
-    sourceType: "Hadith",
-    tag: "Envy",
-  },
 
   {
     id: "hadith_tirmidhi_2380",
@@ -1196,17 +1185,6 @@ export const content = [
     tag: "Charity",
   },
 
-  {
-    id: "hadith_nasai_3104",
-    category: "Hadith",
-    arabic: "الْجَنَّةُ تَحْتَ أَقْدَامِ الأُمَّهَاتِ",
-    transliteration: null,
-    translation: "\"Paradise lies under the feet of mothers.\"",
-    explanation: "The path to Jannah runs through your mother. Her satisfaction, her du'a, her contentment with you — these are gateways to the divine. The companion who asked who deserves the most companionship was told: your mother, three times, then your father.",
-    source: "Sunan an-Nasai • 3104",
-    sourceType: "Hadith",
-    tag: "Mothers",
-  },
 
   {
     id: "hadith_bukhari_6464",
@@ -1227,7 +1205,7 @@ export const content = [
     transliteration: null,
     translation: "\"It is not permissible for a Muslim to shun his brother for more than three nights.\"",
     explanation: "Conflict is inevitable. The Prophet sets a maximum of three nights for estrangement. After that, the better person is the one who initiates reconciliation. Prolonged grudges are not just socially harmful — they are spiritually prohibited.",
-    source: "Sahih al-Bukhari • 6065",
+    source: "Sahih al-Bukhari • 6076",
     sourceType: "Hadith",
     tag: "Reconciliation",
   },
@@ -1359,7 +1337,7 @@ export const content = [
     transliteration: null,
     translation: "\"Do not envy, do not outbid dishonestly, do not hate — be brothers, O servants of Allah.\"",
     explanation: "Three diseases that tear communities apart and one cure: brotherhood. Brotherhood is not a feeling — it is a daily choice to protect not undermine, to love not envy, to build together instead of competing destructively.",
-    source: "Sahih Muslim • 2559",
+    source: "Sahih al-Bukhari • 6066",
     sourceType: "Hadith",
     tag: "Community",
   },
@@ -1383,7 +1361,7 @@ export const content = [
     transliteration: null,
     translation: "\"When one of you goes to bed, let him dust off his bed.\"",
     explanation: "A simple Sunnah that encodes mindfulness and trust in Allah before sleep. The full hadith continues: say Bismillah, lie on your right side, and recite the du'a of sleep. The Prophet turned even the act of sleeping into a spiritual practice.",
-    source: "Sahih al-Bukhari • 6311",
+    source: "Sahih Muslim • 2714",
     sourceType: "Hadith",
     tag: "Sunnah of Sleep",
   },
@@ -1683,7 +1661,7 @@ export const content = [
     transliteration: "Allāhumma bismika amūtu wa aḥyā",
     translation: "\"O Allah, in Your name I die and I live.\"",
     explanation: "The dua before sleep — because sleep is a minor death. Every night you surrender consciousness to Allah, and every morning He returns it as a gift. Going to sleep with this dua is both a reminder of mortality and a daily act of surrender. The Prophet said this right before sleeping every night.",
-    source: "Sahih al-Bukhari • 6312",
+    source: "Sahih al-Bukhari • 6324",
     sourceType: "Dua",
     tag: "Before Sleep",
   },
@@ -1779,7 +1757,7 @@ export const content = [
     transliteration: "Allāhumma innī as'alukal-jannata wa aʿūdhu bika minan-nār",
     translation: "\"O Allah, I ask You for Paradise and I seek refuge in You from the Fire.\"",
     explanation: "The most direct dua. The Prophet said whoever asks Allah for Jannah three times, Jannah itself says: O Allah, admit him. And whoever seeks refuge from the Fire three times, the Fire says: O Allah, protect him. Do not overthink dua — ask directly and clearly for what you want most.",
-    source: "Jami at-Tirmidhi • 2572",
+    source: "Sunan Abu Dawud • #792 • Jami at-Tirmidhi • #2572",
     sourceType: "Dua",
     tag: "Jannah",
   },
@@ -1808,17 +1786,6 @@ export const content = [
     tag: "Zuhd",
   },
 
-  {
-    id: "dua_four_names",
-    category: "Dua",
-    arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ",
-    transliteration: "Allāhumma innī as'alukal-ʿafwa wal-ʿāfiyata fid-dunyā wal-ākhirah",
-    translation: "\"O Allah, I ask You for pardon and wellbeing in this world and the next.\"",
-    explanation: "Abbas (RA) asked the Prophet: teach me something to ask Allah. The Prophet said ask for afiyah — wellbeing, safety, protection from all harm. Then he said: nothing better has been given to a person after certainty of faith than afiyah. It covers health, safety, forgiveness, ease, protection — everything.",
-    source: "Sunan Ibn Majah • 3851",
-    sourceType: "Dua",
-    tag: "Wellbeing",
-  },
 
   {
     id: "dua_laylatul_qadr",
@@ -2372,17 +2339,6 @@ export const content = [
     tag: "Quran",
   },
 
-  {
-    id: "hadith_muslim_746",
-    category: "Hadith",
-    arabic: "أَفْضَلُ الصَّلَوَاتِ صَلَاةُ الْفَجْرِ يَوْمَ الْجُمُعَةِ فِي جَمَاعَةٍ",
-    transliteration: null,
-    translation: "\"The best of prayers is Fajr on Friday in congregation.\"",
-    explanation: "Fajr is already the most virtuous daily prayer — the one the hypocrites found heaviest. Friday is the best day of the week. Congregation multiplies reward 27 times. The intersection of all three is the single most rewarded prayer in the week. Those who make Fajr on Friday in the masjid are achieving something extraordinary.",
-    source: "Sahih Muslim • 1521",
-    sourceType: "Hadith",
-    tag: "Fajr",
-  },
 
   {
     id: "hadith_bukhari_3186",
@@ -2540,17 +2496,6 @@ export const content = [
     tag: "Time",
   },
 
-  {
-    id: "hadith_bukhari_3274",
-    category: "Hadith",
-    arabic: "إِذَا دَخَلَ أَحَدُكُمُ الْمَنْزِلَ فَلْيَقُلِ اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ الْمَوْلَجِ وَخَيْرَ الْمَخْرَجِ",
-    transliteration: null,
-    translation: "\"When one of you enters his home, let him say: O Allah, I ask You for the best of entry and the best of exit.\"",
-    explanation: "The home is not a secular space in Islam. Entering with Bismillah and du'a transforms the house from a physical shelter into a space of divine protection. The Prophet ﷺ described how Shaytan is blocked from entering a home where Allah is remembered upon entry and at meals.",
-    source: "Sunan Abu Dawud • 5096",
-    sourceType: "Hadith",
-    tag: "Home",
-  },
 
   {
     id: "hadith_bukhari_6137",
@@ -2619,7 +2564,7 @@ export const content = [
     transliteration: null,
     translation: "\"Seventy thousand of my ummah will enter Jannah without reckoning.\"",
     explanation: "The companions asked who they are. The Prophet ﷺ described them as those who do not seek ruqyah, do not use omens, do not brand themselves, and trust completely in their Lord. Complete tawakkul — not seeking every worldly means obsessively while neglecting the spiritual — is the mark of those who bypass the reckoning entirely.",
-    source: "Sahih al-Bukhari • 6541",
+    source: "Sahih al-Bukhari • 5705",
     sourceType: "Hadith",
     tag: "Jannah",
   },
@@ -3183,7 +3128,7 @@ export const content = [
     transliteration: "Allāhumma bismika amūtu wa aḥyā",
     translation: "\"O Allah, in Your name I die and I live.\"",
     explanation: "Before sleep, the Prophet ﷺ would say this, acknowledging that sleep is a small death and waking is a resurrection. Pair this with seeking forgiveness before bed — end each day with a clean slate. Sleep as though you might not wake; wake as though you've been given a second chance. Every night is a chance to wipe the record and start fresh tomorrow.",
-    source: "Sahih al-Bukhari • Book of Du'a • #6312",
+    source: "Sahih al-Bukhari • Book of Du'a • #6324",
     sourceType: "Dua",
     tag: "Night",
   },
@@ -3392,17 +3337,6 @@ export const content = [
     tag: "Gratitude",
   },
 
-  {
-    id: "dua_gratitude_morningevening",
-    category: "Dua",
-    arabic: "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",
-    transliteration: "Allāhumma mā aṣbaḥa bī min niʿmatin aw bi-aḥadin min khalqika fa-minka waḥdaka lā sharīka laka fa-laka l-ḥamdu wa laka sh-shukr",
-    translation: "\"O Allah, whatever blessing has come upon me or upon any of Your creation this morning is from You alone, without partner. So to You is all praise and all thanks.\"",
-    explanation: "Recite this each morning to acknowledge that every breath, every ability, every moment of peace comes from Allah alone. This du'a trains your heart to recognize the Source of all good. Gratitude begins by naming the Giver — and all gifts trace back to Him.",
-    source: "Sunan Abu Dawud • Du'a • #5073",
-    sourceType: "Dua",
-    tag: "Morning",
-  },
 
   {
     id: "story_prophet_dawud_gratitude",
@@ -3920,17 +3854,6 @@ export const content = [
     tag: "Accountability",
   },
 
-  {
-    id: "dua_judgment_shade",
-    category: "Dua",
-    arabic: "اللَّهُمَّ أَظِلَّنِي تَحْتَ ظِلِّ عَرْشِكَ يَوْمَ لَا ظِلَّ إِلَّا ظِلُّكَ",
-    transliteration: "Allāhumma aẓillanī taḥta ẓilli ʿarshika yawma lā ẓilla illā ẓilluk",
-    translation: "\"O Allah, shade me under the shade of Your Throne on the Day when there is no shade except Yours.\"",
-    explanation: "On the Day of Judgment, the sun will be brought close and people will drown in their own sweat. But seven categories of people will be shaded under Allah's Throne: the just leader, the youth raised in worship, the one whose heart is attached to the masjid, those who love for Allah's sake, the one who resists temptation, the one who gives in secret, and the one who remembers Allah in solitude. This du'a asks Allah to grant us that mercy. Pair it with action — live in a way that qualifies you for that shade.",
-    source: "Sahih Bukhari • Book of Adhan • Hadith #660",
-    sourceType: "Dua",
-    tag: "Judgment Day",
-  },
 
   {
     id: "story_man_card_good_deeds",
@@ -4112,17 +4035,6 @@ export const content = [
     tag: "Quran",
   },
 
-  {
-    id: "dua_forgiveness_parents_mercy",
-    category: "Dua",
-    arabic: "رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
-    transliteration: "Rabbi-ghfir lī wa li-wālidayya warḥamhumā kamā rabbayānī ṣaghīrā",
-    translation: "\"My Lord, forgive me and my parents, and have mercy upon them as they raised me when I was small.\"",
-    explanation: "This du'a honors the mercy your parents showed you as a helpless child. Ask Allah to cover their sins and grant them His infinite mercy. Even if they have passed away, your du'a still reaches them and benefits them in the Hereafter. The best thing you can give your parents is consistent, sincere supplication.",
-    source: "Surah Al-Isra • 17:24",
-    sourceType: "Dua",
-    tag: "Parents",
-  },
 
   {
     id: "ayah_40_7",
@@ -5043,7 +4955,7 @@ export const content = [
     transliteration: "Allāhumma bi-ʿilmikal-ghaybi wa qudratika ʿalal-khalqi aḥyinī mā ʿalimtal-ḥayāta khayran lī wa tawaffanī idhā ʿalimtal-wafāta khayran lī",
     translation: "\"O Allah, by Your knowledge of the unseen and Your power over creation, keep me alive as long as life is better for me, and cause me to die when death is better for me.\"",
     explanation: "This du'a acknowledges Allah's perfect knowledge of your life and death. You are asking Him to take you at the best time — when your iman is strongest, your deeds are purest, your ending is most pleasing to Him. It is a du'a of surrender and wisdom. Death is not something to fear when you trust Allah's timing. Recite this often, especially at night, and prepare for the Day you will meet Him.",
-    source: "Sunan an-Nasa'i • Book of Seeking Refuge • #5459",
+    source: "Sunan an-Nasa'i • #1305",
     sourceType: "Dua",
     tag: "Good End",
   },
@@ -5300,17 +5212,6 @@ export const content = [
     tag: "Shukr",
   },
 
-  {
-    id: "dua_gratitude_morning_evening",
-    category: "Dua",
-    arabic: "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",
-    transliteration: "Allāhumma mā aṣbaḥa bī min niʿmatin faminka waḥdaka lā sharīka laka falaka-l-ḥamdu wa laka-sh-shukr",
-    translation: "\"O Allah, whatever blessing I have this morning is from You alone, with no partner. All praise and gratitude belong to You.\"",
-    explanation: "Recite this every morning to reset your perspective. Your health, your family, your food, your safety — none of it is self-made. This du'a trains you to see every blessing as a gift, not an entitlement. Say it sincerely and watch ingratitude fade.",
-    source: "Sunan Abu Dawud • Du'a • #5073",
-    sourceType: "Dua",
-    tag: "Morning",
-  },
 
   {
     id: "story_shukr_sulayman_throne_sheba",
@@ -5744,17 +5645,6 @@ export const content = [
     tag: "Eating",
   },
 
-  {
-    id: "dua_sunnah_entering_home",
-    category: "Dua",
-    arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ الْمَوْلِجِ وَخَيْرَ الْمَخْرَجِ بِسْمِ اللَّهِ وَلَجْنَا وَبِسْمِ اللَّهِ خَرَجْنَا وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا",
-    transliteration: "Allāhumma innī as'aluka khayra-l-mūlaji wa khayra-l-makhraji, bismillāhi walajnā wa bismillāhi kharajnā wa ʿalallāhi rabbinā tawakkalnā",
-    translation: "\"O Allah, I ask You for the best entering and the best exiting. In the name of Allah we enter, in the name of Allah we leave, and upon Allah our Lord we rely.\"",
-    explanation: "The Prophet ﷺ would say this when entering his home. Your home is supposed to be a place of peace, barakah, and protection. This du'a invites Allah's presence into your household and keeps harm away. When you enter with His name and leave with His name, Shaytan cannot dwell there. It takes five seconds — but the spiritual protection lasts all day.",
-    source: "Sunan Abi Dawud • Book of Manners • #5096",
-    sourceType: "Dua",
-    tag: "Home",
-  },
 
   {
     id: "dua_sunnah_leaving_home",
@@ -6140,17 +6030,6 @@ export const content = [
     tag: "Fear",
   },
 
-  {
-    id: "dua_shade_throne",
-    category: "Dua",
-    arabic: "اللَّهُمَّ أَظِلَّنِي تَحْتَ ظِلِّ عَرْشِكَ يَوْمَ لَا ظِلَّ إِلَّا ظِلُّكَ",
-    transliteration: "Allāhumma aẓillanī taḥta ẓilli ʿarshika yawma lā ẓilla illā ẓilluk",
-    translation: "\"O Allah, shade me under the shade of Your Throne on the Day when there is no shade except Yours.\"",
-    explanation: "On the Day of Judgment, the sun will be brought within a mile of people's heads. There will be no escape from its scorching heat except for those Allah grants His shade. The Prophet ﷺ described seven types of people who will receive this honor: a just ruler, a youth raised in worship, a man whose heart is attached to the mosque, two who love each other for Allah's sake, a man who resists temptation for Allah, one who gives charity in secret, and one who remembers Allah alone and weeps. Strive to be among them.",
-    source: "Sahih al-Bukhari • Book of Adhan • #660",
-    sourceType: "Dua",
-    tag: "Shade",
-  },
 
   {
     id: "story_earth_replaced",
@@ -6255,7 +6134,7 @@ export const content = [
     transliteration: "Man lam yashkurin-nāsa lam yashkurillāh",
     translation: "\"Whoever does not thank people has not thanked Allah.\"",
     explanation: "Gratitude to Allah must be reflected in gratitude to His creation. If you ignore the person who helped you, served you, or showed you kindness, you're missing the point of shukr. Thank your parents, your spouse, your teacher, the stranger who held the door. Acknowledging people's goodness trains your heart to acknowledge Allah's goodness. Gratitude is a muscle — the more you practice it with people, the stronger it grows toward Allah.",
-    source: "Sunan al-Tirmidhi • #1954 • Graded Sahih",
+    source: "Jami at-Tirmidhi • #1955",
     sourceType: "Hadith",
     tag: "Shukr",
   },
@@ -6404,17 +6283,6 @@ export const content = [
     tag: "Sincerity",
   },
 
-  {
-    id: "dua_refuge_from_riya",
-    category: "Dua",
-    arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الرِّيَاءِ وَالسُّمْعَةِ",
-    transliteration: "Allāhumma innī aʿūdhu bika mina-rriyāʾi wa-ssamʿah",
-    translation: "\"O Allah, I seek refuge in You from showing off and seeking fame.\"",
-    explanation: "Riya (showing off) and sum'ah (seeking reputation) are hidden diseases of the heart that destroy sincerity. This du'a is a daily purification — say it in the morning, before acts of worship, or whenever you catch yourself caring too much about what people think. The cure for riya is awareness and constant self-correction.",
-    source: "Sunan Ibn Majah • Du'a • #3989",
-    sourceType: "Dua",
-    tag: "Heart",
-  },
 
   {
     id: "story_bilal_why_you_islamed",
@@ -6944,17 +6812,6 @@ export const content = [
     tag: "Signs",
   },
 
-  {
-    id: "dua_refuge_hellfire_comprehensive",
-    category: "Dua",
-    arabic: "اللَّهُمَّ أَجِرْنِي مِنَ النَّارِ",
-    transliteration: "Allāhumma ajirnī minan-nār",
-    translation: "\"O Allah, protect me from the Fire.\"",
-    explanation: "A short, urgent du'a the Prophet ﷺ taught us to repeat. Say it after every Fajr and Maghrib prayer — seven times. Allah promises: whoever says this will be granted protection from Hellfire. Don't underestimate the power of these small, repeated duas. Consistency is a shield.",
-    source: "Sunan Abu Dawud • Hadith #5079",
-    sourceType: "Dua",
-    tag: "Hellfire",
-  },
 
   {
     id: "story_dajjal_greatest_trial",
