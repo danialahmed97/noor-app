@@ -1,29 +1,30 @@
-## 🌙 Weekly card batch #25
+## 🌙 Weekly card batch #26
 
-**Theme:** The Day of Judgment: Signs and Preparation
+**Theme:** Gratitude (Shukr) in Ease and Hardship
 
-**Reasoning:** Hadith category is significantly underrepresented at 91 cards compared to others (Story: 183, Dua: 133, Ayah: 163). This theme naturally lends itself to rich Hadith content about the signs of the Last Day, descriptions of resurrection, and prophetic guidance on preparation. It also allows for powerful Quranic verses (Ayah) about accountability, duas for protection and forgiveness, and brief stories about the righteous who prepared for the Hereafter. The theme is spiritually impactful, encourages self-reflection, and hasn't been covered in recent batches.
+**Reasoning:** Hadith is the most under-represented category at 91 cards, while Story leads at 190. Gratitude is a theme rich in authentic hadith, such as the Prophet's prayer until his feet swelled and the believer whose affairs are all good, so the batch can grow Hadith content while still drawing on Ayat (Surah Ibrahim 14:7), Duas of thankfulness, and short stories like that of Sulayman (AS). It also doesn't overlap with the recent themes of Ikhlas, Prophetic character, Ruqyah and healing, or the Day of Judgment.
 
 **Stats:**
-- Total cards added: 14
-- Cards dropped (failed validation): 1
-- By category: Story: 7, Dua: 4, Ayah: 3
+- Total cards added: 15
+- Cards dropped (failed validation): 0
+- By category: Story: 7, Dua: 4, Ayah: 3, Hadith: 1
 
 **Card IDs added:**
-- story_judgment_sun_overhead
-- dua_refuge_signs_hour
-- ayah_75_1
-- story_man_first_questioned
-- dua_good_ending_husnul_khatimah
-- ayah_82_17_19
-- story_minor_signs_already_here
-- dua_refuge_hellfire_comprehensive
-- story_dajjal_greatest_trial
-- ayah_69_18_19
-- story_isa_descends_kills_dajjal
-- story_recording_angels_book
-- dua_increase_good_deeds
-- story_trumpet_israfil_blast
+- story_shukr_prophet_night_prayer_aisha
+- story_shukr_believer_affair_suhayb
+- story_shukr_fatimah_hardship_dhikr
+- story_shukr_three_gardens_owner
+- story_shukr_companion_seeing_less_fortunate
+- story_shukr_ayyub_grateful_in_illness
+- story_shukr_mughirah_swollen_feet_ibn_abbas
+- dua_shukr_sulayman_ants
+- dua_shukr_ibn_masud_blessing_praise
+- dua_shukr_assist_remembrance
+- dua_shukr_new_blessing_praise
+- ayah_2_152_shukr
+- ayah_34_13_shukr
+- ayah_2_172_shukr
+- hadith_muslim_2999_shukr
 
 **Review checklist:**
 - [ ] Spot-check 5 random cards for accuracy
