@@ -7041,18 +7041,6 @@ export const content = [
   },
 
   {
-    id: "story_shukr_believer_affair_suhayb",
-    category: "Story",
-    arabic: null,
-    transliteration: null,
-    translation: "The Believer's Affair Is All Good",
-    explanation: "Suhayb (RA) narrated that the Messenger of Allah ﷺ said something that reshapes how we view every moment of life. He marveled at the affair of the believer, saying that all of it is good, and this is true for no one except the believer. If ease comes to him, he is grateful, and that is good for him. If hardship touches him, he is patient, and that is good for him. Think about how rare this outlook is. Most people are thankful only when life is smooth, and shaken when it is not. The believer, however, has a standing offer from Allah: whatever state you are in, there is reward waiting. Gratitude in ease protects the heart from arrogance. Patience in hardship protects it from despair. Both lead back to Allah. This teaching frees us from the idea that only good days are blessed days. A hard day met with sabr is a day of reward, and an easy day met with shukr is a day of reward. There is no wasted moment for the one who turns to his Lord.",
-    source: "Sahih Muslim • Book of Zuhd • #2999",
-    sourceType: "Story",
-    tag: "Shukr",
-  },
-
-  {
     id: "story_shukr_fatimah_hardship_dhikr",
     category: "Story",
     arabic: null,
@@ -7089,18 +7077,6 @@ export const content = [
   },
 
   {
-    id: "story_shukr_ayyub_grateful_in_illness",
-    category: "Story",
-    arabic: null,
-    transliteration: null,
-    translation: "Ayyub's Gratitude Through Years of Illness",
-    explanation: "Prophet Ayyub (AS) was blessed with wealth, children, and health. Then Allah tested him by taking his wealth, his children, and afflicting him with a long and severe illness. Those around him slowly drifted away, until only a few remained loyal. Through all of it, Ayyub (AS) never complained against his Lord. He remembered the years of ease and thanked Allah for them, rather than only grieving the loss. When he finally called upon Allah, his words were humble: 'Indeed, adversity has touched me, and You are the most merciful of the merciful.' He did not accuse or demand. He simply described his state and relied on Allah's mercy. Allah answered him, restored his health, and gave him back his family and more. Ayyub (AS) teaches us that gratitude and hardship can live in the same heart. You can ache and still be thankful. You can ask Allah for relief and still praise Him for what you had. Such a heart is never truly empty, because it is always connected to its Lord.",
-    source: "Surah Al-Anbiya • 21:83–84; Surah Sad • 38:41–44",
-    sourceType: "Story",
-    tag: "Patience",
-  },
-
-  {
     id: "story_shukr_mughirah_swollen_feet_ibn_abbas",
     category: "Story",
     arabic: null,
@@ -7120,18 +7096,6 @@ export const content = [
     translation: "\"My Lord, enable me to be grateful for Your favor which You have bestowed upon me and upon my parents, and to do righteous deeds of which You approve.\"",
     explanation: "The du'a of Prophet Sulayman (AS) after he smiled at the words of an ant. Even with a kingdom beyond imagination, his first thought was gratitude. Notice he asks Allah to enable him to be thankful, because even the ability to thank is a gift. Recite this when blessed, and include your parents in your thanks.",
     source: "Surah An-Naml • 27:19",
-    sourceType: "Dua",
-    tag: "Gratitude",
-  },
-
-  {
-    id: "dua_shukr_ibn_masud_blessing_praise",
-    category: "Dua",
-    arabic: "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",
-    transliteration: "Allāhumma mā aṣbaḥa bī min niʿmatin aw bi-aḥadin min khalqika fa-minka waḥdaka lā sharīka laka, fa-lakal-ḥamdu wa lakash-shukr",
-    translation: "\"O Allah, whatever blessing has come to me or to any of Your creation this morning is from You alone, You have no partner. So all praise and thanks are Yours.\"",
-    explanation: "The Prophet ﷺ said whoever recites this in the morning has fulfilled his obligation of gratitude for that day, and whoever recites it in the evening has fulfilled it for that night. A small phrase that gathers every blessing, seen and unseen, and returns it to its true Giver. A beautiful daily habit.",
-    source: "Sunan Abu Dawud • Adab • #5073",
     sourceType: "Dua",
     tag: "Gratitude",
   },
