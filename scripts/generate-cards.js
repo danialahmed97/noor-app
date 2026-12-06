@@ -10,6 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const { validateBatch } = require('./validate-schema');
+const { verifyBatch, existingSourceKeys } = require('./verify-sources');
 
 const ROOT_DIR = path.join(__dirname, '..');
 const CONTENT_PATH = path.join(ROOT_DIR, 'src', 'data', 'content.js');
@@ -22,8 +23,14 @@ const MODEL = 'claude-sonnet-5-5';
 const GENERATION_MAX_TOKENS = 24000;
 const THEME_MAX_TOKENS = 2048;
 
-const CARDS_PER_BATCH = 15;
+// Cards published per batch, by category. More are generated than needed
+// (GENERATE_MIX) because cards that fail source verification are dropped.
+const TARGET_MIX = { Story: 7, Dua: 4, Ayah: 3, Hadith: 1 };
+const GENERATE_MIX = { Story: 10, Dua: 6, Ayah: 4, Hadith: 2 };
+const CARDS_PER_BATCH = Object.values(TARGET_MIX).reduce((a, b) => a + b, 0);
+const GENERATE_COUNT = Object.values(GENERATE_MIX).reduce((a, b) => a + b, 0);
 const MIN_VALID_CARDS = 10;
+const FACT_CHECK_MAX_TOKENS = 16000;
 const THEME_HISTORY_LIMIT = 20;
 const RECENT_THEMES_TO_AVOID = 4;
 const GENERATION_ATTEMPTS = 2;
@@ -126,7 +133,7 @@ const EXAMPLE_CARDS = [
     translation: 'The Woman and the Cat — Cruelty Has Consequences',
     explanation:
       "A woman entered Hellfire because of a cat she locked up — neither feeding it nor freeing it to eat. Islam teaches that mercy toward all living beings is worship. Cruelty to animals is not a minor matter in Allah's sight — every creature matters.",
-    source: 'Sahih Bukhari • Narrated by Abdullah ibn Umar (RA)',
+    source: 'Sahih al-Bukhari • Book of Beginning of Creation • #3318',
     sourceType: 'Story',
     tag: 'Mercy',
   },
@@ -161,9 +168,10 @@ async function main() {
     reasoning = picked.reasoning;
   }
 
-  const cards = await generateCardsWithRetry(apiKey, { theme, existingIds });
+  const usedKeys = existingSourceKeys(source);
+  const cards = await generateCardsWithRetry(apiKey, { theme, existingIds, usedKeys });
 
-  const { validCards, droppedCards, errors } = validateBatch(cards, existingIds);
+  const { validCards: schemaValid, droppedCards, errors } = validateBatch(cards, existingIds);
 
   if (droppedCards.length > 0) {
     console.error(`Dropped ${droppedCards.length} card(s) during validation:`);
@@ -172,9 +180,21 @@ async function main() {
     }
   }
 
+  // Source verification: deterministic checks against Quran/hadith data, then
+  // a model fact-check of each card against the fetched source text.
+  const { verified, rejected } = await verifyBatch(schemaValid, { usedKeys });
+  const { supported, unsupported } = await factCheck(apiKey, verified);
+  const verificationDrops = [...rejected, ...unsupported];
+  for (const d of verificationDrops) {
+    console.error(`Dropped by source verification: ${d.card.id}: ${d.reason}`);
+  }
+
+  const selected = selectByMix(supported);
+  const validCards = selected.map((v) => v.card);
+
   if (validCards.length < MIN_VALID_CARDS) {
     console.error(
-      `ERROR: Only ${validCards.length} valid card(s), below the minimum of ${MIN_VALID_CARDS}. Aborting without writing changes.`
+      `ERROR: Only ${validCards.length} verified card(s), below the minimum of ${MIN_VALID_CARDS}. Aborting without writing changes.`
     );
     process.exit(1);
   }
@@ -189,8 +209,9 @@ async function main() {
     batchCount: newState.batchCount,
     theme,
     reasoning,
-    validCards,
+    selected,
     droppedCards,
+    verificationDrops,
   });
 }
 
@@ -347,22 +368,31 @@ function buildCardSystemPrompt() {
     '- tag (string): short Title Case tag (1-2 words)',
     '',
     '## Batch composition',
-    `This batch has ${CARDS_PER_BATCH} cards. Target distribution (adjust slightly to fit the theme):`,
-    '7 Story, 4 Dua, 3 Ayah, 1 Hadith.',
+    `Generate exactly ${GENERATE_COUNT} cards: ${Object.entries(GENERATE_MIX).map(([c, n]) => `${n} ${c}`).join(', ')}.`,
+    'Every card is checked against the real source afterwards and cards that fail are discarded,',
+    'so extra cards are requested.',
     '',
     '## Transliteration rules',
     '- Use full scholarly diacritics: ṣ ḍ ṭ ẓ ī ā ū ʿ ʾ',
     '- Sun-letter handling: write as pronounced ("dunyā" not "al-dunyā")',
     '- Capitalize divine names and attributes (Allāh, Rabb, Raḥmān, Raḥīm, etc.)',
     '',
-    '## Hadith reliability — CRITICAL',
-    'If you are not confident in a Hadith\'s exact wording or authenticity (Sahih/Hasan), DO NOT',
-    'include it. Quality over completeness. Better to return 25 verified cards than 35 with one',
-    'fabricated reference.',
-    '',
-    '## Source citation format',
-    'Be precise, e.g. "Surah Al-Baqarah • 2:286", "Sahih al-Bukhari • Book of Faith • #1",',
-    '"Sunan Abu Dawud • Du\'a • #1525".',
+    '## Sources — CRITICAL (every card is automatically verified against the source)',
+    '- Each card must cite exactly ONE source, and only one of these kinds:',
+    '  - The Quran, as "Surah <Name> • <surah>:<ayah>" or "Surah <Name> • <surah>:<from>–<to>".',
+    '  - One numbered hadith from Sahih al-Bukhari, Sahih Muslim, Sunan Abu Dawud, Jami\' at-Tirmidhi,',
+    '    Sunan an-Nasa\'i or Sunan Ibn Majah, using sunnah.com numbering (for Sahih Muslim, the',
+    '    \'Abd al-Baqi number), as "<Collection> • <Book> • #<number>".',
+    '- Do NOT cite anything else (seerah books, tafsir, Hisn al-Muslim, Musnad Ahmad, scholars\' sayings).',
+    '  Cards citing other sources are discarded.',
+    '- Outside Bukhari and Muslim, use only hadith graded Sahih or Hasan by al-Albani.',
+    '- Arabic text must be the exact wording of the cited ayah or hadith (or an exact excerpt of it).',
+    '- Story cards must narrate ONLY what the cited source itself says: no added names, narrators,',
+    '  events, dialogue, numbers or background from other narrations, Isra\'iliyyat or popular retellings.',
+    '  A reflection or lesson drawn from the source is welcome.',
+    '- Name narrators exactly as the cited source does.',
+    '- If you are not certain of a hadith\'s number, wording and grade, do not use it.',
+    '- Do not reuse a source already used in the app or elsewhere in this batch.',
     '',
     '## Output format',
     'Output ONLY a JSON object of the form {"cards": [ ...card objects... ]}. No markdown code fences,',
@@ -375,11 +405,17 @@ function buildCardSystemPrompt() {
   ].join('\n');
 }
 
-async function generateCards(apiKey, { theme, existingIds }) {
+async function generateCards(apiKey, { theme, existingIds, usedKeys }) {
   const system = buildCardSystemPrompt();
   const idList = Array.from(existingIds).join(', ');
+  const usedList = Array.from(usedKeys).join(', ');
 
-  const userPrompt = `Generate ${CARDS_PER_BATCH} cards on the theme: ${theme}. Avoid these existing IDs: ${idList}. Return only the JSON object.`;
+  const userPrompt = [
+    `Generate ${GENERATE_COUNT} cards on the theme: ${theme}.`,
+    `Avoid these existing IDs: ${idList}.`,
+    `These sources are already used in the app; do not cite them again (format collection:number or quran:surah:ayah): ${usedList}.`,
+    'Return only the JSON object.',
+  ].join('\n\n');
 
   return callAnthropic({
     apiKey,
@@ -393,12 +429,12 @@ async function generateCards(apiKey, { theme, existingIds }) {
 // Generates and parses a batch, retrying once if the response can't be used.
 // Each failed raw response is saved under state/ for debugging (the workflow
 // uploads these as an artifact when the job fails).
-async function generateCardsWithRetry(apiKey, { theme, existingIds }) {
+async function generateCardsWithRetry(apiKey, { theme, existingIds, usedKeys }) {
   for (let attempt = 1; attempt <= GENERATION_ATTEMPTS; attempt++) {
     let rawCards = '';
     let problem;
     try {
-      rawCards = await generateCards(apiKey, { theme, existingIds });
+      rawCards = await generateCards(apiKey, { theme, existingIds, usedKeys });
       const parsed = JSON.parse(stripCodeFences(rawCards));
       const cards = Array.isArray(parsed) ? parsed : parsed && parsed.cards;
       if (Array.isArray(cards)) {
@@ -421,6 +457,106 @@ async function generateCardsWithRetry(apiKey, { theme, existingIds }) {
 
   console.error(`ERROR: Card generation failed after ${GENERATION_ATTEMPTS} attempts`);
   process.exit(1);
+}
+
+const FACT_CHECK_SCHEMA = {
+  type: 'object',
+  properties: {
+    results: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          id: { type: 'string' },
+          analysis: { type: 'string' },
+          verdict: { type: 'string', enum: ['supported', 'unsupported'] },
+        },
+        required: ['id', 'analysis', 'verdict'],
+        additionalProperties: false,
+      },
+    },
+  },
+  required: ['results'],
+  additionalProperties: false,
+};
+
+// Asks the model to compare each card with the real source text fetched by
+// verify-sources.js (not with its own memory). Fails closed: a card with no
+// verdict, or a verdict other than "supported", is dropped.
+async function factCheck(apiKey, verified) {
+  if (verified.length === 0) return { supported: [], unsupported: [] };
+
+  const system = [
+    'You are a strict fact-checker for an Islamic content app. Accuracy matters more than anything:',
+    'publishing a wrong attribution about the Quran or the Prophet ﷺ is a serious error.',
+    '',
+    'For each card you receive the AUTHORITATIVE SOURCE TEXT it cites. Judge the card ONLY against',
+    'that text, never against your own memory.',
+    '',
+    'A card is "unsupported" if ANY of these is true:',
+    '- It states a fact (a name, narrator, event, place, number, sequence, dialogue or quote) that is not',
+    '  in the source text, or that contradicts it.',
+    '- It attributes words to Allah or to the Prophet ﷺ that the source text does not contain.',
+    '- Its translation does not faithfully convey the source text.',
+    '- Its headline or tag misrepresents the source.',
+    'A reflection, lesson or general encouragement drawn from the source is allowed and is not a',
+    '"fact". When in doubt, answer "unsupported".',
+    '',
+    'For each card, write a short analysis first (list any unsupported claims), then the verdict.',
+    'Return one result per card, using the card id given.',
+  ].join('\n');
+
+  const items = verified.map(({ card, evidence }) =>
+    JSON.stringify(
+      {
+        id: card.id,
+        card: {
+          category: card.category,
+          headline_or_translation: card.translation,
+          explanation: card.explanation,
+          tag: card.tag,
+          cited_source: card.source,
+        },
+        authoritative_source_text: evidence,
+      },
+      null,
+      1
+    )
+  );
+
+  const raw = await callAnthropic({
+    apiKey,
+    system,
+    messages: [{ role: 'user', content: `Fact-check these ${items.length} cards:\n\n${items.join('\n\n')}` }],
+    maxTokens: FACT_CHECK_MAX_TOKENS,
+    schema: FACT_CHECK_SCHEMA,
+  });
+
+  const verdicts = new Map();
+  for (const r of JSON.parse(raw).results || []) verdicts.set(r.id, r);
+
+  const supported = [];
+  const unsupported = [];
+  for (const v of verified) {
+    const r = verdicts.get(v.card.id);
+    if (r && r.verdict === 'supported') {
+      supported.push(v);
+    } else {
+      unsupported.push({ card: v.card, reason: `fact-check: ${r ? r.analysis : 'no verdict returned'}` });
+    }
+  }
+  return { supported, unsupported };
+}
+
+// Keeps up to TARGET_MIX cards per category, in generation order.
+function selectByMix(verified) {
+  const counts = {};
+  return verified.filter(({ card }) => {
+    const n = counts[card.category] || 0;
+    if (n >= (TARGET_MIX[card.category] || 0)) return false;
+    counts[card.category] = n + 1;
+    return true;
+  });
 }
 
 function saveFailedBatch(rawText) {
@@ -472,17 +608,29 @@ function updateState(state, { theme }) {
   };
 }
 
-function printPrSummary({ batchCount, theme, reasoning, validCards, droppedCards }) {
+function printPrSummary({ batchCount, theme, reasoning, selected, droppedCards, verificationDrops }) {
   const breakdown = {};
-  for (const card of validCards) {
+  for (const { card } of selected) {
     breakdown[card.category] = (breakdown[card.category] || 0) + 1;
   }
   const breakdownStr =
     Object.entries(breakdown)
       .map(([cat, count]) => `${cat}: ${count}`)
       .join(', ') || 'none';
+  const targetStr = Object.entries(TARGET_MIX)
+    .map(([cat, count]) => `${cat}: ${count}`)
+    .join(', ');
 
-  const idList = validCards.map((c) => `- ${c.id}`).join('\n');
+  const cardList = selected
+    .map(({ card, links, grade }) => {
+      const gradeStr = grade ? ` — ${grade}` : '';
+      return `- \`${card.id}\` — ${card.source}${gradeStr}\n  ${links.join(' · ')}`;
+    })
+    .join('\n');
+
+  const dropList = verificationDrops
+    .map(({ card, reason }) => `- \`${card.id}\` (${card.source}): ${reason.replace(/\s+/g, ' ').slice(0, 300)}`)
+    .join('\n');
 
   const lines = [
     `## 🌙 Weekly card batch #${batchCount}`,
@@ -492,18 +640,28 @@ function printPrSummary({ batchCount, theme, reasoning, validCards, droppedCards
     `**Reasoning:** ${reasoning}`,
     '',
     '**Stats:**',
-    `- Total cards added: ${validCards.length}`,
-    `- Cards dropped (failed validation): ${droppedCards.length}`,
-    `- By category: ${breakdownStr}`,
+    `- Total cards added: ${selected.length} (target ${CARDS_PER_BATCH})`,
+    `- By category: ${breakdownStr} (target ${targetStr})`,
+    `- Dropped by schema validation: ${droppedCards.length}`,
+    `- Dropped by source verification: ${verificationDrops.length}`,
     '',
-    '**Card IDs added:**',
-    idList || '- (none)',
+    '**Cards added (each checked against the linked source):**',
+    cardList || '- (none)',
     '',
-    '**Review checklist:**',
-    '- [ ] Spot-check 5 random cards for accuracy',
-    '- [ ] Verify no fabricated Hadith citations',
+    '<details><summary>Cards dropped by source verification</summary>',
+    '',
+    dropList || '- (none)',
+    '',
+    '</details>',
+    '',
+    '**How these were checked:** the cited ayah/hadith exists; hadith outside Bukhari/Muslim is graded',
+    'Sahih/Hasan by al-Albani; the Arabic matches the source; the source is not already used in the app;',
+    'and a model fact-check compared each card with the fetched source text.',
+    '',
+    '**Review checklist (automation reduces errors, it cannot replace a human check):**',
+    '- [ ] Open each link above and confirm the card says what the source says',
+    '- [ ] Read Story cards in full for any detail not in the source',
     '- [ ] Confirm Arabic + transliteration alignment',
-    '- [ ] Check source citations are precise',
     '',
     'Merge to main to publish via OTA.',
   ];
