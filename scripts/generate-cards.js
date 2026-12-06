@@ -10,12 +10,13 @@
 const fs = require('fs');
 const path = require('path');
 const { validateBatch } = require('./validate-schema');
-const { verifyBatch, existingSourceKeys } = require('./verify-sources');
+const { verifyBatch, existingSourceKeys, parseSource, sourceKey } = require('./verify-sources');
 
 const ROOT_DIR = path.join(__dirname, '..');
 const CONTENT_PATH = path.join(ROOT_DIR, 'src', 'data', 'content.js');
 const STATE_PATH = path.join(ROOT_DIR, 'state', 'topics.json');
 const STATE_DIR = path.join(ROOT_DIR, 'state');
+const SPARES_PATH = path.join(ROOT_DIR, 'state', 'spare-cards.json');
 
 const ANTHROPIC_API_URL = 'https://api.anthropic.com/v1/messages';
 const ANTHROPIC_VERSION = '2023-06-01';
@@ -28,7 +29,9 @@ const THEME_MAX_TOKENS = 2048;
 const TARGET_MIX = { Story: 7, Dua: 4, Ayah: 3, Hadith: 1 };
 const GENERATE_MIX = { Story: 10, Dua: 6, Ayah: 4, Hadith: 2 };
 const CARDS_PER_BATCH = Object.values(TARGET_MIX).reduce((a, b) => a + b, 0);
-const GENERATE_COUNT = Object.values(GENERATE_MIX).reduce((a, b) => a + b, 0);
+// Verified cards beyond TARGET_MIX are saved in state/spare-cards.json and
+// published first in later weeks. At most one week's worth per category.
+const MAX_SPARES = TARGET_MIX;
 const MIN_VALID_CARDS = 10;
 const FACT_CHECK_MAX_TOKENS = 16000;
 const THEME_HISTORY_LIMIT = 20;
@@ -169,9 +172,25 @@ async function main() {
   }
 
   const usedKeys = existingSourceKeys(source);
-  const cards = await generateCardsWithRetry(apiKey, { theme, existingIds, usedKeys });
 
-  const { validCards: schemaValid, droppedCards, errors } = validateBatch(cards, existingIds);
+  // Spares from earlier weeks go first. Re-check them (their source may have
+  // been used since); they passed the model fact-check when generated.
+  const spares = await loadSpares(usedKeys, existingIds);
+  const spareKeys = new Set(usedKeys);
+  const spareIds = new Set(existingIds);
+  for (const sp of spares) {
+    sp.keys.forEach((k) => spareKeys.add(k));
+    spareIds.add(sp.card.id);
+  }
+
+  const mix = generationMix(spares);
+  const generateTotal = Object.values(mix).reduce((a, b) => a + b, 0);
+  const cards =
+    generateTotal > 0
+      ? await generateCardsWithRetry(apiKey, { theme, existingIds: spareIds, usedKeys: spareKeys, mix })
+      : [];
+
+  const { validCards: schemaValid, droppedCards, errors } = validateBatch(cards, spareIds);
 
   if (droppedCards.length > 0) {
     console.error(`Dropped ${droppedCards.length} card(s) during validation:`);
@@ -182,14 +201,18 @@ async function main() {
 
   // Source verification: deterministic checks against Quran/hadith data, then
   // a model fact-check of each card against the fetched source text.
-  const { verified, rejected } = await verifyBatch(schemaValid, { usedKeys });
+  const { verified, rejected } = await verifyBatch(schemaValid, { usedKeys: spareKeys });
   const { supported, unsupported } = await factCheck(apiKey, verified);
   const verificationDrops = [...rejected, ...unsupported];
   for (const d of verificationDrops) {
     console.error(`Dropped by source verification: ${d.card.id}: ${d.reason}`);
   }
 
-  const selected = selectByMix(supported);
+  const today = new Date().toISOString().slice(0, 10);
+  const fresh = supported.map((v) => ({ ...v, fromTheme: theme, savedOn: today }));
+  const pool = [...spares, ...fresh]; // spares first, oldest first
+  const selected = selectByMix(pool);
+  const leftovers = pool.filter((v) => !selected.includes(v));
   const validCards = selected.map((v) => v.card);
 
   if (validCards.length < MIN_VALID_CARDS) {
@@ -204,6 +227,7 @@ async function main() {
 
   const newState = updateState(state, { theme });
   saveState(newState);
+  const savedSpares = saveSpares(leftovers);
 
   printPrSummary({
     batchCount: newState.batchCount,
@@ -212,6 +236,7 @@ async function main() {
     selected,
     droppedCards,
     verificationDrops,
+    savedSpares,
   });
 }
 
@@ -345,7 +370,8 @@ async function pickTheme(apiKey, { categoryCounts, themeHistory }) {
   };
 }
 
-function buildCardSystemPrompt() {
+function buildCardSystemPrompt(mix) {
+  const total = Object.values(mix).reduce((a, b) => a + b, 0);
   return [
     'You are a careful Islamic content writer for Noor, a mobile dawah app that delivers short,',
     'swipeable content cards (Ayah, Hadith, Story, Dua) to Muslims for daily reflection.',
@@ -368,7 +394,7 @@ function buildCardSystemPrompt() {
     '- tag (string): short Title Case tag (1-2 words)',
     '',
     '## Batch composition',
-    `Generate exactly ${GENERATE_COUNT} cards: ${Object.entries(GENERATE_MIX).map(([c, n]) => `${n} ${c}`).join(', ')}.`,
+    `Generate exactly ${total} cards: ${Object.entries(mix).filter(([, n]) => n > 0).map(([c, n]) => `${n} ${c}`).join(', ')}.`,
     'Every card is checked against the real source afterwards and cards that fail are discarded,',
     'so extra cards are requested.',
     '',
@@ -405,13 +431,14 @@ function buildCardSystemPrompt() {
   ].join('\n');
 }
 
-async function generateCards(apiKey, { theme, existingIds, usedKeys }) {
-  const system = buildCardSystemPrompt();
+async function generateCards(apiKey, { theme, existingIds, usedKeys, mix }) {
+  const system = buildCardSystemPrompt(mix);
+  const total = Object.values(mix).reduce((a, b) => a + b, 0);
   const idList = Array.from(existingIds).join(', ');
   const usedList = Array.from(usedKeys).join(', ');
 
   const userPrompt = [
-    `Generate ${GENERATE_COUNT} cards on the theme: ${theme}.`,
+    `Generate ${total} cards on the theme: ${theme}.`,
     `Avoid these existing IDs: ${idList}.`,
     `These sources are already used in the app; do not cite them again (format collection:number or quran:surah:ayah): ${usedList}.`,
     'Return only the JSON object.',
@@ -429,12 +456,12 @@ async function generateCards(apiKey, { theme, existingIds, usedKeys }) {
 // Generates and parses a batch, retrying once if the response can't be used.
 // Each failed raw response is saved under state/ for debugging (the workflow
 // uploads these as an artifact when the job fails).
-async function generateCardsWithRetry(apiKey, { theme, existingIds, usedKeys }) {
+async function generateCardsWithRetry(apiKey, { theme, existingIds, usedKeys, mix }) {
   for (let attempt = 1; attempt <= GENERATION_ATTEMPTS; attempt++) {
     let rawCards = '';
     let problem;
     try {
-      rawCards = await generateCards(apiKey, { theme, existingIds, usedKeys });
+      rawCards = await generateCards(apiKey, { theme, existingIds, usedKeys, mix });
       const parsed = JSON.parse(stripCodeFences(rawCards));
       const cards = Array.isArray(parsed) ? parsed : parsed && parsed.cards;
       if (Array.isArray(cards)) {
@@ -548,6 +575,59 @@ async function factCheck(apiKey, verified) {
   return { supported, unsupported };
 }
 
+// Loads saved spares and re-runs the source checks on them. Spares whose id
+// or source is now taken, or that fail a check, are dropped.
+async function loadSpares(usedKeys, existingIds) {
+  if (!fs.existsSync(SPARES_PATH)) return [];
+  const saved = JSON.parse(fs.readFileSync(SPARES_PATH, 'utf8')).cards || [];
+  const usable = saved.filter((sp) => sp && sp.card && !existingIds.has(sp.card.id));
+  const { verified, rejected } = await verifyBatch(
+    usable.map((sp) => sp.card),
+    { usedKeys }
+  );
+  for (const r of rejected) console.error(`Spare no longer usable: ${r.card.id}: ${r.reason}`);
+  return verified.map((v) => {
+    const sp = usable.find((x) => x.card.id === v.card.id);
+    return {
+      ...v,
+      spare: true,
+      fromTheme: sp.fromTheme,
+      savedOn: sp.savedOn,
+      keys: parseSource(v.card.source).map(sourceKey),
+    };
+  });
+}
+
+// How many fresh cards to request per category: what spares don't cover,
+// plus the usual allowance for cards that fail verification.
+function generationMix(spares) {
+  const have = {};
+  for (const sp of spares) have[sp.card.category] = (have[sp.card.category] || 0) + 1;
+  const mix = {};
+  for (const [cat, target] of Object.entries(TARGET_MIX)) {
+    const need = Math.max(0, target - (have[cat] || 0));
+    mix[cat] = need > 0 ? need + (GENERATE_MIX[cat] - target) : 0;
+  }
+  return mix;
+}
+
+// Saves verified cards that weren't published, oldest first, capped per category.
+function saveSpares(leftovers) {
+  const counts = {};
+  const kept = leftovers.filter(({ card }) => {
+    const n = counts[card.category] || 0;
+    if (n >= (MAX_SPARES[card.category] || 0)) return false;
+    counts[card.category] = n + 1;
+    return true;
+  });
+  const data = {
+    note: 'Verified cards saved by scripts/generate-cards.js; published first in later weeks.',
+    cards: kept.map(({ card, links, grade, fromTheme, savedOn }) => ({ card, links, grade, fromTheme, savedOn })),
+  };
+  fs.writeFileSync(SPARES_PATH, JSON.stringify(data, null, 2) + '\n');
+  return kept;
+}
+
 // Keeps up to TARGET_MIX cards per category, in generation order.
 function selectByMix(verified) {
   const counts = {};
@@ -608,7 +688,7 @@ function updateState(state, { theme }) {
   };
 }
 
-function printPrSummary({ batchCount, theme, reasoning, selected, droppedCards, verificationDrops }) {
+function printPrSummary({ batchCount, theme, reasoning, selected, droppedCards, verificationDrops, savedSpares }) {
   const breakdown = {};
   for (const { card } of selected) {
     breakdown[card.category] = (breakdown[card.category] || 0) + 1;
@@ -622,9 +702,10 @@ function printPrSummary({ batchCount, theme, reasoning, selected, droppedCards, 
     .join(', ');
 
   const cardList = selected
-    .map(({ card, links, grade }) => {
+    .map(({ card, links, grade, spare, fromTheme, savedOn }) => {
       const gradeStr = grade ? ` — ${grade}` : '';
-      return `- \`${card.id}\` — ${card.source}${gradeStr}\n  ${links.join(' · ')}`;
+      const spareStr = spare ? ` _(spare from "${fromTheme}", ${savedOn})_` : '';
+      return `- \`${card.id}\` — ${card.source}${gradeStr}${spareStr}\n  ${links.join(' · ')}`;
     })
     .join('\n');
 
@@ -644,6 +725,8 @@ function printPrSummary({ batchCount, theme, reasoning, selected, droppedCards, 
     `- By category: ${breakdownStr} (target ${targetStr})`,
     `- Dropped by schema validation: ${droppedCards.length}`,
     `- Dropped by source verification: ${verificationDrops.length}`,
+    `- From earlier weeks' spares: ${selected.filter((v) => v.spare).length}`,
+    `- Verified spares saved for next week: ${savedSpares.length}`,
     '',
     '**Cards added (each checked against the linked source):**',
     cardList || '- (none)',
