@@ -129,6 +129,11 @@ function arabicMatch(cardArabic, sourceArabic) {
   return cardWords.filter(found).length / cardWords.length;
 }
 
+/** A dataset entry's number in sunnah.com numbering. */
+function hadithNumber(collection, entry) {
+  return collection === 'muslim' ? Math.floor(Number(entry.arabicnumber)) : Number(entry.hadithnumber);
+}
+
 // ── Data sources (cached per run) ─────────────────────────────────────────
 
 function createSources(fetchImpl = globalThis.fetch, { retryDelayMs = 2000 } = {}) {
@@ -183,17 +188,22 @@ function createSources(fetchImpl = globalThis.fetch, { retryDelayMs = 2000 } = {
     return editionCache.get(name);
   }
 
+  /** The whole Quran: fully vowelled Arabic and the Sahih International translation. */
+  async function quran() {
+    const [arabic, english] = await Promise.all(
+      ['quran-simple', 'en.sahih'].map(async (name) => (await getJson(`${QURAN_API}/quran/${name}`)).data.surahs)
+    );
+    return { arabic, english };
+  }
+
   /** All entries for a hadith number, using sunnah.com numbering. */
   async function hadith(collection, number) {
     const [eng, ara] = await Promise.all([edition(`eng-${collection}`), edition(`ara-${collection}`)]);
-    const matches = (ed) =>
-      ed.hadiths.filter((h) =>
-        collection === 'muslim' ? Math.floor(Number(h.arabicnumber)) === number : Number(h.hadithnumber) === number
-      );
+    const matches = (ed) => ed.hadiths.filter((h) => hadithNumber(collection, h) === number);
     return { english: matches(eng), arabic: matches(ara) };
   }
 
-  return { surah, hadith };
+  return { surah, hadith, edition, quran };
 }
 
 // ── Grading ───────────────────────────────────────────────────────────────
@@ -306,8 +316,10 @@ function existingSourceKeys(contentSource) {
  * the app (`usedKeys`) or earlier in the batch.
  * @returns {{ verified: {card, evidence, links, grade}[], rejected: {card, reason}[] }}
  */
-async function verifyBatch(cards, { usedKeys = new Set(), fetchImpl, retryDelayMs } = {}) {
-  const sources = createSources(fetchImpl, { retryDelayMs });
+async function verifyBatch(
+  cards,
+  { usedKeys = new Set(), fetchImpl, retryDelayMs, sources = createSources(fetchImpl, { retryDelayMs }) } = {}
+) {
   const seen = new Set(usedKeys);
   const verified = [];
   const rejected = [];
@@ -332,6 +344,8 @@ async function verifyBatch(cards, { usedKeys = new Set(), fetchImpl, retryDelayM
 }
 
 module.exports = {
+  HADITH_COLLECTIONS,
+  hadithNumber,
   parseSource,
   sourceKey,
   sourceLink,

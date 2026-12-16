@@ -80,8 +80,8 @@ function roundMix(pool) {
  * @param {object} opts
  * @param {object[]} opts.stock
  * @param {string|null} opts.overrideTheme - gets a full week's cards in round 1
- * @param {(themesThisRun: string[]) => Promise<{theme, reasoning}>} opts.pickTheme
- * @param {({theme, mix, usedKeys, existingIds}) => Promise<{accepted, rejected, invalid, generated}>} opts.produce
+ * @param {(themesThisRun: string[], overrideTheme: string|null) => Promise<{theme, reasoning, keywords}>} opts.pickTheme
+ * @param {({theme, keywords, mix, usedKeys, existingIds}) => Promise<{accepted, rejected, generated, rewritten}>} opts.produce
  */
 async function refill({ stock, overrideTheme, usedKeys, existingIds, pickTheme, produce }) {
   const pool = [...stock];
@@ -103,15 +103,16 @@ async function refill({ stock, overrideTheme, usedKeys, existingIds, pickTheme, 
     if (total(mix) < MIN_ROUND_CARDS) break;
 
     try {
-      const { theme, reasoning } = isOverride
-        ? { theme: overrideTheme, reasoning: 'Manual override set in state/topics.json.' }
-        : await pickTheme(rounds.map((r) => r.theme));
-      const result = await produce({ theme, mix, usedKeys: keys, existingIds: ids });
+      const { theme, reasoning, keywords } = await pickTheme(
+        rounds.map((r) => r.theme),
+        isOverride ? overrideTheme : null
+      );
+      const result = await produce({ theme, keywords, mix, usedKeys: keys, existingIds: ids });
       const accepted = result.accepted.map(({ card, links, grade }) => ({ card, links, grade, theme, addedOn }));
       accepted.forEach(claim);
       pool.push(...accepted);
       rounds.push({ ...result, theme, reasoning, accepted });
-      console.error(`Round ${n} "${theme}": kept ${accepted.length} of ${result.generated} generated cards.`);
+      console.error(`Round ${n} "${theme}": kept ${accepted.length} of ${result.generated} cards written.`);
     } catch (err) {
       error = err.message;
       console.error(`Refill stopped in round ${n}: ${error}`);
