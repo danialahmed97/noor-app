@@ -30,12 +30,12 @@ async function run({ stock = [], overrideTheme = null, produce, usedKeys = new S
     overrideTheme,
     usedKeys,
     existingIds: new Set(),
-    pickTheme: async (soFar) => ({ theme: `Theme ${soFar.length + 1}`, reasoning: 'r' }),
+    pickTheme: async (soFar, override) => ({ theme: override || `Theme ${soFar.length + 1}`, reasoning: 'r', keywords: [] }),
     produce: async (req) => {
       requests.push({ ...req, usedKeys: new Set(req.usedKeys) });
       if (produce) return produce(req, requests.length);
       const accepted = entries(req.mix);
-      return { accepted, rejected: [], invalid: [], generated: accepted.length };
+      return { accepted, rejected: [], rewritten: 0, generated: accepted.length };
     },
   });
   return { ...result, requests };
@@ -73,7 +73,7 @@ test('cards from earlier rounds survive a later failure, and fewer than 10 are k
   const { pool, error } = await run({
     produce: async (req, n) => {
       if (n > 1) throw new Error('API down');
-      return { accepted: entries({ Story: 4 }), rejected: [], invalid: [], generated: 22 };
+      return { accepted: entries({ Story: 4 }), rejected: [], rewritten: 0, generated: 22 };
     },
   });
   assert.equal(error, 'API down');
@@ -81,7 +81,7 @@ test('cards from earlier rounds survive a later failure, and fewer than 10 are k
 });
 
 test('rounds are limited, and a small shortfall waits for next week', async () => {
-  const none = async () => ({ accepted: [], rejected: [], invalid: [], generated: 15 });
+  const none = async () => ({ accepted: [], rejected: [], rewritten: 0, generated: 15 });
   assert.equal((await run({ produce: none })).requests.length, s.MAX_ROUNDS);
 
   const nearlyFull = entries(weeks(3)).slice(4);

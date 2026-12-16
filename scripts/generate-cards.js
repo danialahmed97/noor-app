@@ -1,8 +1,11 @@
 // Weekly content generation for Noor.
 //
-// 1. Refill: picks a theme (or uses overrideTheme from state/topics.json), asks
-//    the Anthropic API for cards, verifies them, and adds the good ones to the
-//    stock in state/card-stock.json (see card-stock.js).
+// 1. Refill: adds verified cards to the stock in state/card-stock.json (see
+//    card-stock.js). Sources come first, so cards are only written from text we
+//    hold and can check:
+//      pick a theme → code finds unused, authentic sources → the model picks
+//      from short extracts → it writes cards from the full text → checks →
+//      one rewrite for cards that fail
 // 2. Publish: moves one week's cards from the stock into src/data/content.js.
 //    This still happens when the refill fails.
 //
@@ -14,7 +17,8 @@
 const fs = require('fs');
 const path = require('path');
 const { validateBatch } = require('./validate-schema');
-const { verifyBatch, existingSourceKeys } = require('./verify-sources');
+const { createSources, verifyBatch, existingSourceKeys } = require('./verify-sources');
+const { loadLibrary, findCandidates, exactExcerpt } = require('./source-library');
 const {
   TARGET_MIX,
   CARDS_PER_WEEK,
@@ -36,14 +40,15 @@ const STOCK_PATH = path.join(ROOT_DIR, 'state', 'card-stock.json');
 const ANTHROPIC_API_URL = 'https://api.anthropic.com/v1/messages';
 const ANTHROPIC_VERSION = '2023-06-01';
 const MODEL = 'claude-sonnet-5-5';
-const GENERATION_MAX_TOKENS = 24000;
+const WRITE_MAX_TOKENS = 24000;
 const THEME_MAX_TOKENS = 2048;
+const SHORTLIST_MAX_TOKENS = 2048;
 
 const FACT_CHECK_MAX_TOKENS = 16000;
 const THEME_HISTORY_LIMIT = 20;
 // Repeating a theme too soon mostly yields sources the app already uses.
 const RECENT_THEMES_TO_AVOID = 12;
-const GENERATION_ATTEMPTS = 2;
+const JSON_ATTEMPTS = 2;
 const API_ATTEMPTS = 3;
 const API_RETRY_DELAY_MS = 5000;
 
@@ -56,11 +61,23 @@ const THEME_SCHEMA = {
   properties: {
     theme: { type: 'string' },
     reasoning: { type: 'string' },
+    keywords: { type: 'array', items: { type: 'string' } },
   },
-  required: ['theme', 'reasoning'],
+  required: ['theme', 'reasoning', 'keywords'],
   additionalProperties: false,
 };
 
+const CATEGORIES = Object.keys(TARGET_MIX);
+
+const SHORTLIST_SCHEMA = {
+  type: 'object',
+  properties: Object.fromEntries(CATEGORIES.map((c) => [c, { type: 'array', items: { type: 'string' } }])),
+  required: CATEGORIES,
+  additionalProperties: false,
+};
+
+// Only what the model has to write. The id, category and citation come from the
+// chosen source, so they can't be wrong.
 const CARDS_SCHEMA = {
   type: 'object',
   properties: {
@@ -69,27 +86,14 @@ const CARDS_SCHEMA = {
       items: {
         type: 'object',
         properties: {
-          id: { type: 'string' },
-          category: { type: 'string', enum: ['Ayah', 'Hadith', 'Story', 'Dua'] },
+          ref: { type: 'string' },
           arabic: NULLABLE_STRING,
           transliteration: NULLABLE_STRING,
           translation: { type: 'string' },
           explanation: { type: 'string' },
-          source: { type: 'string' },
-          sourceType: { type: 'string', enum: ['Quran', 'Hadith', 'Story', 'Dua'] },
           tag: { type: 'string' },
         },
-        required: [
-          'id',
-          'category',
-          'arabic',
-          'transliteration',
-          'translation',
-          'explanation',
-          'source',
-          'sourceType',
-          'tag',
-        ],
+        required: ['ref', 'arabic', 'transliteration', 'translation', 'explanation', 'tag'],
         additionalProperties: false,
       },
     },
@@ -166,15 +170,17 @@ async function main() {
   const themeHistory = Array.isArray(state.themeHistory) ? state.themeHistory : [];
   const overrideTheme = (typeof state.overrideTheme === 'string' && state.overrideTheme.trim()) || null;
   const usedKeys = existingSourceKeys(source);
+  const stock = loadStock(STOCK_PATH, { usedKeys, existingIds });
+  const usedArabic = [...existingArabic(source), ...stock.map((e) => e.card.arabic).filter(Boolean)];
 
   const { pool, rounds, error } = await refill({
-    stock: loadStock(STOCK_PATH, { usedKeys, existingIds }),
+    stock,
     overrideTheme,
     usedKeys,
     existingIds,
-    pickTheme: (themesThisRun) =>
-      pickTheme(apiKey, { categoryCounts, themeHistory: [...themeHistory, ...themesThisRun] }),
-    produce: (request) => produceCards(apiKey, request),
+    pickTheme: (themesThisRun, fixedTheme) =>
+      pickTheme(apiKey, { categoryCounts, themeHistory: [...themeHistory, ...themesThisRun], fixedTheme }),
+    produce: createProducer(apiKey, usedArabic),
   });
   console.error(`Token usage: ${JSON.stringify(usage)}`);
 
@@ -203,21 +209,108 @@ async function main() {
   printPrSummary({ state: newState, selected, remaining, rounds, error });
 }
 
-// Generates one round of cards and returns those that pass every check.
-async function produceCards(apiKey, { theme, mix, usedKeys, existingIds }) {
-  const cards = await generateCardsWithRetry(apiKey, { theme, existingIds, usedKeys, mix });
+// Returns the function that makes one round of cards. Rounds share the source
+// data, and a source that failed twice isn't tried again in the same run.
+function createProducer(apiKey, usedArabic) {
+  const sources = createSources();
+  const failedKeys = new Set();
+  let library;
 
-  const { validCards, droppedCards, errors } = validateBatch(cards, existingIds);
-  for (const e of errors) console.error(`Dropped by schema validation: ${e}`);
+  return async ({ theme, keywords, mix, usedKeys, existingIds }) => {
+    library = library || (await loadLibrary(sources));
 
-  // Source verification: deterministic checks against Quran/hadith data, then
-  // a model fact-check of each card against the fetched source text.
-  const { verified, rejected: badSource } = await verifyBatch(validCards, { usedKeys });
-  const { supported, unsupported } = await factCheck(apiKey, verified);
-  const rejected = [...badSource, ...unsupported];
-  for (const d of rejected) console.error(`Dropped by source verification: ${d.card.id}: ${d.reason}`);
+    const candidates = findCandidates(library, {
+      keywords,
+      mix,
+      usedKeys: new Set([...usedKeys, ...failedKeys]),
+      usedArabic,
+    });
+    const chosen = await shortlist(apiKey, { theme, mix, candidates });
+    if (chosen.length === 0) return { accepted: [], rejected: [], generated: 0, rewritten: 0 };
 
-  return { accepted: supported, rejected, invalid: droppedCards, generated: cards.length };
+    const check = (written) => checkCards(apiKey, { written, chosen, sources, usedKeys, existingIds });
+
+    const first = await check(await writeCards(apiKey, { theme, chosen }));
+    const accepted = first.accepted;
+    let rejected = first.rejected;
+    const rewritten = rejected.length;
+
+    if (rewritten > 0) {
+      for (const r of rejected) console.error(`Rewriting ${r.card.id}: ${r.reason}`);
+      try {
+        const second = await check(await writeCards(apiKey, { theme, chosen, corrections: rejected }));
+        accepted.push(...second.accepted);
+        rejected = second.rejected;
+      } catch (err) {
+        console.error(`Rewriting failed (${err.message}); keeping the cards that already passed.`);
+      }
+    }
+
+    for (const r of rejected) {
+      failedKeys.add(chosen.find((c) => c.ref === r.ref).item.key);
+      console.error(`Dropped ${r.card.id}: ${r.reason}`);
+    }
+    usedArabic.push(...accepted.map((a) => a.card.arabic).filter(Boolean));
+    return { accepted, rejected, generated: accepted.length + rejected.length, rewritten };
+  };
+}
+
+// Builds full cards from what the model wrote and runs every check on them.
+// `written` is a Map of ref → written fields, or null for a missing card.
+async function checkCards(apiKey, { written, chosen, sources, usedKeys, existingIds }) {
+  const rejected = [];
+  const built = [];
+
+  for (const [ref, fields] of written) {
+    const candidate = chosen.find((c) => c.ref === ref);
+    const card = buildCard(candidate, fields, existingIds);
+    const reject = (reason) => rejected.push({ ref, card, reason });
+    if (!fields) {
+      reject('no card was returned for this source');
+      continue;
+    }
+    if (candidate.category !== 'Story') {
+      // Publish the source's own spelling, never the model's copy of it.
+      card.arabic = exactExcerpt(fields.arabic || '', candidate.item.arabic);
+      if (!card.arabic) {
+        reject('the Arabic is not one continuous, exact excerpt of the source Arabic');
+        continue;
+      }
+    }
+    const { errors } = validateBatch([card], existingIds);
+    if (errors.length > 0) reject(errors.join('; '));
+    else built.push({ ref, card });
+  }
+
+  const refOf = (card) => built.find((b) => b.card === card).ref;
+  // Independent of how the source was found: citation, grading, Arabic, reuse.
+  const { verified, rejected: badSource } = await verifyBatch(built.map((b) => b.card), { usedKeys, sources });
+  const withEvidence = verified.map((v) => {
+    const { item } = chosen.find((c) => c.ref === refOf(v.card));
+    return { ...v, evidence: item.english, context: item.context };
+  });
+  const { supported, unsupported } = await factCheck(apiKey, withEvidence);
+
+  rejected.push(...[...badSource, ...unsupported].map((r) => ({ ...r, ref: refOf(r.card) })));
+  return { accepted: supported, rejected };
+}
+
+function buildCard({ category, item }, fields, existingIds) {
+  const base = `${category.toLowerCase()}_${item.slug}`;
+  let id = base;
+  for (let n = 2; existingIds.has(id); n++) id = `${base}_${n}`;
+  const { arabic, transliteration, translation, explanation, tag } = fields || {};
+  return {
+    id,
+    category,
+    arabic: category === 'Story' ? null : arabic,
+    transliteration: category === 'Story' ? null : transliteration,
+    translation,
+    explanation,
+    source: item.source,
+    sourceType: category === 'Ayah' ? 'Quran' : category,
+    tag,
+  };
 }
 
 function readExistingContent() {
@@ -237,6 +330,10 @@ function readExistingContent() {
   }
 
   return { source, existingIds, categoryCounts };
+}
+
+function existingArabic(source) {
+  return [...source.matchAll(/arabic:\s*"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]);
 }
 
 function loadState() {
@@ -308,13 +405,33 @@ async function callAnthropic({ apiKey, purpose, system, messages, maxTokens, sch
   return text;
 }
 
+// Calls the model and parses its JSON, retrying once if the response can't be
+// used. Each unusable response is saved under state/ for debugging (the
+// workflow uploads these as an artifact).
+async function callForJson(request) {
+  for (let attempt = 1; ; attempt++) {
+    let raw = '';
+    try {
+      raw = await callAnthropic(request);
+      return JSON.parse(stripCodeFences(raw));
+    } catch (err) {
+      const unusable = err.rawText !== undefined || err instanceof SyntaxError;
+      if (!unusable) throw err; // API/network errors: don't mask them as parse failures
+      const savedPath = saveFailedBatch(err.rawText !== undefined ? err.rawText : raw);
+      const message = `${request.purpose}: unusable response (${err.message}), saved to ${savedPath}`;
+      console.error(`Attempt ${attempt}/${JSON_ATTEMPTS}: ${message}`);
+      if (attempt >= JSON_ATTEMPTS) throw new Error(message);
+    }
+  }
+}
+
 function stripCodeFences(text) {
   const trimmed = text.trim();
   const fenceMatch = trimmed.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/);
   return fenceMatch ? fenceMatch[1].trim() : trimmed;
 }
 
-async function pickTheme(apiKey, { categoryCounts, themeHistory }) {
+async function pickTheme(apiKey, { categoryCounts, themeHistory, fixedTheme }) {
   const recentThemes = themeHistory.slice(-RECENT_THEMES_TO_AVOID);
 
   const system = [
@@ -328,20 +445,24 @@ async function pickTheme(apiKey, { categoryCounts, themeHistory }) {
     'Consider the current category distribution (favour themes that let under-represented categories',
     'grow) and avoid repeating recent themes.',
     '',
-    'Respond with ONLY a JSON object of the form {"theme": "...", "reasoning": "..."}.',
-    'No markdown fences, no commentary, no extra keys.',
+    'Also give 15-25 keywords used to search English translations of the Quran (Sahih International)',
+    'and of the six major hadith collections for sources on the theme. Use single words or short',
+    'phrases likely to appear word for word in those translations, e.g. for patience: "patien",',
+    '"calamity", "afflict", "steadfast", "bear with". A keyword matches the start of a word. Prefer',
+    'specific terms; avoid words that appear everywhere ("Allah", "Prophet", "people", "good").',
   ].join('\n');
 
   const userPrompt = [
+    ...(fixedTheme
+      ? [`The theme is already decided: "${fixedTheme}". Return it unchanged, with keywords for it.`]
+      : []),
     `Current card counts by category: ${JSON.stringify(categoryCounts)}`,
     recentThemes.length
       ? `Avoid repeating these recent themes: ${recentThemes.join(', ')}.`
       : 'No theme history yet — pick freely.',
-    '',
-    'Respond with ONLY the JSON object described in the system prompt.',
   ].join('\n');
 
-  const raw = await callAnthropic({
+  const picked = await callForJson({
     apiKey,
     purpose: 'Theme pick',
     system,
@@ -350,138 +471,148 @@ async function pickTheme(apiKey, { categoryCounts, themeHistory }) {
     schema: THEME_SCHEMA,
   });
 
-  let parsed;
-  try {
-    parsed = JSON.parse(stripCodeFences(raw));
-  } catch (err) {
-    throw new Error(`Failed to parse theme-pick response as JSON (${err.message}). Raw response:\n${raw}`);
+  if (fixedTheme) {
+    return { ...picked, theme: fixedTheme, reasoning: 'Manual override set in state/topics.json.' };
   }
-
-  if (!parsed || typeof parsed.theme !== 'string' || !parsed.theme.trim()) {
-    throw new Error(`Theme-pick response missing "theme" field. Raw response:\n${raw}`);
-  }
-
-  return {
-    theme: parsed.theme.trim(),
-    reasoning: typeof parsed.reasoning === 'string' && parsed.reasoning.trim()
-      ? parsed.reasoning.trim()
-      : '(no reasoning provided)',
-  };
+  if (!picked.theme.trim()) throw new Error('Theme-pick response had an empty theme');
+  return { ...picked, theme: picked.theme.trim() };
 }
 
-function buildCardSystemPrompt(mix) {
-  const total = Object.values(mix).reduce((a, b) => a + b, 0);
+// Asks the model which candidate sources suit the theme. It sees only short
+// extracts and returns only refs, so this is cheap.
+async function shortlist(apiKey, { theme, mix, candidates }) {
+  const system = [
+    'You choose sources for Noor, an Islamic dawah app that shows short cards for daily reflection.',
+    'For each category you get numbered candidate sources with a short extract. Pick the ones that',
+    'would make the best cards for the theme, best first, up to the number asked for.',
+    '',
+    '- Ayah: a verse whose meaning is clear and complete on its own.',
+    '- Hadith: a clear teaching that stands on its own.',
+    '- Dua: contains a supplication addressed to Allah that a Muslim today could say as their own.',
+    '  Never words said to a person, words of Shaytan or of the people of the Fire, or a prayer',
+    '  against someone. A good general dua is fine even if it is not about the theme.',
+    '- Story: a real narrative with people, events and a lesson, not only a statement or a ruling.',
+    '',
+    'Skip sources that need scholarly explanation to avoid being misunderstood: legal rulings,',
+    'punishments, fighting, divorce and marital relations, slavery, or disputes between people.',
+    'Skip sources that repeat the point of one you already picked. Returning fewer than asked is',
+    'better than picking an unsuitable source. Return refs only, e.g. "S4".',
+  ].join('\n');
+
+  const sections = CATEGORIES.filter((c) => mix[c] > 0).map((category) => {
+    const list = candidates
+      .filter((c) => c.category === category)
+      .map((c) => `${c.ref} [${c.item.source}] ${c.snippet}`);
+    return `## ${category}: pick up to ${mix[category]}\n${list.join('\n') || '(none)'}`;
+  });
+
+  const picks = await callForJson({
+    apiKey,
+    purpose: 'Source shortlist',
+    system,
+    messages: [{ role: 'user', content: `Theme: ${theme}\n\n${sections.join('\n\n')}` }],
+    maxTokens: SHORTLIST_MAX_TOKENS,
+    schema: SHORTLIST_SCHEMA,
+  });
+
+  return CATEGORIES.flatMap((category) =>
+    [...new Set(picks[category])]
+      .map((ref) => candidates.find((c) => c.ref === ref && c.category === category))
+      .filter(Boolean)
+      .slice(0, mix[category] || 0)
+  );
+}
+
+function buildWriterPrompt() {
+  const examples = EXAMPLE_CARDS.map(({ category, arabic, transliteration, translation, explanation, tag }) => ({
+    category,
+    arabic,
+    transliteration,
+    translation,
+    explanation,
+    tag,
+  }));
   return [
     'You are a careful Islamic content writer for Noor, a mobile dawah app that delivers short,',
     'swipeable content cards (Ayah, Hadith, Story, Dua) to Muslims for daily reflection.',
     '',
-    '## Card schema',
-    'Return a JSON object {"cards": [...]} whose array holds card objects. Each card must have EXACTLY these fields:',
+    'You get one source per card, with its full text. Write one card for each, using its ref.',
     '',
-    '- id (string): unique identifier, lowercase, format "{category_lower}_{descriptor}",',
-    '  e.g. "ayah_2_255", "dua_morning_3", "hadith_intentions", "story_abu_bakr_cave"',
-    '- category (string): one of "Ayah", "Hadith", "Story", "Dua"',
-    '- arabic (string or null): Arabic text with full diacritics (tashkeel); null ONLY for Story cards',
-    '- transliteration (string or null): scholarly transliteration with diacritics; null ONLY for Story cards',
-    '- translation (string): for Ayah/Hadith/Dua, the English translation wrapped in escaped double',
-    '  quotes (e.g. "\\"...\\""); for Story, this is the card headline (no surrounding quotes)',
-    '- explanation (string): for Ayah, Hadith, and Dua cards — 40-60 words, plain text, no surrounding quotes.',
-'  For Story cards — 200-300 words, written as a narrative with a clear arc (context, what happened,',
-'  takeaway lesson). Plain prose paragraphs, no markdown, no surrounding quotes.',
-    '- source (string): precise citation',
-    '- sourceType (string): one of "Quran", "Hadith", "Story", "Dua"',
-    '- tag (string): short Title Case tag (1-2 words)',
+    '## Accuracy — CRITICAL (every card is fact-checked against its source)',
+    '- Use ONLY what the source (and its "context", when given) says. Add no names, narrators, events,',
+    '  places, numbers, dialogue or background from memory, even if you are sure they are true.',
+    '- Do not turn your own words into a quote, or strengthen, soften or embellish what is said.',
+    '- The headline must be just as accurate as the explanation.',
+    '- Name narrators exactly as the source does.',
+    '- A reflection or lesson drawn from the source is welcome; make clear that it is a reflection.',
+    '- If the source holds several narrations, they are versions of the same hadith.',
     '',
-    '## Batch composition',
-    `Generate exactly ${total} cards: ${Object.entries(mix).filter(([, n]) => n > 0).map(([c, n]) => `${n} ${c}`).join(', ')}.`,
-    'Every card is checked against the real source afterwards and cards that fail are discarded.',
+    '## Fields',
+    '- ref: the ref of the source',
+    '- arabic: null for Story. Otherwise copy ONE continuous excerpt from the source Arabic, word for',
+    '  word with its diacritics: the key sentence (or the whole ayah if short), without the chain of',
+    '  narrators. For Dua, only the words of the supplication itself. The excerpt must keep its',
+    '  meaning when read alone.',
+    '- transliteration: null for Story. Otherwise a scholarly transliteration of exactly that Arabic.',
+    '- translation: for Ayah, Hadith and Dua, a faithful, clear English translation of exactly that',
+    '  Arabic, wrapped in double quotes. For Story, a short headline without surrounding quotes.',
+    '- explanation: for Ayah, Hadith and Dua, 40-60 words. For Story, 150-250 words telling what',
+    '  happened and then the lesson. Plain prose, no markdown, no surrounding quotes.',
+    '- tag: short Title Case tag (1-2 words)',
     '',
     '## Transliteration rules',
     '- Use full scholarly diacritics: ṣ ḍ ṭ ẓ ī ā ū ʿ ʾ',
     '- Sun-letter handling: write as pronounced ("dunyā" not "al-dunyā")',
     '- Capitalize divine names and attributes (Allāh, Rabb, Raḥmān, Raḥīm, etc.)',
     '',
-    '## Sources — CRITICAL (every card is automatically verified against the source)',
-    '- Each card must cite exactly ONE source, and only one of these kinds:',
-    '  - The Quran, as "Surah <Name> • <surah>:<ayah>" or "Surah <Name> • <surah>:<from>–<to>".',
-    '  - One numbered hadith from Sahih al-Bukhari, Sahih Muslim, Sunan Abu Dawud, Jami\' at-Tirmidhi,',
-    '    Sunan an-Nasa\'i or Sunan Ibn Majah, using sunnah.com numbering (for Sahih Muslim, the',
-    '    \'Abd al-Baqi number), as "<Collection> • <Book> • #<number>".',
-    '- Do NOT cite anything else (seerah books, tafsir, Hisn al-Muslim, Musnad Ahmad, scholars\' sayings).',
-    '  Cards citing other sources are discarded.',
-    '- Outside Bukhari and Muslim, use only hadith graded Sahih or Hasan by al-Albani.',
-    '- Arabic text must be the exact wording of the cited ayah or hadith (or an exact excerpt of it).',
-    '- Story cards must narrate ONLY what the cited source itself says: no added names, narrators,',
-    '  events, dialogue, numbers or background from other narrations, Isra\'iliyyat or popular retellings.',
-    '  A reflection or lesson drawn from the source is welcome.',
-    '- Name narrators exactly as the cited source does.',
-    '- If you are not certain of a hadith\'s number, wording and grade, do not use it.',
-    '- Do not reuse a source already used in the app or elsewhere in this batch.',
-    '',
-    '## Output format',
-    'Output ONLY a JSON object of the form {"cards": [ ...card objects... ]}. No markdown code fences,',
-    'no preamble, no commentary.',
-    '',
     '## Style examples',
-    'Match the tone, length, and formatting of these existing cards:',
+    'Match the tone and formatting of these cards (Story explanations should be longer, as above):',
     '',
-    JSON.stringify(EXAMPLE_CARDS, null, 2),
+    JSON.stringify(examples),
   ].join('\n');
 }
 
-async function generateCards(apiKey, { theme, existingIds, usedKeys, mix }) {
-  const system = buildCardSystemPrompt(mix);
-  const total = Object.values(mix).reduce((a, b) => a + b, 0);
-  const idList = Array.from(existingIds).join(', ');
-  const usedList = Array.from(usedKeys).join(', ');
+// Writes a card for each chosen source or, given `corrections`, rewrites the
+// rejected ones. Returns a Map of ref → written fields (null if missing).
+async function writeCards(apiKey, { theme, chosen, corrections = null }) {
+  const targets = corrections ? chosen.filter((c) => corrections.some((r) => r.ref === c.ref)) : chosen;
 
-  const userPrompt = [
-    `Generate ${total} cards on the theme: ${theme}.`,
-    `Avoid these existing IDs: ${idList}.`,
-    `These sources are already used in the app; do not cite them again (format collection:number or quran:surah:ayah): ${usedList}.`,
-    'Return only the JSON object.',
-  ].join('\n\n');
+  const blocks = targets.map(({ ref, category, item }) => {
+    const correction = corrections && corrections.find((r) => r.ref === ref);
+    return JSON.stringify({
+      ref,
+      category,
+      source: item.source,
+      english: item.english,
+      ...(category === 'Story' ? {} : { arabic: item.arabic }),
+      ...(item.context ? { context: item.context } : {}),
+      ...(correction
+        ? {
+            previous_card: {
+              arabic: correction.card.arabic,
+              translation: correction.card.translation,
+              explanation: correction.card.explanation,
+            },
+            problem: correction.reason,
+          }
+        : {}),
+    });
+  });
 
-  return callAnthropic({
+  const task = corrections
+    ? 'These cards were rejected. Rewrite each one so that the problem is fixed and nothing unsupported remains.'
+    : 'Write one card for each source.';
+
+  const { cards } = await callForJson({
     apiKey,
-    purpose: 'Card generation',
-    system,
-    messages: [{ role: 'user', content: userPrompt }],
-    maxTokens: GENERATION_MAX_TOKENS,
+    purpose: corrections ? 'Rewriting' : 'Writing',
+    system: buildWriterPrompt(),
+    messages: [{ role: 'user', content: `Theme: ${theme}\n\n${task}\n\n${blocks.join('\n\n')}` }],
+    maxTokens: WRITE_MAX_TOKENS,
     schema: CARDS_SCHEMA,
   });
-}
 
-// Generates and parses a batch, retrying once if the response can't be used.
-// Each failed raw response is saved under state/ for debugging (the workflow
-// uploads these as an artifact when the job fails).
-async function generateCardsWithRetry(apiKey, { theme, existingIds, usedKeys, mix }) {
-  for (let attempt = 1; attempt <= GENERATION_ATTEMPTS; attempt++) {
-    let rawCards = '';
-    let problem;
-    try {
-      rawCards = await generateCards(apiKey, { theme, existingIds, usedKeys, mix });
-      const parsed = JSON.parse(stripCodeFences(rawCards));
-      const cards = Array.isArray(parsed) ? parsed : parsed && parsed.cards;
-      if (Array.isArray(cards)) {
-        return cards;
-      }
-      problem = 'response did not contain a "cards" array';
-    } catch (err) {
-      if (err.rawText === undefined && !(err instanceof SyntaxError)) {
-        throw err; // API/network errors: don't mask them as parse failures
-      }
-      rawCards = err.rawText !== undefined ? err.rawText : rawCards;
-      problem = err.message;
-    }
-
-    const savedPath = saveFailedBatch(rawCards);
-    console.error(
-      `Attempt ${attempt}/${GENERATION_ATTEMPTS}: unusable card generation response (${problem}). Raw response saved to ${savedPath}`
-    );
-  }
-
-  throw new Error(`Card generation failed after ${GENERATION_ATTEMPTS} attempts`);
+  return new Map(targets.map(({ ref }) => [ref, cards.find((c) => c.ref === ref) || null]));
 }
 
 const FACT_CHECK_SCHEMA = {
@@ -515,15 +646,21 @@ async function factCheck(apiKey, verified) {
     'You are a strict fact-checker for an Islamic content app. Accuracy matters more than anything:',
     'publishing a wrong attribution about the Quran or the Prophet ﷺ is a serious error.',
     '',
-    'For each card you receive the AUTHORITATIVE SOURCE TEXT it cites. Judge the card ONLY against',
-    'that text, never against your own memory.',
+    'For each card you receive the AUTHORITATIVE SOURCE TEXT it cites and, for some, the surrounding',
+    'verses as context. Judge the card ONLY against that text, never against your own memory.',
+    'The Arabic on the card has already been confirmed to be an exact excerpt of the source.',
     '',
     'A card is "unsupported" if ANY of these is true:',
     '- It states a fact (a name, narrator, event, place, number, sequence, dialogue or quote) that is not',
-    '  in the source text, or that contradicts it.',
+    '  in the source text or context, or that contradicts it.',
     '- It attributes words to Allah or to the Prophet ﷺ that the source text does not contain.',
-    '- Its translation does not faithfully convey the source text.',
-    '- Its headline or tag misrepresents the source.',
+    '- Its translation does not faithfully convey its Arabic. Wording that differs from the source',
+    '  English is fine when it is an accurate translation of the Arabic.',
+    '- Its headline or tag misrepresents the source. Check every claim in a headline as strictly as the',
+    '  explanation: it must not describe something the source does not say.',
+    '- It is a Dua card but its words are not a supplication to Allah that a Muslim could say (for',
+    '  example, they are addressed to a person, or said by Shaytan or the people of the Fire).',
+    '- The excerpt gives a misleading meaning when read without the rest of the source.',
     'A reflection, lesson or general encouragement drawn from the source is allowed and is not a',
     '"fact". When in doubt, answer "unsupported".',
     '',
@@ -531,25 +668,27 @@ async function factCheck(apiKey, verified) {
     'Return one result per card, using the card id given.',
   ].join('\n');
 
-  const items = verified.map(({ card, evidence }) =>
+  const items = verified.map(({ card, evidence, context }) =>
     JSON.stringify(
       {
         id: card.id,
         card: {
           category: card.category,
+          arabic: card.arabic,
           headline_or_translation: card.translation,
           explanation: card.explanation,
           tag: card.tag,
           cited_source: card.source,
         },
         authoritative_source_text: evidence,
+        ...(context ? { context } : {}),
       },
       null,
       1
     )
   );
 
-  const raw = await callAnthropic({
+  const { results } = await callForJson({
     apiKey,
     purpose: 'Fact-check',
     system,
@@ -559,7 +698,7 @@ async function factCheck(apiKey, verified) {
   });
 
   const verdicts = new Map();
-  for (const r of JSON.parse(raw).results || []) verdicts.set(r.id, r);
+  for (const r of results) verdicts.set(r.id, r);
 
   const supported = [];
   const unsupported = [];
@@ -618,16 +757,20 @@ function oneLine(text, max) {
 
 function printPrSummary({ state, selected, remaining, rounds, error }) {
   const stockTarget = CARDS_PER_WEEK * STOCK_WEEKS;
-  const generated = rounds.reduce((n, r) => n + r.generated, 0);
-  const kept = rounds.reduce((n, r) => n + r.accepted.length, 0);
+  const sum = (count) => rounds.reduce((n, r) => n + count(r), 0);
+  const written = sum((r) => r.generated);
+  const kept = sum((r) => r.accepted.length);
+  const rewritten = sum((r) => r.rewritten);
+  const inStock = countByCategory(remaining);
+  const runningOut = Object.keys(TARGET_MIX).filter((cat) => (inStock[cat] || 0) < TARGET_MIX[cat]);
 
   const warnings = [];
   if (error) warnings.push(`The stock refill stopped early: ${oneLine(error, 300)}`);
   if (selected.length < CARDS_PER_WEEK) {
     warnings.push(`Only ${selected.length} of ${CARDS_PER_WEEK} cards were available this week.`);
   }
-  if (remaining.length < CARDS_PER_WEEK) {
-    warnings.push(`Less than one week of cards is left in stock (${remaining.length}).`);
+  if (runningOut.length > 0) {
+    warnings.push(`Less than one week of cards is left in stock for: ${runningOut.join(', ')}.`);
   }
   if (state.overrideTheme) {
     warnings.push(`No cards were ready for the override theme "${state.overrideTheme}"; it will be tried again next run.`);
@@ -642,10 +785,9 @@ function printPrSummary({ state, selected, remaining, rounds, error }) {
     (r) => `- **${r.theme}**: kept ${r.accepted.length} of ${r.generated}. ${oneLine(r.reasoning, 400)}`
   );
 
-  const dropList = rounds.flatMap((r) => [
-    ...r.invalid.map(({ card, errors }) => `- \`${card && card.id}\`: ${oneLine(errors.join('; '), 300)}`),
-    ...r.rejected.map(({ card, reason }) => `- \`${card.id}\` (${card.source}): ${oneLine(reason, 300)}`),
-  ]);
+  const dropList = rounds.flatMap((r) =>
+    r.rejected.map(({ card, reason }) => `- \`${card.id}\` (${card.source}): ${oneLine(reason, 300)}`)
+  );
 
   const usageRows = Object.entries(usage).map(
     ([purpose, u]) => `| ${purpose} | ${u.calls} | ${u.input} | ${u.output} |`
@@ -658,13 +800,13 @@ function printPrSummary({ state, selected, remaining, rounds, error }) {
     `**Main theme:** ${state.lastTheme}`,
     '',
     `- Cards added: ${selected.length} of ${CARDS_PER_WEEK} (${formatMix(countByCategory(selected))})`,
-    `- Left in stock: ${remaining.length} of ${stockTarget} (${formatMix(countByCategory(remaining))})`,
+    `- Left in stock: ${remaining.length} of ${stockTarget} (${formatMix(inStock)})`,
     '',
     '**Cards added (each checked against the linked source):**',
     ...cardList,
     '',
     '### Stock refill',
-    `Generated ${generated} cards, kept ${kept}.`,
+    `Wrote ${written} cards, kept ${kept}. ${rewritten} needed a rewrite.`,
     '',
     ...roundList,
     '',
@@ -680,7 +822,7 @@ function printPrSummary({ state, selected, remaining, rounds, error }) {
     '',
     '**How these were checked:** the cited ayah/hadith exists; hadith outside Bukhari/Muslim is graded',
     'Sahih/Hasan by al-Albani; the Arabic matches the source; the source is not already used in the app;',
-    'and a model fact-check compared each card with the fetched source text.',
+    'and a model fact-check compared each card with the source text.',
     '',
     '**Review checklist (automation reduces errors, it cannot replace a human check):**',
     '- [ ] Open each link above and confirm the card says what the source says',

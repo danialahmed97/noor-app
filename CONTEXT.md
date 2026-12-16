@@ -459,8 +459,9 @@ Saturday 04:00 IST
   ▼
 weekly-cards.yml (GitHub Action)
   │  1. Refills the stock (state/card-stock.json) to this week's 15 cards + 2 weeks spare.
-  │     Each round: pick a theme (or overrideTheme) → generate → validate the schema →
-  │     verify against Quran/hadith data → model fact-check
+  │     Each round: pick a theme (or overrideTheme) → code finds unused, authentic
+  │     sources → model picks from short extracts → model writes from the full text →
+  │     checks against Quran/hadith data + model fact-check → one rewrite for failures
   │  2. Moves 15 cards, oldest first, from the stock to src/data/content.js.
   │     Happens even if the refill fails; the PR shows a warning when it did
   │  3. Updates state/topics.json
@@ -485,6 +486,7 @@ Users receive the new cards via OTA update
 
 - `scripts/generate-cards.js` — main generation script (theme selection, API call, validation, file writes, PR description)
 - `scripts/card-stock.js` — stock size, refill rounds and weekly selection
+- `scripts/source-library.js` — finds candidate sources: graded, unused, not a copy of a used hadith, suited to the category
 - `scripts/verify-sources.js` — checks citations, gradings and Arabic against real Quran/hadith data
 - `scripts/validate-schema.js` — standalone schema validator (`validateCard`, `validateBatch`)
 - `state/card-stock.json` — verified cards waiting to be published (created by the first run)
