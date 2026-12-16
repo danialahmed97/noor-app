@@ -1,22 +1,37 @@
 // Weekly content generation for Noor.
 //
-// Picks a theme (or uses a manual override from state/topics.json), asks the
-// Anthropic API for 15 new content cards on that theme, validates them, and
-// appends the valid ones to src/data/content.js. Prints a PR description to
-// stdout. No external dependencies — relies on Node 20+'s built-in fetch.
+// 1. Refill: picks a theme (or uses overrideTheme from state/topics.json), asks
+//    the Anthropic API for cards, verifies them, and adds the good ones to the
+//    stock in state/card-stock.json (see card-stock.js).
+// 2. Publish: moves one week's cards from the stock into src/data/content.js.
+//    This still happens when the refill fails.
+//
+// Prints a PR description to stdout. No external dependencies — relies on
+// Node 20+'s built-in fetch.
 
 'use strict';
 
 const fs = require('fs');
 const path = require('path');
 const { validateBatch } = require('./validate-schema');
-const { verifyBatch, existingSourceKeys, parseSource, sourceKey } = require('./verify-sources');
+const { verifyBatch, existingSourceKeys } = require('./verify-sources');
+const {
+  TARGET_MIX,
+  CARDS_PER_WEEK,
+  STOCK_WEEKS,
+  countByCategory,
+  loadStock,
+  saveStock,
+  refill,
+  selectForWeek,
+  mainTheme,
+} = require('./card-stock');
 
 const ROOT_DIR = path.join(__dirname, '..');
 const CONTENT_PATH = path.join(ROOT_DIR, 'src', 'data', 'content.js');
 const STATE_PATH = path.join(ROOT_DIR, 'state', 'topics.json');
 const STATE_DIR = path.join(ROOT_DIR, 'state');
-const SPARES_PATH = path.join(ROOT_DIR, 'state', 'spare-cards.json');
+const STOCK_PATH = path.join(ROOT_DIR, 'state', 'card-stock.json');
 
 const ANTHROPIC_API_URL = 'https://api.anthropic.com/v1/messages';
 const ANTHROPIC_VERSION = '2023-06-01';
@@ -24,19 +39,13 @@ const MODEL = 'claude-sonnet-5-5';
 const GENERATION_MAX_TOKENS = 24000;
 const THEME_MAX_TOKENS = 2048;
 
-// Cards published per batch, by category. More are generated than needed
-// (GENERATE_MIX) because cards that fail source verification are dropped.
-const TARGET_MIX = { Story: 7, Dua: 4, Ayah: 3, Hadith: 1 };
-const GENERATE_MIX = { Story: 10, Dua: 6, Ayah: 4, Hadith: 2 };
-const CARDS_PER_BATCH = Object.values(TARGET_MIX).reduce((a, b) => a + b, 0);
-// Verified cards beyond TARGET_MIX are saved in state/spare-cards.json and
-// published first in later weeks. At most one week's worth per category.
-const MAX_SPARES = TARGET_MIX;
-const MIN_VALID_CARDS = 10;
 const FACT_CHECK_MAX_TOKENS = 16000;
 const THEME_HISTORY_LIMIT = 20;
-const RECENT_THEMES_TO_AVOID = 4;
+// Repeating a theme too soon mostly yields sources the app already uses.
+const RECENT_THEMES_TO_AVOID = 12;
 const GENERATION_ATTEMPTS = 2;
+const API_ATTEMPTS = 3;
+const API_RETRY_DELAY_MS = 5000;
 
 // JSON schemas for structured outputs (output_config.format). The API
 // constrains the model's output to these schemas, so responses always parse.
@@ -142,6 +151,9 @@ const EXAMPLE_CARDS = [
   },
 ];
 
+// Token usage per kind of call, reported in the PR.
+const usage = {};
+
 main().catch((err) => {
   console.error(`ERROR: ${err.message}`);
   process.exit(1);
@@ -149,95 +161,63 @@ main().catch((err) => {
 
 async function main() {
   const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) {
-    console.error('ERROR: ANTHROPIC_API_KEY environment variable is not set');
-    process.exit(1);
-  }
-
   const { source, existingIds, categoryCounts } = readExistingContent();
   const state = loadState();
-
-  let theme;
-  let reasoning;
-  if (typeof state.overrideTheme === 'string' && state.overrideTheme.trim()) {
-    theme = state.overrideTheme.trim();
-    reasoning = `Manual override set in state/topics.json (overrideTheme = "${theme}").`;
-  } else {
-    const picked = await pickTheme(apiKey, {
-      categoryCounts,
-      themeHistory: Array.isArray(state.themeHistory) ? state.themeHistory : [],
-    });
-    theme = picked.theme;
-    reasoning = picked.reasoning;
-  }
-
+  const themeHistory = Array.isArray(state.themeHistory) ? state.themeHistory : [];
+  const overrideTheme = (typeof state.overrideTheme === 'string' && state.overrideTheme.trim()) || null;
   const usedKeys = existingSourceKeys(source);
 
-  // Spares from earlier weeks go first. Re-check them (their source may have
-  // been used since); they passed the model fact-check when generated.
-  const spares = await loadSpares(usedKeys, existingIds);
-  const spareKeys = new Set(usedKeys);
-  const spareIds = new Set(existingIds);
-  for (const sp of spares) {
-    sp.keys.forEach((k) => spareKeys.add(k));
-    spareIds.add(sp.card.id);
+  const { pool, rounds, error } = await refill({
+    stock: loadStock(STOCK_PATH, { usedKeys, existingIds }),
+    overrideTheme,
+    usedKeys,
+    existingIds,
+    pickTheme: (themesThisRun) =>
+      pickTheme(apiKey, { categoryCounts, themeHistory: [...themeHistory, ...themesThisRun] }),
+    produce: (request) => produceCards(apiKey, request),
+  });
+  console.error(`Token usage: ${JSON.stringify(usage)}`);
+
+  const { selected, remaining } = selectForWeek(pool, overrideTheme);
+  if (selected.length === 0) {
+    throw new Error(`No verified cards to publish: the stock is empty and the refill added none. ${error || ''}`);
   }
 
-  const mix = generationMix(spares);
-  const generateTotal = Object.values(mix).reduce((a, b) => a + b, 0);
-  const cards =
-    generateTotal > 0
-      ? await generateCardsWithRetry(apiKey, { theme, existingIds: spareIds, usedKeys: spareKeys, mix })
-      : [];
+  // Keep the override for next week if this run produced nothing for it.
+  const overrideDone = selected.some((e) => e.theme === overrideTheme);
+  const newState = {
+    ...state,
+    // The theme being published (announced by the push notification), which can
+    // differ from the themes generated for stock in this run.
+    lastTheme: overrideDone ? overrideTheme : mainTheme(selected),
+    lastGeneratedAt: new Date().toISOString(),
+    overrideTheme: overrideDone ? null : overrideTheme,
+    themeHistory: [...themeHistory, ...rounds.map((r) => r.theme)].slice(-THEME_HISTORY_LIMIT),
+    batchCount: (state.batchCount || 0) + 1,
+  };
 
-  const { validCards: schemaValid, droppedCards, errors } = validateBatch(cards, spareIds);
+  fs.writeFileSync(CONTENT_PATH, appendCards(source, selected.map((e) => e.card)));
+  saveStock(STOCK_PATH, remaining);
+  saveState(newState);
 
-  if (droppedCards.length > 0) {
-    console.error(`Dropped ${droppedCards.length} card(s) during validation:`);
-    for (const e of errors) {
-      console.error(`  - ${e}`);
-    }
-  }
+  printPrSummary({ state: newState, selected, remaining, rounds, error });
+}
+
+// Generates one round of cards and returns those that pass every check.
+async function produceCards(apiKey, { theme, mix, usedKeys, existingIds }) {
+  const cards = await generateCardsWithRetry(apiKey, { theme, existingIds, usedKeys, mix });
+
+  const { validCards, droppedCards, errors } = validateBatch(cards, existingIds);
+  for (const e of errors) console.error(`Dropped by schema validation: ${e}`);
 
   // Source verification: deterministic checks against Quran/hadith data, then
   // a model fact-check of each card against the fetched source text.
-  const { verified, rejected } = await verifyBatch(schemaValid, { usedKeys: spareKeys });
+  const { verified, rejected: badSource } = await verifyBatch(validCards, { usedKeys });
   const { supported, unsupported } = await factCheck(apiKey, verified);
-  const verificationDrops = [...rejected, ...unsupported];
-  for (const d of verificationDrops) {
-    console.error(`Dropped by source verification: ${d.card.id}: ${d.reason}`);
-  }
+  const rejected = [...badSource, ...unsupported];
+  for (const d of rejected) console.error(`Dropped by source verification: ${d.card.id}: ${d.reason}`);
 
-  const today = new Date().toISOString().slice(0, 10);
-  const fresh = supported.map((v) => ({ ...v, fromTheme: theme, savedOn: today }));
-  const pool = [...spares, ...fresh]; // spares first, oldest first
-  const selected = selectByMix(pool);
-  const leftovers = pool.filter((v) => !selected.includes(v));
-  const validCards = selected.map((v) => v.card);
-
-  if (validCards.length < MIN_VALID_CARDS) {
-    console.error(
-      `ERROR: Only ${validCards.length} verified card(s), below the minimum of ${MIN_VALID_CARDS}. Aborting without writing changes.`
-    );
-    process.exit(1);
-  }
-
-  const updatedSource = appendCards(source, validCards);
-  fs.writeFileSync(CONTENT_PATH, updatedSource);
-
-  const newState = updateState(state, { theme });
-  saveState(newState);
-  const savedSpares = saveSpares(leftovers);
-
-  printPrSummary({
-    batchCount: newState.batchCount,
-    theme,
-    reasoning,
-    selected,
-    droppedCards,
-    verificationDrops,
-    savedSpares,
-  });
+  return { accepted: supported, rejected, invalid: droppedCards, generated: cards.length };
 }
 
 function readExistingContent() {
@@ -267,35 +247,53 @@ function saveState(state) {
   fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2) + '\n');
 }
 
-async function callAnthropic({ apiKey, system, messages, maxTokens, schema }) {
-  const response = await fetch(ANTHROPIC_API_URL, {
-    method: 'POST',
-    headers: {
-      'x-api-key': apiKey,
-      'anthropic-version': ANTHROPIC_VERSION,
-      'content-type': 'application/json',
-    },
-    body: JSON.stringify({
-      model: MODEL,
-      max_tokens: maxTokens,
-      // Sonnet 5.5 thinks by default and the thinking counts toward max_tokens.
-      // between_tools turns extended thinking off (same as Sonnet 4.5 behaviour).
-      thinking: { type: 'between_tools' },
-      system,
-      messages,
-      ...(schema ? { output_config: { format: { type: 'json_schema', schema } } } : {}),
-    }),
-  });
+// Sends a request, retrying rate limits and server errors so that a brief
+// outage doesn't throw away cards that were already generated.
+async function postToAnthropic(apiKey, body) {
+  if (!apiKey) throw new Error('ANTHROPIC_API_KEY environment variable is not set');
 
-  if (!response.ok) {
+  for (let attempt = 1; ; attempt++) {
+    const response = await fetch(ANTHROPIC_API_URL, {
+      method: 'POST',
+      headers: {
+        'x-api-key': apiKey,
+        'anthropic-version': ANTHROPIC_VERSION,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify(body),
+    });
+    if (response.ok) return response;
+
     const text = await response.text();
-    throw new Error(`Anthropic API error ${response.status}: ${text}`);
+    const retryable = response.status === 429 || response.status >= 500;
+    if (!retryable || attempt >= API_ATTEMPTS) {
+      throw new Error(`Anthropic API error ${response.status}: ${text}`);
+    }
+    await new Promise((r) => setTimeout(r, API_RETRY_DELAY_MS * 2 ** (attempt - 1)));
   }
+}
+
+async function callAnthropic({ apiKey, purpose, system, messages, maxTokens, schema }) {
+  const response = await postToAnthropic(apiKey, {
+    model: MODEL,
+    max_tokens: maxTokens,
+    // Sonnet 5.5 thinks by default and the thinking counts toward max_tokens.
+    // between_tools turns extended thinking off (same as Sonnet 4.5 behaviour).
+    thinking: { type: 'between_tools' },
+    system,
+    messages,
+    ...(schema ? { output_config: { format: { type: 'json_schema', schema } } } : {}),
+  });
 
   const data = await response.json();
   if (!Array.isArray(data.content)) {
     throw new Error(`Unexpected Anthropic API response shape: ${JSON.stringify(data)}`);
   }
+
+  const used = (usage[purpose] = usage[purpose] || { calls: 0, input: 0, output: 0 });
+  used.calls += 1;
+  used.input += data.usage?.input_tokens || 0;
+  used.output += data.usage?.output_tokens || 0;
 
   const text = data.content.map((block) => (block.type === 'text' ? block.text : '')).join('');
 
@@ -345,6 +343,7 @@ async function pickTheme(apiKey, { categoryCounts, themeHistory }) {
 
   const raw = await callAnthropic({
     apiKey,
+    purpose: 'Theme pick',
     system,
     messages: [{ role: 'user', content: userPrompt }],
     maxTokens: THEME_MAX_TOKENS,
@@ -395,8 +394,7 @@ function buildCardSystemPrompt(mix) {
     '',
     '## Batch composition',
     `Generate exactly ${total} cards: ${Object.entries(mix).filter(([, n]) => n > 0).map(([c, n]) => `${n} ${c}`).join(', ')}.`,
-    'Every card is checked against the real source afterwards and cards that fail are discarded,',
-    'so extra cards are requested.',
+    'Every card is checked against the real source afterwards and cards that fail are discarded.',
     '',
     '## Transliteration rules',
     '- Use full scholarly diacritics: ṣ ḍ ṭ ẓ ī ā ū ʿ ʾ',
@@ -446,6 +444,7 @@ async function generateCards(apiKey, { theme, existingIds, usedKeys, mix }) {
 
   return callAnthropic({
     apiKey,
+    purpose: 'Card generation',
     system,
     messages: [{ role: 'user', content: userPrompt }],
     maxTokens: GENERATION_MAX_TOKENS,
@@ -482,8 +481,7 @@ async function generateCardsWithRetry(apiKey, { theme, existingIds, usedKeys, mi
     );
   }
 
-  console.error(`ERROR: Card generation failed after ${GENERATION_ATTEMPTS} attempts`);
-  process.exit(1);
+  throw new Error(`Card generation failed after ${GENERATION_ATTEMPTS} attempts`);
 }
 
 const FACT_CHECK_SCHEMA = {
@@ -553,6 +551,7 @@ async function factCheck(apiKey, verified) {
 
   const raw = await callAnthropic({
     apiKey,
+    purpose: 'Fact-check',
     system,
     messages: [{ role: 'user', content: `Fact-check these ${items.length} cards:\n\n${items.join('\n\n')}` }],
     maxTokens: FACT_CHECK_MAX_TOKENS,
@@ -573,70 +572,6 @@ async function factCheck(apiKey, verified) {
     }
   }
   return { supported, unsupported };
-}
-
-// Loads saved spares and re-runs the source checks on them. Spares whose id
-// or source is now taken, or that fail a check, are dropped.
-async function loadSpares(usedKeys, existingIds) {
-  if (!fs.existsSync(SPARES_PATH)) return [];
-  const saved = JSON.parse(fs.readFileSync(SPARES_PATH, 'utf8')).cards || [];
-  const usable = saved.filter((sp) => sp && sp.card && !existingIds.has(sp.card.id));
-  const { verified, rejected } = await verifyBatch(
-    usable.map((sp) => sp.card),
-    { usedKeys }
-  );
-  for (const r of rejected) console.error(`Spare no longer usable: ${r.card.id}: ${r.reason}`);
-  return verified.map((v) => {
-    const sp = usable.find((x) => x.card.id === v.card.id);
-    return {
-      ...v,
-      spare: true,
-      fromTheme: sp.fromTheme,
-      savedOn: sp.savedOn,
-      keys: parseSource(v.card.source).map(sourceKey),
-    };
-  });
-}
-
-// How many fresh cards to request per category: what spares don't cover,
-// plus the usual allowance for cards that fail verification.
-function generationMix(spares) {
-  const have = {};
-  for (const sp of spares) have[sp.card.category] = (have[sp.card.category] || 0) + 1;
-  const mix = {};
-  for (const [cat, target] of Object.entries(TARGET_MIX)) {
-    const need = Math.max(0, target - (have[cat] || 0));
-    mix[cat] = need > 0 ? need + (GENERATE_MIX[cat] - target) : 0;
-  }
-  return mix;
-}
-
-// Saves verified cards that weren't published, oldest first, capped per category.
-function saveSpares(leftovers) {
-  const counts = {};
-  const kept = leftovers.filter(({ card }) => {
-    const n = counts[card.category] || 0;
-    if (n >= (MAX_SPARES[card.category] || 0)) return false;
-    counts[card.category] = n + 1;
-    return true;
-  });
-  const data = {
-    note: 'Verified cards saved by scripts/generate-cards.js; published first in later weeks.',
-    cards: kept.map(({ card, links, grade, fromTheme, savedOn }) => ({ card, links, grade, fromTheme, savedOn })),
-  };
-  fs.writeFileSync(SPARES_PATH, JSON.stringify(data, null, 2) + '\n');
-  return kept;
-}
-
-// Keeps up to TARGET_MIX cards per category, in generation order.
-function selectByMix(verified) {
-  const counts = {};
-  return verified.filter(({ card }) => {
-    const n = counts[card.category] || 0;
-    if (n >= (TARGET_MIX[card.category] || 0)) return false;
-    counts[card.category] = n + 1;
-    return true;
-  });
 }
 
 function saveFailedBatch(rawText) {
@@ -671,69 +606,75 @@ function appendCards(source, cards) {
   return `${before}\n\n${newEntries}${after}`;
 }
 
-function updateState(state, { theme }) {
-  const history = Array.isArray(state.themeHistory) ? state.themeHistory.slice() : [];
-  history.push(theme);
-  while (history.length > THEME_HISTORY_LIMIT) {
-    history.shift();
-  }
-
-  return {
-    ...state,
-    lastTheme: theme,
-    lastGeneratedAt: new Date().toISOString(),
-    overrideTheme: null,
-    themeHistory: history,
-    batchCount: (state.batchCount || 0) + 1,
-  };
+function formatMix(counts) {
+  return Object.keys(TARGET_MIX)
+    .map((cat) => `${cat}: ${counts[cat] || 0}`)
+    .join(', ');
 }
 
-function printPrSummary({ batchCount, theme, reasoning, selected, droppedCards, verificationDrops, savedSpares }) {
-  const breakdown = {};
-  for (const { card } of selected) {
-    breakdown[card.category] = (breakdown[card.category] || 0) + 1;
+function oneLine(text, max) {
+  return text.replace(/\s+/g, ' ').slice(0, max);
+}
+
+function printPrSummary({ state, selected, remaining, rounds, error }) {
+  const stockTarget = CARDS_PER_WEEK * STOCK_WEEKS;
+  const generated = rounds.reduce((n, r) => n + r.generated, 0);
+  const kept = rounds.reduce((n, r) => n + r.accepted.length, 0);
+
+  const warnings = [];
+  if (error) warnings.push(`The stock refill stopped early: ${oneLine(error, 300)}`);
+  if (selected.length < CARDS_PER_WEEK) {
+    warnings.push(`Only ${selected.length} of ${CARDS_PER_WEEK} cards were available this week.`);
   }
-  const breakdownStr =
-    Object.entries(breakdown)
-      .map(([cat, count]) => `${cat}: ${count}`)
-      .join(', ') || 'none';
-  const targetStr = Object.entries(TARGET_MIX)
-    .map(([cat, count]) => `${cat}: ${count}`)
-    .join(', ');
+  if (remaining.length < CARDS_PER_WEEK) {
+    warnings.push(`Less than one week of cards is left in stock (${remaining.length}).`);
+  }
+  if (state.overrideTheme) {
+    warnings.push(`No cards were ready for the override theme "${state.overrideTheme}"; it will be tried again next run.`);
+  }
 
-  const cardList = selected
-    .map(({ card, links, grade, spare, fromTheme, savedOn }) => {
-      const gradeStr = grade ? ` — ${grade}` : '';
-      const spareStr = spare ? ` _(spare from "${fromTheme}", ${savedOn})_` : '';
-      return `- \`${card.id}\` — ${card.source}${gradeStr}${spareStr}\n  ${links.join(' · ')}`;
-    })
-    .join('\n');
+  const cardList = selected.map(({ card, links, grade, theme, addedOn }) => {
+    const gradeStr = grade ? ` — ${grade}` : '';
+    return `- \`${card.id}\` — ${card.source}${gradeStr} _("${theme}", ${addedOn})_\n  ${links.join(' · ')}`;
+  });
 
-  const dropList = verificationDrops
-    .map(({ card, reason }) => `- \`${card.id}\` (${card.source}): ${reason.replace(/\s+/g, ' ').slice(0, 300)}`)
-    .join('\n');
+  const roundList = rounds.map(
+    (r) => `- **${r.theme}**: kept ${r.accepted.length} of ${r.generated}. ${oneLine(r.reasoning, 400)}`
+  );
+
+  const dropList = rounds.flatMap((r) => [
+    ...r.invalid.map(({ card, errors }) => `- \`${card && card.id}\`: ${oneLine(errors.join('; '), 300)}`),
+    ...r.rejected.map(({ card, reason }) => `- \`${card.id}\` (${card.source}): ${oneLine(reason, 300)}`),
+  ]);
+
+  const usageRows = Object.entries(usage).map(
+    ([purpose, u]) => `| ${purpose} | ${u.calls} | ${u.input} | ${u.output} |`
+  );
 
   const lines = [
-    `## 🌙 Weekly card batch #${batchCount}`,
+    `## 🌙 Weekly card batch #${state.batchCount}`,
     '',
-    `**Theme:** ${theme}`,
+    ...warnings.map((w) => `> ⚠️ ${w}\n`),
+    `**Main theme:** ${state.lastTheme}`,
     '',
-    `**Reasoning:** ${reasoning}`,
-    '',
-    '**Stats:**',
-    `- Total cards added: ${selected.length} (target ${CARDS_PER_BATCH})`,
-    `- By category: ${breakdownStr} (target ${targetStr})`,
-    `- Dropped by schema validation: ${droppedCards.length}`,
-    `- Dropped by source verification: ${verificationDrops.length}`,
-    `- From earlier weeks' spares: ${selected.filter((v) => v.spare).length}`,
-    `- Verified spares saved for next week: ${savedSpares.length}`,
+    `- Cards added: ${selected.length} of ${CARDS_PER_WEEK} (${formatMix(countByCategory(selected))})`,
+    `- Left in stock: ${remaining.length} of ${stockTarget} (${formatMix(countByCategory(remaining))})`,
     '',
     '**Cards added (each checked against the linked source):**',
-    cardList || '- (none)',
+    ...cardList,
     '',
-    '<details><summary>Cards dropped by source verification</summary>',
+    '### Stock refill',
+    `Generated ${generated} cards, kept ${kept}.`,
     '',
-    dropList || '- (none)',
+    ...roundList,
+    '',
+    '| Call | Requests | Input tokens | Output tokens |',
+    '|---|---|---|---|',
+    ...usageRows,
+    '',
+    '<details><summary>Cards dropped during the refill</summary>',
+    '',
+    ...(dropList.length ? dropList : ['- (none)']),
     '',
     '</details>',
     '',
@@ -746,7 +687,7 @@ function printPrSummary({ batchCount, theme, reasoning, selected, droppedCards, 
     '- [ ] Read Story cards in full for any detail not in the source',
     '- [ ] Confirm Arabic + transliteration alignment',
     '',
-    'Merge to main to publish via OTA.',
+    'Merge to main to publish via OTA. The stock is saved by this merge too, so merge before the next run.',
   ];
 
   console.log(lines.join('\n'));
