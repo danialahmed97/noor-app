@@ -17,7 +17,7 @@
 const fs = require('fs');
 const path = require('path');
 const { validateBatch } = require('./validate-schema');
-const { createSources, verifyBatch, existingSourceKeys } = require('./verify-sources');
+const { createSources, verifyBatch, existingSourceKeys, normalizeArabic } = require('./verify-sources');
 const { loadLibrary, findCandidates, exactExcerpt } = require('./source-library');
 const {
   TARGET_MIX,
@@ -171,7 +171,11 @@ async function main() {
   const overrideTheme = (typeof state.overrideTheme === 'string' && state.overrideTheme.trim()) || null;
   const usedKeys = existingSourceKeys(source);
   const stock = loadStock(STOCK_PATH, { usedKeys, existingIds });
-  const usedArabic = [...existingArabic(source), ...stock.map((e) => e.card.arabic).filter(Boolean)];
+  // What the app already shows, so that new cards don't repeat it.
+  const shown = {
+    arabic: [...existingArabic(source), ...stock.map((e) => e.card.arabic).filter(Boolean)],
+    stories: [...existingStories(source), ...storyHeadlines(stock)],
+  };
 
   const { pool, rounds, error } = await refill({
     stock,
@@ -180,7 +184,7 @@ async function main() {
     existingIds,
     pickTheme: (themesThisRun, fixedTheme) =>
       pickTheme(apiKey, { categoryCounts, themeHistory: [...themeHistory, ...themesThisRun], fixedTheme }),
-    produce: createProducer(apiKey, usedArabic),
+    produce: createProducer(apiKey, shown),
   });
   console.error(`Token usage: ${JSON.stringify(usage)}`);
 
@@ -211,7 +215,7 @@ async function main() {
 
 // Returns the function that makes one round of cards. Rounds share the source
 // data, and a source that failed twice isn't tried again in the same run.
-function createProducer(apiKey, usedArabic) {
+function createProducer(apiKey, shown) {
   const sources = createSources();
   const failedKeys = new Set();
   let library;
@@ -223,9 +227,9 @@ function createProducer(apiKey, usedArabic) {
       keywords,
       mix,
       usedKeys: new Set([...usedKeys, ...failedKeys]),
-      usedArabic,
+      usedArabic: shown.arabic,
     });
-    const chosen = await shortlist(apiKey, { theme, mix, candidates });
+    const chosen = await shortlist(apiKey, { theme, mix, candidates, toldStories: shown.stories });
     if (chosen.length === 0) return { accepted: [], rejected: [], generated: 0, rewritten: 0 };
 
     const check = (written) => checkCards(apiKey, { written, chosen, sources, usedKeys, existingIds });
@@ -250,10 +254,14 @@ function createProducer(apiKey, usedArabic) {
       failedKeys.add(chosen.find((c) => c.ref === r.ref).item.key);
       console.error(`Dropped ${r.card.id}: ${r.reason}`);
     }
-    usedArabic.push(...accepted.map((a) => a.card.arabic).filter(Boolean));
+    shown.arabic.push(...accepted.map((a) => a.card.arabic).filter(Boolean));
+    shown.stories.push(...storyHeadlines(accepted));
     return { accepted, rejected, generated: accepted.length + rejected.length, rewritten };
   };
 }
+
+// "Say" (singular or plural), which introduces a dua but isn't part of it.
+const SAY = /^(?:[وف]?قل|[وف]?قولوا)\s/;
 
 // Builds full cards from what the model wrote and runs every check on them.
 // `written` is a Map of ref → written fields, or null for a missing card.
@@ -276,6 +284,10 @@ async function checkCards(apiKey, { written, chosen, sources, usedKeys, existing
         reject('the Arabic is not one continuous, exact excerpt of the source Arabic');
         continue;
       }
+      if (candidate.category === 'Dua' && SAY.test(normalizeArabic(card.arabic))) {
+        reject('the dua starts with the instruction "Say"; begin with the words addressed to Allah');
+        continue;
+      }
     }
     const { errors } = validateBatch([card], existingIds);
     if (errors.length > 0) reject(errors.join('; '));
@@ -295,11 +307,16 @@ async function checkCards(apiKey, { written, chosen, sources, usedKeys, existing
   return { accepted: supported, rejected };
 }
 
+function storyHeadlines(entries) {
+  return entries.filter((e) => e.card.category === 'Story').map((e) => e.card.translation);
+}
+
 function buildCard({ category, item }, fields, existingIds) {
   const base = `${category.toLowerCase()}_${item.slug}`;
   let id = base;
   for (let n = 2; existingIds.has(id); n++) id = `${base}_${n}`;
-  const { arabic, transliteration, translation, explanation, tag } = fields || {};
+  const { arabic, transliteration, translation, tag } = fields || {};
+  const explanation = fields ? fields.explanation.replace(/\(ﷺ\)/g, 'ﷺ') : undefined; // the app's style
   return {
     id,
     category,
@@ -334,6 +351,11 @@ function readExistingContent() {
 
 function existingArabic(source) {
   return [...source.matchAll(/arabic:\s*"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]);
+}
+
+function existingStories(source) {
+  const headline = /category:\s*"Story",[\s\S]*?translation:\s*("(?:[^"\\]|\\.)*")/g;
+  return [...source.matchAll(headline)].map((m) => JSON.parse(m[1]));
 }
 
 function loadState() {
@@ -480,7 +502,7 @@ async function pickTheme(apiKey, { categoryCounts, themeHistory, fixedTheme }) {
 
 // Asks the model which candidate sources suit the theme. It sees only short
 // extracts and returns only refs, so this is cheap.
-async function shortlist(apiKey, { theme, mix, candidates }) {
+async function shortlist(apiKey, { theme, mix, candidates, toldStories }) {
   const system = [
     'You choose sources for Noor, an Islamic dawah app that shows short cards for daily reflection.',
     'For each category you get numbered candidate sources with a short extract. Pick the ones that',
@@ -488,13 +510,18 @@ async function shortlist(apiKey, { theme, mix, candidates }) {
     '',
     '- Ayah: a verse whose meaning is clear and complete on its own.',
     '- Hadith: a clear teaching that stands on its own.',
-    '- Dua: contains a supplication addressed to Allah that a Muslim today could say as their own.',
+    '- Dua: contains a complete supplication addressed to Allah that a Muslim today could say as',
+    '  their own.',
     '  Never words said to a person, words of Shaytan or of the people of the Fire, or a prayer',
     '  against someone. A good general dua is fine even if it is not about the theme.',
     '- Story: a real narrative with people, events and a lesson, not only a statement or a ruling.',
     '',
     'Skip sources that need scholarly explanation to avoid being misunderstood: legal rulings,',
-    'punishments, fighting, divorce and marital relations, slavery, or disputes between people.',
+    'punishments, fighting, divorce and marital relations, slavery, or disputes between people. Skip',
+    'them even when that is only the background, and skip sources that show a person of another',
+    'faith or people in a bad light.',
+    'Never pick a story whose main event is already told under "Stories already in the app", even from',
+    'a different surah or hadith, and never pick two sources that tell the same event.',
     'Skip sources that repeat the point of one you already picked. Returning fewer than asked is',
     'better than picking an unsuitable source. Return refs only, e.g. "S4".',
   ].join('\n');
@@ -505,6 +532,8 @@ async function shortlist(apiKey, { theme, mix, candidates }) {
       .map((c) => `${c.ref} [${c.item.source}] ${c.snippet}`);
     return `## ${category}: pick up to ${mix[category]}\n${list.join('\n') || '(none)'}`;
   });
+
+  if (mix.Story > 0) sections.push(`## Stories already in the app\n${toldStories.join('\n')}`);
 
   const picks = await callForJson({
     apiKey,
@@ -544,15 +573,18 @@ function buildWriterPrompt() {
     '- Do not turn your own words into a quote, or strengthen, soften or embellish what is said.',
     '- The headline must be just as accurate as the explanation.',
     '- Name narrators exactly as the source does.',
-    '- A reflection or lesson drawn from the source is welcome; make clear that it is a reflection.',
+    '- Keep exceptions and conditions. If the source says "except for Badr", do not say "never".',
+    '- A reflection or lesson drawn from the source is welcome. Write it as a natural part of the text,',
+    '  worded so that it is clearly your advice and not a quote. Never label it ("A reflection:").',
     '- If the source holds several narrations, they are versions of the same hadith.',
     '',
     '## Fields',
     '- ref: the ref of the source',
     '- arabic: null for Story. Otherwise copy ONE continuous excerpt from the source Arabic, word for',
     '  word with its diacritics: the key sentence (or the whole ayah if short), without the chain of',
-    '  narrators. For Dua, only the words of the supplication itself. The excerpt must keep its',
-    '  meaning when read alone.',
+    '  narrators. For Dua, only the words addressed to Allah (not "Say:"), and a complete request or',
+    '  praise rather than the closing words of a longer dua. The excerpt must keep its meaning when',
+    '  read alone.',
     '- transliteration: null for Story. Otherwise a scholarly transliteration of exactly that Arabic.',
     '- translation: for Ayah, Hadith and Dua, a faithful, clear English translation of exactly that',
     '  Arabic, wrapped in double quotes. For Story, a short headline without surrounding quotes.',
@@ -564,6 +596,9 @@ function buildWriterPrompt() {
     '- Use full scholarly diacritics: ṣ ḍ ṭ ẓ ī ā ū ʿ ʾ',
     '- Sun-letter handling: write as pronounced ("dunyā" not "al-dunyā")',
     '- Capitalize divine names and attributes (Allāh, Rabb, Raḥmān, Raḥīm, etc.)',
+    '',
+    '## Style',
+    'Use the names Muslims use (Musa, Ibrahim, Lut, not Moses, Abraham, Lot), and ﷺ without brackets.',
     '',
     '## Style examples',
     'Match the tone and formatting of these cards (Story explanations should be longer, as above):',
@@ -660,6 +695,9 @@ async function factCheck(apiKey, verified) {
     '  explanation: it must not describe something the source does not say.',
     '- It is a Dua card but its words are not a supplication to Allah that a Muslim could say (for',
     '  example, they are addressed to a person, or said by Shaytan or the people of the Fire).',
+    '- It leaves out an exception, condition or detail in a way that makes a statement untrue. For',
+    '  example, "he never missed a battle" when the source says "except for Badr". Compare every',
+    '  "never", "always", "all", "only" and "until" with the source.',
     '- The excerpt gives a misleading meaning when read without the rest of the source.',
     'A reflection, lesson or general encouragement drawn from the source is allowed and is not a',
     '"fact". When in doubt, answer "unsupported".',
