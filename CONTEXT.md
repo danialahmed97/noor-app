@@ -458,10 +458,12 @@ Saturday 04:00 IST
   │
   ▼
 weekly-cards.yml (GitHub Action)
-  │  1. Calls Anthropic API to pick a theme (or uses state/topics.json → overrideTheme)
-  │  2. Calls Anthropic API to generate 15 candidate cards for that theme
-  │  3. Validates cards against the schema (scripts/validate-schema.js)
-  │  4. Appends valid cards to src/data/content.js, updates state/topics.json
+  │  1. Refills the stock (state/card-stock.json) to this week's 15 cards + 2 weeks spare.
+  │     Each round: pick a theme (or overrideTheme) → generate → validate the schema →
+  │     verify against Quran/hadith data → model fact-check
+  │  2. Moves 15 cards, oldest first, from the stock to src/data/content.js.
+  │     Happens even if the refill fails; the PR shows a warning when it did
+  │  3. Updates state/topics.json
   ▼
 Opens a PR to main (label: auto-generated, content-review)
   │
@@ -482,8 +484,11 @@ Users receive the new cards via OTA update
 **Where the pieces live:**
 
 - `scripts/generate-cards.js` — main generation script (theme selection, API call, validation, file writes, PR description)
+- `scripts/card-stock.js` — stock size, refill rounds and weekly selection
+- `scripts/verify-sources.js` — checks citations, gradings and Arabic against real Quran/hadith data
 - `scripts/validate-schema.js` — standalone schema validator (`validateCard`, `validateBatch`)
-- `state/topics.json` — tracks `lastTheme`, `lastGeneratedAt`, `themeHistory`, `batchCount`, and `overrideTheme`
+- `state/card-stock.json` — verified cards waiting to be published (created by the first run)
+- `state/topics.json` — tracks `lastTheme` (the theme last published, used in the push notification), `lastGeneratedAt`, `themeHistory`, `batchCount`, and `overrideTheme`
 - `.github/workflows/weekly-cards.yml` — scheduled generation + PR creation
 - `.github/workflows/deploy-update.yml` — OTA publish on merge to main
 
@@ -492,7 +497,9 @@ Users receive the new cards via OTA update
 - `ANTHROPIC_API_KEY` — used by `weekly-cards.yml` to call the Anthropic API
 - `EAS_TOKEN` — used by `deploy-update.yml` to authenticate `eas update`
 
-**Overriding the theme:** Edit `state/topics.json`, set `"overrideTheme": "your theme"`, commit to `main`. The next Saturday run will use that theme verbatim (with reasoning `"Manual override..."`) instead of asking Claude to pick one, and will clear `overrideTheme` back to `null` afterwards.
+**Overriding the theme:** Edit `state/topics.json`, set `"overrideTheme": "your theme"`, commit to `main`. The next Saturday run will use that theme verbatim (with reasoning `"Manual override..."`) instead of asking Claude to pick one, and will clear `overrideTheme` back to `null` afterwards. Override cards skip the stock queue and are published that same week; if none pass verification, the override is kept for the next run.
+
+**Merge before the next run:** The stock only changes when the weekly PR is merged. If a PR is left open, the next run starts from the old stock and proposes many of the same cards again.
 
 **Disabling temporarily:** Comment out the `schedule:` block in `.github/workflows/weekly-cards.yml`. `workflow_dispatch` still allows manual runs.
 

@@ -8,7 +8,7 @@
     "ios": "expo run:ios",
     "build:aab": "scripts/build-android.sh production",
     "build:apk": "scripts/build-android.sh preview",
-    "test:verify": "node --test scripts/verify-sources.test.js",
+    "test:verify": "node --test scripts/*.test.js",
     "audit:content": "node scripts/verify-sources.js"
   },
   "dependencies": {

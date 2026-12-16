@@ -16,15 +16,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Test source verification
-        run: node --test scripts/verify-sources.test.js
+      - name: Test card scripts
+        run: node --test scripts/*.test.js
       - name: Generate cards
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           node scripts/generate-cards.js > pr-body.md
       - name: Upload failed batch responses
-        if: failure()
+        if: always()  # a failed refill no longer fails the job
         uses: actions/upload-artifact@v4
         with:
           name: failed-batches
