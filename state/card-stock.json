@@ -3,215 +3,6 @@
   "cards": [
     {
       "card": {
-        "id": "dua_nasai_5523",
-        "category": "Dua",
-        "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ مَا عَمِلْتُ وَمِنْ شَرِّ مَا لَمْ أَعْمَلْ",
-        "transliteration": "Allāhumma innī aʿūdhu bika min sharri mā ʿamiltu wa min sharri mā lam aʿmal",
-        "translation": "\"O Allah, I seek refuge with You from the evil of what I have done, and from the evil of what I have not done yet.\"",
-        "explanation": "Aisha said this was the supplication the Messenger of Allah ﷺ said the most before he died. It asks Allah for protection from the harm of our past deeds and from wrongs we have yet to do. Make it your own: ask Allah to keep you safe from your past and your future.",
-        "source": "Sunan an-Nasa'i • The Book of Seeking Refuge with Allah • #5523",
-        "sourceType": "Dua",
-        "tag": "Refuge"
-      },
-      "links": [
-        "https://sunnah.com/nasai:5523"
-      ],
-      "grade": "Abu Ghuddah: Sahih; Al-Albani: Sahih; Zubair Ali Zai: Sahih",
-      "theme": "Repentance and Forgiveness: Tawbah and the Door of Mercy",
-      "addedOn": "2026-12-19"
-    },
-    {
-      "card": {
-        "id": "ayah_5_39",
-        "category": "Ayah",
-        "arabic": "فَمَنْ تَابَ مِنْ بَعْدِ ظُلْمِهِ وَأَصْلَحَ فَإِنَّ اللَّهَ يَتُوبُ عَلَيْهِ ۗ إِنَّ اللَّهَ غَفُورٌ رَحِيمٌ",
-        "transliteration": "Faman tāba min baʿdi ẓulmihi wa aṣlaḥa fa-innallāha yatūbu ʿalayh, innallāha Ghafūrun Raḥīm",
-        "translation": "\"But whoever repents after his wrongdoing and reforms, indeed, Allah will turn to him in forgiveness. Indeed, Allah is Forgiving and Merciful.\"",
-        "explanation": "Allah promises to turn in forgiveness to the one who repents after wrongdoing and reforms himself. Repentance is not only regret; it is followed by putting things right. However heavy the past feels, the door of His mercy stays open to anyone who returns and mends their ways.",
-        "source": "Surah Al-Ma'idah • 5:39",
-        "sourceType": "Quran",
-        "tag": "Forgiveness"
-      },
-      "links": [
-        "https://quran.com/5/39"
-      ],
-      "grade": null,
-      "theme": "Repentance and Forgiveness: Tawbah and the Door of Mercy",
-      "addedOn": "2026-12-19"
-    },
-    {
-      "card": {
-        "id": "ayah_42_25",
-        "category": "Ayah",
-        "arabic": "وَهُوَ الَّذِي يَقْبَلُ التَّوْبَةَ عَنْ عِبَادِهِ وَيَعْفُو عَنِ السَّيِّئَاتِ وَيَعْلَمُ مَا تَفْعَلُونَ",
-        "transliteration": "Wa huwal-ladhī yaqbalut-tawbata ʿan ʿibādihi wa yaʿfū ʿanis-sayyi'āti wa yaʿlamu mā tafʿalūn",
-        "translation": "\"And it is He who accepts repentance from His servants and pardons misdeeds, and He knows what you do.\"",
-        "explanation": "Allah is the One who accepts repentance and pardons misdeeds, and He also knows everything you do. Nothing is hidden from Him, yet He still welcomes those who return. Do not hide from Him in shame; turn to the One who already knows and is ready to forgive.",
-        "source": "Surah Ash-Shura • 42:25",
-        "sourceType": "Quran",
-        "tag": "Mercy"
-      },
-      "links": [
-        "https://quran.com/42/25"
-      ],
-      "grade": null,
-      "theme": "Repentance and Forgiveness: Tawbah and the Door of Mercy",
-      "addedOn": "2026-12-19"
-    },
-    {
-      "card": {
-        "id": "ayah_9_104",
-        "category": "Ayah",
-        "arabic": "أَلَمْ يَعْلَمُوا أَنَّ اللَّهَ هُوَ يَقْبَلُ التَّوْبَةَ عَنْ عِبَادِهِ وَيَأْخُذُ الصَّدَقَاتِ وَأَنَّ اللَّهَ هُوَ التَّوَّابُ الرَّحِيمُ",
-        "transliteration": "Alam yaʿlamū annallāha huwa yaqbalut-tawbata ʿan ʿibādihi wa ya'khudhuṣ-ṣadaqāt, wa annallāha huwat-Tawwābur-Raḥīm",
-        "translation": "\"Do they not know that it is Allah who accepts repentance from His servants and receives charities and that it is Allah who is the Accepting of repentance, the Merciful?\"",
-        "explanation": "Allah asks whether people do not know that He accepts repentance from His servants and receives their charities, and that He is the Accepting of repentance, the Merciful. Let this reassure you: your return to Him and your giving are both received by a Lord who is ever merciful.",
-        "source": "Surah At-Tawbah • 9:104",
-        "sourceType": "Quran",
-        "tag": "Tawbah"
-      },
-      "links": [
-        "https://quran.com/9/104"
-      ],
-      "grade": null,
-      "theme": "Repentance and Forgiveness: Tawbah and the Door of Mercy",
-      "addedOn": "2026-12-19"
-    },
-    {
-      "card": {
-        "id": "hadith_ibnmajah_4244",
-        "category": "Hadith",
-        "arabic": "إِنَّ الْمُؤْمِنَ إِذَا أَذْنَبَ كَانَتْ نُكْتَةٌ سَوْدَاءُ فِي قَلْبِهِ فَإِنْ تَابَ وَنَزَعَ وَاسْتَغْفَرَ صُقِلَ قَلْبُهُ فَإِنْ زَادَ زَادَتْ",
-        "transliteration": "Innal-mu'mina idhā adhnaba kānat nuktatun sawdā'u fī qalbih, fa-in tāba wa nazaʿa wastaghfara ṣuqila qalbuh, fa-in zāda zādat",
-        "translation": "\"When the believer commits a sin, a black spot appears on his heart. If he repents, gives it up and seeks forgiveness, his heart is polished. But if the sin increases, the spot increases.\"",
-        "explanation": "Abu Hurairah reported that the Prophet ﷺ described how sin leaves a black spot on the believer's heart. Repentance, giving up the sin and seeking forgiveness polish the heart clean, but continuing in sin makes the spot grow. Do not delay: repent quickly, before the stain spreads.",
-        "source": "Sunan Ibn Majah • Zuhd • #4244",
-        "sourceType": "Hadith",
-        "tag": "Heart"
-      },
-      "links": [
-        "https://sunnah.com/ibnmajah:4244"
-      ],
-      "grade": "Al-Albani: Hasan; Muhammad Fouad Abd al-Baqi: Hasan; Zubair Ali Zai: Daif",
-      "theme": "Repentance and Forgiveness: Tawbah and the Door of Mercy",
-      "addedOn": "2026-12-19"
-    },
-    {
-      "card": {
-        "id": "dua_tirmidhi_3576",
-        "category": "Dua",
-        "arabic": "اللَّهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُمْ وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ",
-        "transliteration": "Allāhumma bārik lahum fī mā razaqtahum waghfir lahum warḥamhum",
-        "translation": "\"O Allah, bless for them what You have provided them, and forgive them, and have mercy on them.\"",
-        "explanation": "The Prophet ﷺ made this dua for a host after eating at his home. Abdullah bin Busr's father asked him, \"Supplicate for us,\" and he ﷺ prayed these words. Pray them for your parents and hosts: ask Allah for blessing in their provision, forgiveness for them, and mercy upon them.",
-        "source": "Jami' at-Tirmidhi • Chapters on Supplication • #3576",
-        "sourceType": "Dua",
-        "tag": "Hospitality"
-      },
-      "links": [
-        "https://sunnah.com/tirmidhi:3576"
-      ],
-      "grade": "Ahmad Muhammad Shakir: Sahih; Al-Albani: Sahih; Bashar Awad Maarouf: Hasan Sahih; Zubair Ali Zai: Sahih Muslim",
-      "theme": "Honoring Parents: Birr al-Walidayn",
-      "addedOn": "2026-12-19"
-    },
-    {
-      "card": {
-        "id": "story_tirmidhi_3243",
-        "category": "Story",
-        "arabic": null,
-        "transliteration": null,
-        "translation": "How Can I Be Comfortable? Hasbunallah wa Ni'mal Wakil",
-        "explanation": "Abu Sa'eed Al-Khudri narrated that the Messenger of Allah ﷺ said: \"How can I be comfortable when the one with the horn is holding it in his lips and his forehead is leaning forward, waiting to be given permission to blow?\" The Muslims asked him: \"So what should we say, O Messenger of Allah?\" He told them to say: \"Allah is sufficient for us and what a good protector He is. We rely upon Allah.\" Notice that the Prophet ﷺ was not describing a distant event as a mere story; he was describing a matter so grave that comfort feels impossible, and his companions did not freeze in fear but asked what they should do. The answer he gave was not a plan, a tool or a strategy, but a statement of reliance on Allah. The lesson is that when the weight of the Hereafter or any overwhelming matter presses on the heart, the believer is taught to turn to Allah, who is sufficient and the best protector. Keep these words on your tongue and let them settle in your heart, so that awareness of what is coming leads you to trust Allah rather than to despair.",
-        "source": "Jami' at-Tirmidhi • Chapters on Tafsir • #3243",
-        "sourceType": "Story",
-        "tag": "Tawakkul"
-      },
-      "links": [
-        "https://sunnah.com/tirmidhi:3243"
-      ],
-      "grade": "Ahmad Muhammad Shakir: Sahih; Al-Albani: Sahih; Zubair Ali Zai: Daif",
-      "theme": "Reliance on Allah: Tawakkul and Trusting His Plan",
-      "addedOn": "2026-12-19"
-    },
-    {
-      "card": {
-        "id": "dua_ibnmajah_3876",
-        "category": "Dua",
-        "arabic": "اللَّهُمَّ أَسْلَمْتُ وَجْهِي إِلَيْكَ وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ وَفَوَّضْتُ أَمْرِي إِلَيْكَ رَغْبَةً وَرَهْبَةً إِلَيْكَ لاَ مَلْجَأَ وَلاَ مَنْجَى مِنْكَ إِلاَّ إِلَيْكَ",
-        "transliteration": "Allāhumma aslamtu wajhī ilayka, wa alja'tu ẓahrī ilayka, wa fawwaḍtu amrī ilayka, raghbatan wa rahbatan ilayka, lā malja'a wa lā manjā minka illā ilayka",
-        "translation": "\"O Allah, I have submitted my face to You, I have turned my back to You in reliance, and I have entrusted my affair to You, in hope and in fear of You. There is no refuge and no escape from You except to You.\"",
-        "explanation": "The Prophet ﷺ taught a man to say this when going to his bed. It places your whole self and your affairs in Allah's hands before sleep. He ﷺ said that if you die that night you die upon the Fitrah, and if you wake you wake having gained much good.",
-        "source": "Sunan Ibn Majah • Supplication • #3876",
-        "sourceType": "Dua",
-        "tag": "Bedtime Dua"
-      },
-      "links": [
-        "https://sunnah.com/ibnmajah:3876"
-      ],
-      "grade": "Al-Albani: Sahih; Muhammad Fouad Abd al-Baqi: Sahih; Shuaib Al Arnaut: Sahih; Zubair Ali Zai: Sahih",
-      "theme": "Reliance on Allah: Tawakkul and Trusting His Plan",
-      "addedOn": "2026-12-19"
-    },
-    {
-      "card": {
-        "id": "dua_tirmidhi_3427",
-        "category": "Dua",
-        "arabic": "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نَزِلَّ أَوْ نَضِلَّ أَوْ نَظْلِمَ أَوْ نُظْلَمَ أَوْ نَجْهَلَ أَوْ يُجْهَلَ عَلَيْنَا",
-        "transliteration": "Bismillāh, tawakkaltu ʿalā Allāh. Allāhumma innā naʿūdhu bika min an nazilla aw naḍilla, aw naẓlima aw nuẓlam, aw najhala aw yujhala ʿalaynā",
-        "translation": "\"In the Name of Allah, I place my trust in Allah. O Allah, we seek refuge in You from slipping, or going astray, or doing wrong or being wronged, or acting ignorantly or being treated ignorantly.\"",
-        "explanation": "Umm Salamah narrated that the Prophet ﷺ would say this whenever he left his house. It begins with trust in Allah, then asks His protection from slipping, going astray, wronging others, being wronged, and ignorance. Make it your habit each time you step out the door.",
-        "source": "Jami' at-Tirmidhi • Chapters on Supplication • #3427",
-        "sourceType": "Dua",
-        "tag": "Leaving Home"
-      },
-      "links": [
-        "https://sunnah.com/tirmidhi:3427"
-      ],
-      "grade": "Ahmad Muhammad Shakir: Sahih; Al-Albani: Sahih; Bashar Awad Maarouf: Hasan Sahih; Zubair Ali Zai: Daif",
-      "theme": "Reliance on Allah: Tawakkul and Trusting His Plan",
-      "addedOn": "2026-12-19"
-    },
-    {
-      "card": {
-        "id": "story_bukhari_86",
-        "category": "Story",
-        "arabic": null,
-        "transliteration": null,
-        "translation": "Asma' and the Eclipse Prayer — What Will You Say About Muhammad ﷺ?",
-        "explanation": "Asma' came to Aisha while she was praying and asked what had happened to the people. Aisha pointed to the sky and said \"Subhan Allah\"; by a nod she told Asma' there was a sign. Asma' joined the eclipse prayer and stood until she was nearly unconscious, then poured water on her head. Afterwards the Prophet ﷺ praised Allah and said he had just seen what he had never seen before, including Paradise and Hell. He told them they will be tried in their graves, in a trial like or nearly like that of the Dajjal. Each person will be asked what they know about Muhammad ﷺ. The faithful believer will say he is Allah's Messenger, who came with clear evidences and guidance, and the angels will tell him to sleep in peace. The hypocrite or doubter will say, \"I do not know, but I heard people saying something and so I said it.\" The lesson: seek real knowledge of the Messenger ﷺ now, so that your answer in the grave comes from certainty and not from repeating what others say.",
-        "source": "Sahih al-Bukhari • Knowledge • #86",
-        "sourceType": "Story",
-        "tag": "Knowledge"
-      },
-      "links": [
-        "https://sunnah.com/bukhari:86"
-      ],
-      "grade": "Sahih al-Bukhari (Sahih)",
-      "theme": "The Virtue of Seeking Knowledge: Ilm and the Path to Understanding",
-      "addedOn": "2026-12-26"
-    },
-    {
-      "card": {
-        "id": "story_bukhari_7310",
-        "category": "Story",
-        "arabic": null,
-        "transliteration": null,
-        "translation": "The Women Who Asked for a Day of Knowledge",
-        "explanation": "A woman came to Allah's Messenger ﷺ and said that men alone were benefiting from his teachings. She asked him to devote a day of his time to the women, so that they could come and be taught of what Allah had taught him. He told them to gather on a certain day at a certain place. They gathered, and he came and taught them of what Allah had taught him. He then told them that any woman among them who loses three children will have them as a screen for her from the Fire. A woman asked, \"And if she lost two?\" She repeated it twice, and he answered, \"Even two, even two, even two!\" The lesson: the desire for knowledge should be pursued and never held back, whoever you are. These women asked for their own time to learn, and the Prophet ﷺ granted it. Ask for knowledge, make time for it, and ask your questions without hesitation, for they brought a gift of mercy to the believers.",
-        "source": "Sahih al-Bukhari • Holding Fast to the Qur'an and Sunnah • #7310",
-        "sourceType": "Story",
-        "tag": "Seeking Knowledge"
-      },
-      "links": [
-        "https://sunnah.com/bukhari:7310"
-      ],
-      "grade": "Sahih al-Bukhari (Sahih)",
-      "theme": "The Virtue of Seeking Knowledge: Ilm and the Path to Understanding",
-      "addedOn": "2026-12-26"
-    },
-    {
-      "card": {
         "id": "dua_2_129",
         "category": "Dua",
         "arabic": "رَبَّنَا وَابْعَثْ فِيهِمْ رَسُولًا مِنْهُمْ يَتْلُو عَلَيْهِمْ آيَاتِكَ وَيُعَلِّمُهُمُ الْكِتَابَ وَالْحِكْمَةَ وَيُزَكِّيهِمْ",
@@ -307,44 +98,6 @@
     },
     {
       "card": {
-        "id": "story_bukhari_2567",
-        "category": "Story",
-        "arabic": null,
-        "transliteration": null,
-        "translation": "The Ansar Neighbors Who Shared Their Milk",
-        "explanation": "Aisha told her nephew Urwa that they would see the crescent, then another, then another: three crescents in two months, and no fire was lit for cooking in the houses of Allah's Messenger ﷺ. When Urwa asked what sustained them, she answered: the two black things, dates and water. But their neighbors from the Ansar had Manaih, and they used to present some of their milk to the Messenger of Allah ﷺ, who would then give it to them to drink. The lesson is that a neighbor's small gift can sustain a household through hardship. Do not look down on what you share, and do not hold it back: a cup of milk or a plate of food may be exactly what someone next door needs. Be a neighbor who notices, and who gives.",
-        "source": "Sahih al-Bukhari • Gifts • #2567",
-        "sourceType": "Story",
-        "tag": "Neighbors"
-      },
-      "links": [
-        "https://sunnah.com/bukhari:2567"
-      ],
-      "grade": "Sahih al-Bukhari (Sahih)",
-      "theme": "Kindness to Neighbors and the Rights of Good Neighborliness",
-      "addedOn": "2026-12-26"
-    },
-    {
-      "card": {
-        "id": "story_ibnmajah_4145",
-        "category": "Story",
-        "arabic": null,
-        "transliteration": null,
-        "translation": "Sincere Neighbors Among the Ansar",
-        "explanation": "Aishah said a month would come when no smoke was seen in any of the households of the family of Muhammad ﷺ, meaning no cooking fire was lit. When she was asked what they ate, she said: the two black ones, dates and water. Then she mentioned that they had neighbors among the Ansar, sincere neighbors, who had domestic sheep and used to send some of their milk to them. The narrator Muhammad added that they were nine households. The lesson is that even homes of great hardship were carried by the generosity of those next door. Be a sincere neighbor: send something, even if small, and know that your gift may be someone's relief.",
-        "source": "Sunan Ibn Majah • Zuhd • #4145",
-        "sourceType": "Story",
-        "tag": "Neighbors"
-      },
-      "links": [
-        "https://sunnah.com/ibnmajah:4145"
-      ],
-      "grade": "Al-Albani: Hasan Sahih; Muhammad Fouad Abd al-Baqi: Hasan Sahih; Shuaib Al Arnaut: Hasan; Zubair Ali Zai: Isnaad Hasan",
-      "theme": "Kindness to Neighbors and the Rights of Good Neighborliness",
-      "addedOn": "2026-12-26"
-    },
-    {
-      "card": {
         "id": "dua_23_94",
         "category": "Dua",
         "arabic": "رَبِّ فَلَا تَجْعَلْنِي فِي الْقَوْمِ الظَّالِمِينَ",
@@ -360,44 +113,6 @@
       ],
       "grade": null,
       "theme": "Kindness to Neighbors and the Rights of Good Neighborliness",
-      "addedOn": "2026-12-26"
-    },
-    {
-      "card": {
-        "id": "story_ibnmajah_530",
-        "category": "Story",
-        "arabic": null,
-        "transliteration": null,
-        "translation": "The Bedouin Who Narrowed Allah's Mercy",
-        "explanation": "Wathilah bin Asqa' narrated that a Bedouin came to the Prophet ﷺ and prayed: \"O Allah, have mercy on me and Muhammad, and do not allow anyone else to share in Your Mercy.\" The Prophet ﷺ said to him: \"You have placed restrictions on something that is vast, woe to you!\" Then the Bedouin spread his legs and urinated. The Companions told him to stop, but the Messenger of Allah ﷺ said: \"Let him be.\" He then called for a vessel of water and poured it over the urine. Two lessons stand out. First, Allah's mercy is vast, and we should never ask Him to keep it only for ourselves or to withhold it from others. Hoping for mercy for everyone is a sign of a wide heart. Second, the Prophet ﷺ answered ignorance with patience and gentleness, correcting the mistake with calm and not with harshness. If the Prophet ﷺ was this gentle with a man who knew no better, we should be gentle with one another, and we should never think that Allah's mercy has limits.",
-        "source": "Sunan Ibn Majah • The Book of Purification and its Sunnah • #530",
-        "sourceType": "Story",
-        "tag": "Mercy"
-      },
-      "links": [
-        "https://sunnah.com/ibnmajah:530"
-      ],
-      "grade": "Al-Albani: Sahih; Muhammad Fouad Abd al-Baqi: Sahih Lighairihi; Zubair Ali Zai: Hasan",
-      "theme": "Hope in Allah's Mercy and Avoiding Despair (Raja' and Ar-Rahman's Vast Mercy)",
-      "addedOn": "2026-12-26"
-    },
-    {
-      "card": {
-        "id": "story_muslim_2687",
-        "category": "Story",
-        "arabic": null,
-        "transliteration": null,
-        "translation": "Allah Meets Even the Earth-Filling Sinner With Pardon",
-        "explanation": "Abu Dharr reported that the Messenger of Allah ﷺ said that Allah, the Exalted and Glorious, stated: whoever comes with goodness will have ten like it and even more. Whoever comes with vice is only called to account for that, and Allah may even forgive him as He wills. Then comes a beautiful picture of closeness. Whoever draws near to Allah by a span, Allah draws near to him by a cubit. Whoever draws near by a cubit, Allah draws near by the space covered by two hands. And whoever walks towards Allah, He rushes towards him. Finally, whoever meets Allah with sins filling the earth, but without associating anything with Him, Allah will meet him with pardon of the same vastness. The lesson is clear: despair has no place in the heart of a believer. Take one small step towards Allah, and He answers with far more. No sin is too large for His forgiveness, as long as we hold to Tawhid and return to Him.",
-        "source": "Sahih Muslim • The Book Pertaining to the Remembrance of Allah, Supplication, Repentance and Seeking Forgiveness • #2687",
-        "sourceType": "Story",
-        "tag": "Forgiveness"
-      },
-      "links": [
-        "https://sunnah.com/muslim:2687"
-      ],
-      "grade": "Sahih Muslim (Sahih)",
-      "theme": "Hope in Allah's Mercy and Avoiding Despair (Raja' and Ar-Rahman's Vast Mercy)",
       "addedOn": "2026-12-26"
     },
     {
@@ -475,6 +190,272 @@
       "grade": null,
       "theme": "Truthfulness and Honesty: The Way of As-Siddiqin",
       "addedOn": "2026-12-26"
+    },
+    {
+      "card": {
+        "id": "story_nasai_2069",
+        "category": "Story",
+        "arabic": null,
+        "transliteration": null,
+        "translation": "Two Graves and a Palm Stalk — Gossip Is Not a Small Matter",
+        "explanation": "Ibn Abbas reported that the Messenger of Allah ﷺ passed by two graves and said that their occupants were being punished, though not for anything difficult to avoid. One used not to take care to avoid getting urine on his body or clothes, and the other used to walk about spreading gossip. Then he took a fresh palm stalk, broke it in half, and planted one half on each grave. The people asked why he had done that, and he said: may it be reduced for them so long as this does not dry out. The story shows that gossip is counted alongside a lapse in purity, and both were avoidable. What feels like harmless chatter about others can carry a real burden. Let this move us to guard our tongues and to be careful about cleanliness, two habits that cost little but matter greatly.",
+        "source": "Sunan an-Nasa'i • The Book of Funerals • #2069",
+        "sourceType": "Story",
+        "tag": "Gossip"
+      },
+      "links": [
+        "https://sunnah.com/nasai:2069"
+      ],
+      "grade": "Abu Ghuddah: Sahih; Al-Albani: Sahih; Zubair Ali Zai: Hasan",
+      "theme": "Guarding the Tongue: The Etiquette of Speech",
+      "addedOn": "2027-01-01"
+    },
+    {
+      "card": {
+        "id": "story_bukhari_6395",
+        "category": "Story",
+        "arabic": null,
+        "transliteration": null,
+        "translation": "Aisha and the Jews' Greeting — Answer with Gentleness",
+        "explanation": "Aisha narrated that some Jews used to greet the Prophet ﷺ by saying \"As-Samu alaika,\" meaning death be upon you. She understood what they said and replied, \"As-Samu alaikum wal-la'na,\" meaning death and Allah's curse be upon you. The Prophet ﷺ told her, \"Be gentle and calm, O Aisha, as Allah likes gentleness in all affairs.\" She asked whether he had not heard what they said, and he answered that she had not heard him reply with \"Alaikum,\" the same be upon you. The Prophet ﷺ answered the insult briefly and without cursing. When words are aimed at us, we can hold our tongue, choose a calm reply, and remember that Allah likes gentleness in all affairs.",
+        "source": "Sahih al-Bukhari • Invocations • #6395",
+        "sourceType": "Story",
+        "tag": "Gentleness"
+      },
+      "links": [
+        "https://sunnah.com/bukhari:6395"
+      ],
+      "grade": "Sahih al-Bukhari (Sahih)",
+      "theme": "Guarding the Tongue: The Etiquette of Speech",
+      "addedOn": "2027-01-01"
+    },
+    {
+      "card": {
+        "id": "story_bukhari_5388",
+        "category": "Story",
+        "arabic": null,
+        "transliteration": null,
+        "translation": "Dhatin-Nataqain — Answering Taunts with Honor",
+        "explanation": "Wahb bin Kaisan reported that the people of Sham taunted Abdullah bin Az-Zubair by calling him the son of Dhatin-Nataqain, the woman of the two waist-belts. His mother Asma said to him, \"O my son, they taunt you with Nataqain. Do you know what the Nataqain were?\" She explained that it was her waist-belt, which she had divided into two parts. With one part she tied the water skin of Allah's Messenger ﷺ, and with the other she tied his food container. What was meant as a taunt was in fact a mark of honor, a sign of her service to the Prophet ﷺ. Mockery says more about the speaker than the one mocked. When people ridicule us, we can answer with truth and dignity, and we should take care never to hurl such words at others.",
+        "source": "Sahih al-Bukhari • Food, Meals • #5388",
+        "sourceType": "Story",
+        "tag": "Dignity"
+      },
+      "links": [
+        "https://sunnah.com/bukhari:5388"
+      ],
+      "grade": "Sahih al-Bukhari (Sahih)",
+      "theme": "Guarding the Tongue: The Etiquette of Speech",
+      "addedOn": "2027-01-01"
+    },
+    {
+      "card": {
+        "id": "story_nasai_4714",
+        "category": "Story",
+        "arabic": null,
+        "transliteration": null,
+        "translation": "The Murdered Man at Khaibar — Justice Without Hasty Claims",
+        "explanation": "Sahl bin Abi Hathmah reported that Abdullah bin Sahl and Muhayysah went to Khaibar, where a peace treaty was in force. Muhayysah later found Abdullah lying dead in his blood, buried him, and came to Madinah. Abdur-Rahman, Huwayysah and Muhayysah came to the Messenger of Allah ﷺ, and Abdur-Rahman began to speak, but the Prophet ﷺ said, \"Let the elders speak first.\" He asked whether they would swear fifty oaths. They said they had not witnessed what happened, so how could they swear? He asked whether the Jews could then swear to their innocence, and they said the oath of a disbelieving people could not be accepted. So the Messenger of Allah ﷺ paid the blood money himself. The lesson for our speech is caution: do not swear to or accuse anyone of what you did not see.",
+        "source": "Sunan an-Nasa'i • The Book of Oaths (qasamah), Retaliation and Blood Money • #4714",
+        "sourceType": "Story",
+        "tag": "Justice"
+      },
+      "links": [
+        "https://sunnah.com/nasai:4714"
+      ],
+      "grade": "Abu Ghuddah: Sahih; Al-Albani: Sahih; Zubair Ali Zai: Hasan",
+      "theme": "Guarding the Tongue: The Etiquette of Speech",
+      "addedOn": "2027-01-01"
+    },
+    {
+      "card": {
+        "id": "dua_23_97",
+        "category": "Dua",
+        "arabic": "رَبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ",
+        "transliteration": "Rabbi aʿūdhu bika min hamazāti sh-shayāṭīn",
+        "translation": "\"My Lord, I seek refuge in You from the incitements of the devils.\"",
+        "explanation": "Allah tells the Prophet ﷺ to say this, just after telling him to repel evil by what is best. Before we answer an insult, a provocation or a moment of anger, we can turn to Allah first. Asking Him for protection from the devils' incitements helps us keep our tongues from saying what we would regret.",
+        "source": "Surah Al-Mu'minun • 23:97",
+        "sourceType": "Dua",
+        "tag": "Protection"
+      },
+      "links": [
+        "https://quran.com/23/97"
+      ],
+      "grade": null,
+      "theme": "Guarding the Tongue: The Etiquette of Speech",
+      "addedOn": "2027-01-01"
+    },
+    {
+      "card": {
+        "id": "ayah_49_11",
+        "category": "Ayah",
+        "arabic": "يَا أَيُّهَا الَّذِينَ آمَنُوا لَا يَسْخَرْ قَوْمٌ مِنْ قَوْمٍ عَسَىٰ أَنْ يَكُونُوا خَيْرًا مِنْهُمْ",
+        "transliteration": "Yā ayyuhā alladhīna āmanū lā yaskhar qawmun min qawmin ʿasā an yakūnū khayran minhum",
+        "translation": "\"O you who have believed, let not a people ridicule another people; perhaps they may be better than them.\"",
+        "explanation": "Allah addresses the believers directly and forbids ridicule, giving the reason: the ones mocked may be better than those who mock. The same verse also forbids insults and offensive nicknames. Before we joke at someone's expense, we should remember that we do not know their worth in Allah's sight.",
+        "source": "Surah Al-Hujurat • 49:11",
+        "sourceType": "Quran",
+        "tag": "Respect"
+      },
+      "links": [
+        "https://quran.com/49/11"
+      ],
+      "grade": null,
+      "theme": "Guarding the Tongue: The Etiquette of Speech",
+      "addedOn": "2027-01-01"
+    },
+    {
+      "card": {
+        "id": "ayah_49_12",
+        "category": "Ayah",
+        "arabic": "وَلَا تَجَسَّسُوا وَلَا يَغْتَبْ بَعْضُكُمْ بَعْضًا ۚ أَيُحِبُّ أَحَدُكُمْ أَنْ يَأْكُلَ لَحْمَ أَخِيهِ مَيْتًا فَكَرِهْتُمُوهُ",
+        "transliteration": "Wa lā tajassasū wa lā yaghtab baʿḍukum baʿḍan, a-yuḥibbu aḥadukum an yaʾkula laḥma akhīhi maytan fa-karihtumūh",
+        "translation": "\"And do not spy or backbite each other. Would one of you like to eat the flesh of his brother when dead? You would detest it.\"",
+        "explanation": "Allah forbids spying and backbiting and gives a vivid comparison: backbiting is like eating the flesh of your dead brother, something everyone would detest. If we would recoil from that, we should recoil from speaking ill of someone behind his back. The verse ends by urging us to fear Allah, who accepts repentance.",
+        "source": "Surah Al-Hujurat • 49:12",
+        "sourceType": "Quran",
+        "tag": "Backbiting"
+      },
+      "links": [
+        "https://quran.com/49/12"
+      ],
+      "grade": null,
+      "theme": "Guarding the Tongue: The Etiquette of Speech",
+      "addedOn": "2027-01-01"
+    },
+    {
+      "card": {
+        "id": "ayah_68_11",
+        "category": "Ayah",
+        "arabic": "هَمَّازٍ مَشَّاءٍ بِنَمِيمٍ",
+        "transliteration": "Hammāzin mashshāʾin binamīm",
+        "translation": "\"[And] scorner, going about with malicious gossip.\"",
+        "explanation": "This verse describes a type of person Allah warns the Prophet ﷺ not to obey: one who scorns others and goes about with malicious gossip. Carrying words from person to person to cause harm is a trait the Quran lists among blameworthy ones. Let us be people who stop such talk rather than spread it.",
+        "source": "Surah Al-Qalam • 68:11",
+        "sourceType": "Quran",
+        "tag": "Gossip"
+      },
+      "links": [
+        "https://quran.com/68/11"
+      ],
+      "grade": null,
+      "theme": "Guarding the Tongue: The Etiquette of Speech",
+      "addedOn": "2027-01-01"
+    },
+    {
+      "card": {
+        "id": "hadith_tirmidhi_1977",
+        "category": "Hadith",
+        "arabic": "لَيْسَ الْمُؤْمِنُ بِالطَّعَّانِ وَلاَ اللَّعَّانِ وَلاَ الْفَاحِشِ وَلاَ الْبَذِيءِ",
+        "transliteration": "Laysa l-muʾminu biṭ-ṭaʿʿāni wa lā l-laʿʿāni wa lā l-fāḥishi wa lā l-badhīʾ",
+        "translation": "\"The believer does not insult the honor of others, nor curse, nor commit Fahishah, nor is he foul.\"",
+        "explanation": "Abdullah narrated that the Messenger of Allah ﷺ described the believer this way. Faith shows in the tongue: no attacking people's honor, no cursing, no obscene or foul speech. Before you speak, ask whether your words fit this description of a believer.",
+        "source": "Jami' at-Tirmidhi • Chapters on Righteousness And Maintaining Good Relations With Relatives • #1977",
+        "sourceType": "Hadith",
+        "tag": "Speech"
+      },
+      "links": [
+        "https://sunnah.com/tirmidhi:1977"
+      ],
+      "grade": "Ahmad Muhammad Shakir: Sahih; Al-Albani: Sahih; Bashar Awad Maarouf: Hasan; Zubair Ali Zai: Hasan",
+      "theme": "Guarding the Tongue: The Etiquette of Speech",
+      "addedOn": "2027-01-01"
+    },
+    {
+      "card": {
+        "id": "story_muslim_2545",
+        "category": "Story",
+        "arabic": null,
+        "transliteration": null,
+        "translation": "Asma' bint Abu Bakr Stands Firm Before Arrogant Power",
+        "explanation": "Abu Naufal reported that he saw the body of Abdullah b. Zubair hanging on the road of Medina. Abdullah b. Umar passed by, stood there and greeted him three times with peace. He said he had forbidden him from this, yet as far as he knew Abdullah b. Zubair had been devoted to fasting, prayer and keeping the ties of blood. When Abdullah b. Umar's words reached Hajjaj, the body was brought down and thrown into the graves of the Jews. Hajjaj then summoned Asma', the mother of Abdullah b. Zubair. She refused to come, even when he threatened to drag her by the hair. So he put on his shoes and walked quickly to her, swollen with vanity and pride. He asked how she found what he had done to the enemy of Allah. She answered that he had wronged her son in this world, while her son had spoiled Hajjaj's next life. She then recalled the Messenger of Allah ﷺ telling them that Thaqif would produce a great liar and a great murderer, and said she saw no murderer other than him. Hajjaj stood up and gave no reply. The lesson is that pride in power is empty before truth. The arrogant man who strode with vanity was left silent by a humble, steadfast believer, so let us never let authority or strength blind us to the truth.",
+        "source": "Sahih Muslim • The Book of the Merits of the Companions • #2545",
+        "sourceType": "Story",
+        "tag": "Arrogance"
+      },
+      "links": [
+        "https://sunnah.com/muslim:2545"
+      ],
+      "grade": "Sahih Muslim (Sahih)",
+      "theme": "Humility and Overcoming Arrogance (Tawadu' and Kibr)",
+      "addedOn": "2027-01-01"
+    },
+    {
+      "card": {
+        "id": "story_muslim_1624",
+        "category": "Story",
+        "arabic": null,
+        "transliteration": null,
+        "translation": "Bashir's Gift — The Prophet ﷺ Witnesses Only What Is Just",
+        "explanation": "Jabir (may Allah be pleased with him) reported that the wife of Bashir asked him to give his slave to her son as a gift, and to call Allah's Messenger ﷺ as a witness. Bashir went to the Prophet ﷺ and told him this. The Prophet ﷺ asked, \"Does he have brothers?\" Bashir said yes. The Prophet ﷺ asked, \"Have you given all of them what you have given him?\" Bashir said no. The Prophet ﷺ replied that this is not fair, and that he could bear witness only to what is just. The lesson is clear: love for one child must never turn into favoritism. Fairness begins at home, with the people closest to us, even when the request comes from someone we love. Justice is not only for courts and strangers. Before you give, ask yourself whether you are treating everyone in your care equally. The Prophet ﷺ would not witness an act that was unfair.",
+        "source": "Sahih Muslim • The Book of Gifts • #1624",
+        "sourceType": "Story",
+        "tag": "Fairness"
+      },
+      "links": [
+        "https://sunnah.com/muslim:1624"
+      ],
+      "grade": "Sahih Muslim (Sahih)",
+      "theme": "Justice and Fairness: Upholding Adl Even Against Yourself",
+      "addedOn": "2027-01-01"
+    },
+    {
+      "card": {
+        "id": "story_38_41_64",
+        "category": "Story",
+        "arabic": null,
+        "transliteration": null,
+        "translation": "Ayyub Called Upon His Lord — and Was Found Patient",
+        "explanation": "In Surah Sad, Allah tells us to remember His servant Ayyub. He called to his Lord, saying that Satan had touched him with hardship and torment. He was told to strike the ground with his foot, and there was a spring for a cool bath and drink. Allah granted him his family and a like number with them, as mercy from Him and a reminder for those of understanding. Then Allah gave him a way to keep his oath without breaking it: take a bunch of grass in his hand and strike with it. Allah's verdict on him was clear: He found him patient, an excellent servant, one who repeatedly turned back to Allah. The lesson is that patience is not silence. Ayyub brought his hardship to his Lord in prayer, and Allah still called him patient. When trials come, turn back to Allah again and again, and remember that He is merciful to those who do.",
+        "source": "Surah Sad • 38:41–64",
+        "sourceType": "Story",
+        "tag": "Sabr"
+      },
+      "links": [
+        "https://quran.com/38/41-64"
+      ],
+      "grade": null,
+      "theme": "The Virtue of Sabr: Patience Through Trials and Hardship",
+      "addedOn": "2027-01-01"
+    },
+    {
+      "card": {
+        "id": "story_bukhari_3405",
+        "category": "Story",
+        "arabic": null,
+        "transliteration": null,
+        "translation": "When Musa Was Harmed, He Endured Patiently",
+        "explanation": "Abdullah narrated that the Prophet ﷺ once distributed something among his followers. A man said that the distribution had not been done seeking Allah's Countenance. Abdullah went to the Prophet ﷺ and told him what was said. The Prophet ﷺ became so angry that Abdullah saw the signs of anger on his face. Then he said, \"May Allah bestow His Mercy on Musa, for he was harmed more than this, yet he endured patiently.\" Even when he was hurt by words he found deeply unjust, the Prophet ﷺ pointed to the patience of an earlier prophet. The lesson is that when people wrong us or speak ill of us, we can look to the prophets as our example, remembering that they were harmed even more than we are, and that patience in the face of harm is honored by Allah.",
+        "source": "Sahih al-Bukhari • Prophets • #3405",
+        "sourceType": "Story",
+        "tag": "Patience"
+      },
+      "links": [
+        "https://sunnah.com/bukhari:3405"
+      ],
+      "grade": "Sahih al-Bukhari (Sahih)",
+      "theme": "The Virtue of Sabr: Patience Through Trials and Hardship",
+      "addedOn": "2027-01-01"
+    },
+    {
+      "card": {
+        "id": "dua_bukhari_5671",
+        "category": "Dua",
+        "arabic": "اللَّهُمَّ أَحْيِنِي مَا كَانَتِ الْحَيَاةُ خَيْرًا لِي، وَتَوَفَّنِي إِذَا كَانَتِ الْوَفَاةُ خَيْرًا لِي",
+        "transliteration": "Allāhumma aḥyinī mā kānati-l-ḥayātu khayran lī, wa tawaffanī idhā kānati-l-wafātu khayran lī",
+        "translation": "\"O Allah, keep me alive as long as life is better for me, and let me die if death is better for me.\"",
+        "explanation": "The Prophet ﷺ said none of you should wish for death because of a harm that has befallen him. If he must do something, let him say this dua. Instead of despairing in hardship, hand the decision to Allah, who knows what is truly better for you. This is patience expressed as trust.",
+        "source": "Sahih al-Bukhari • Patients • #5671",
+        "sourceType": "Dua",
+        "tag": "Sabr"
+      },
+      "links": [
+        "https://sunnah.com/bukhari:5671"
+      ],
+      "grade": "Sahih al-Bukhari (Sahih)",
+      "theme": "The Virtue of Sabr: Patience Through Trials and Hardship",
+      "addedOn": "2027-01-01"
     }
   ]
 }
