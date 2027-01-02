@@ -1,56 +1,56 @@
-## 🌙 Weekly card batch #33
+## 🌙 Weekly card batch #34
 
-**Main theme:** Repentance and Forgiveness: Tawbah and the Door of Mercy
+**Main theme:** The Virtue of Seeking Knowledge: Ilm and the Path to Understanding
 
 - Cards added: 15 of 15 (Story: 7, Dua: 4, Ayah: 3, Hadith: 1)
-- Left in stock: 24 of 30 (Story: 10, Dua: 6, Ayah: 6, Hadith: 2)
+- Left in stock: 23 of 30 (Story: 10, Dua: 5, Ayah: 6, Hadith: 2)
 
 **Cards added (each checked against the linked source):**
-- `dua_nasai_5523` — Sunan an-Nasa'i • The Book of Seeking Refuge with Allah • #5523 — Abu Ghuddah: Sahih; Al-Albani: Sahih; Zubair Ali Zai: Sahih _("Repentance and Forgiveness: Tawbah and the Door of Mercy", 2026-12-19)_
-  https://sunnah.com/nasai:5523
-- `ayah_5_39` — Surah Al-Ma'idah • 5:39 _("Repentance and Forgiveness: Tawbah and the Door of Mercy", 2026-12-19)_
-  https://quran.com/5/39
-- `ayah_42_25` — Surah Ash-Shura • 42:25 _("Repentance and Forgiveness: Tawbah and the Door of Mercy", 2026-12-19)_
-  https://quran.com/42/25
-- `ayah_9_104` — Surah At-Tawbah • 9:104 _("Repentance and Forgiveness: Tawbah and the Door of Mercy", 2026-12-19)_
-  https://quran.com/9/104
-- `hadith_ibnmajah_4244` — Sunan Ibn Majah • Zuhd • #4244 — Al-Albani: Hasan; Muhammad Fouad Abd al-Baqi: Hasan; Zubair Ali Zai: Daif _("Repentance and Forgiveness: Tawbah and the Door of Mercy", 2026-12-19)_
-  https://sunnah.com/ibnmajah:4244
-- `dua_tirmidhi_3576` — Jami' at-Tirmidhi • Chapters on Supplication • #3576 — Ahmad Muhammad Shakir: Sahih; Al-Albani: Sahih; Bashar Awad Maarouf: Hasan Sahih; Zubair Ali Zai: Sahih Muslim _("Honoring Parents: Birr al-Walidayn", 2026-12-19)_
-  https://sunnah.com/tirmidhi:3576
-- `story_tirmidhi_3243` — Jami' at-Tirmidhi • Chapters on Tafsir • #3243 — Ahmad Muhammad Shakir: Sahih; Al-Albani: Sahih; Zubair Ali Zai: Daif _("Reliance on Allah: Tawakkul and Trusting His Plan", 2026-12-19)_
-  https://sunnah.com/tirmidhi:3243
-- `dua_ibnmajah_3876` — Sunan Ibn Majah • Supplication • #3876 — Al-Albani: Sahih; Muhammad Fouad Abd al-Baqi: Sahih; Shuaib Al Arnaut: Sahih; Zubair Ali Zai: Sahih _("Reliance on Allah: Tawakkul and Trusting His Plan", 2026-12-19)_
-  https://sunnah.com/ibnmajah:3876
-- `dua_tirmidhi_3427` — Jami' at-Tirmidhi • Chapters on Supplication • #3427 — Ahmad Muhammad Shakir: Sahih; Al-Albani: Sahih; Bashar Awad Maarouf: Hasan Sahih; Zubair Ali Zai: Daif _("Reliance on Allah: Tawakkul and Trusting His Plan", 2026-12-19)_
-  https://sunnah.com/tirmidhi:3427
-- `story_bukhari_86` — Sahih al-Bukhari • Knowledge • #86 — Sahih al-Bukhari (Sahih) _("The Virtue of Seeking Knowledge: Ilm and the Path to Understanding", 2026-12-26)_
-  https://sunnah.com/bukhari:86
-- `story_bukhari_7310` — Sahih al-Bukhari • Holding Fast to the Qur'an and Sunnah • #7310 — Sahih al-Bukhari (Sahih) _("The Virtue of Seeking Knowledge: Ilm and the Path to Understanding", 2026-12-26)_
-  https://sunnah.com/bukhari:7310
-- `story_bukhari_2567` — Sahih al-Bukhari • Gifts • #2567 — Sahih al-Bukhari (Sahih) _("Kindness to Neighbors and the Rights of Good Neighborliness", 2026-12-26)_
-  https://sunnah.com/bukhari:2567
-- `story_ibnmajah_4145` — Sunan Ibn Majah • Zuhd • #4145 — Al-Albani: Hasan Sahih; Muhammad Fouad Abd al-Baqi: Hasan Sahih; Shuaib Al Arnaut: Hasan; Zubair Ali Zai: Isnaad Hasan _("Kindness to Neighbors and the Rights of Good Neighborliness", 2026-12-26)_
-  https://sunnah.com/ibnmajah:4145
-- `story_ibnmajah_530` — Sunan Ibn Majah • The Book of Purification and its Sunnah • #530 — Al-Albani: Sahih; Muhammad Fouad Abd al-Baqi: Sahih Lighairihi; Zubair Ali Zai: Hasan _("Hope in Allah's Mercy and Avoiding Despair (Raja' and Ar-Rahman's Vast Mercy)", 2026-12-26)_
-  https://sunnah.com/ibnmajah:530
-- `story_muslim_2687` — Sahih Muslim • The Book Pertaining to the Remembrance of Allah, Supplication, Repentance and Seeking Forgiveness • #2687 — Sahih Muslim (Sahih) _("Hope in Allah's Mercy and Avoiding Despair (Raja' and Ar-Rahman's Vast Mercy)", 2026-12-26)_
-  https://sunnah.com/muslim:2687
+- `dua_2_129` — Surah Al-Baqarah • 2:129 _("The Virtue of Seeking Knowledge: Ilm and the Path to Understanding", 2026-12-26)_
+  https://quran.com/2/129
+- `ayah_62_2` — Surah Al-Jumu'ah • 62:2 _("The Virtue of Seeking Knowledge: Ilm and the Path to Understanding", 2026-12-26)_
+  https://quran.com/62/2
+- `ayah_2_269` — Surah Al-Baqarah • 2:269 _("The Virtue of Seeking Knowledge: Ilm and the Path to Understanding", 2026-12-26)_
+  https://quran.com/2/269
+- `ayah_38_29` — Surah Sad • 38:29 _("The Virtue of Seeking Knowledge: Ilm and the Path to Understanding", 2026-12-26)_
+  https://quran.com/38/29
+- `hadith_tirmidhi_2685` — Jami' at-Tirmidhi • Chapters on Knowledge • #2685 — Ahmad Muhammad Shakir: Sahih; Al-Albani: Sahih; Bashar Awad Maarouf: Hasan Sahih; Zubair Ali Zai: Isnaad Hasan _("The Virtue of Seeking Knowledge: Ilm and the Path to Understanding", 2026-12-26)_
+  https://sunnah.com/tirmidhi:2685
+- `dua_23_94` — Surah Al-Mu'minun • 23:94 _("Kindness to Neighbors and the Rights of Good Neighborliness", 2026-12-26)_
+  https://quran.com/23/94
+- `story_abudawud_985` — Sunan Abu Dawud • Prayer (Kitab Al-Salat) • #985 — Al-Albani: Sahih; Muhammad Muhyi Al-Din Abdul Hamid: Sahih; Shuaib Al Arnaut: Sahih; Zubair Ali Zai: Isnaad Sahih _("Hope in Allah's Mercy and Avoiding Despair (Raja' and Ar-Rahman's Vast Mercy)", 2026-12-26)_
+  https://sunnah.com/abudawud:985
+- `dua_abudawud_1495` — Sunan Abu Dawud • Prayer (Kitab Al-Salat): Detailed Injunctions about Witr • #1495 — Al-Albani: Sahih; Muhammad Muhyi Al-Din Abdul Hamid: Sahih; Shuaib Al Arnaut: Sahih; Zubair Ali Zai: Isnaad Hasan _("Hope in Allah's Mercy and Avoiding Despair (Raja' and Ar-Rahman's Vast Mercy)", 2026-12-26)_
+  https://sunnah.com/abudawud:1495
+- `story_nasai_4628` — Sunan an-Nasa'i • The Book of Financial Transactions • #4628 — Abu Ghuddah: Sahih; Al-Albani: Sahih; Zubair Ali Zai: Isnaad Sahih _("Truthfulness and Honesty: The Way of As-Siddiqin", 2026-12-26)_
+  https://sunnah.com/nasai:4628
+- `dua_7_89` — Surah Al-A'raf • 7:89 _("Truthfulness and Honesty: The Way of As-Siddiqin", 2026-12-26)_
+  https://quran.com/7/89
+- `story_nasai_2069` — Sunan an-Nasa'i • The Book of Funerals • #2069 — Abu Ghuddah: Sahih; Al-Albani: Sahih; Zubair Ali Zai: Hasan _("Guarding the Tongue: The Etiquette of Speech", 2027-01-01)_
+  https://sunnah.com/nasai:2069
+- `story_bukhari_6395` — Sahih al-Bukhari • Invocations • #6395 — Sahih al-Bukhari (Sahih) _("Guarding the Tongue: The Etiquette of Speech", 2027-01-01)_
+  https://sunnah.com/bukhari:6395
+- `story_bukhari_5388` — Sahih al-Bukhari • Food, Meals • #5388 — Sahih al-Bukhari (Sahih) _("Guarding the Tongue: The Etiquette of Speech", 2027-01-01)_
+  https://sunnah.com/bukhari:5388
+- `story_nasai_4714` — Sunan an-Nasa'i • The Book of Oaths (qasamah), Retaliation and Blood Money • #4714 — Abu Ghuddah: Sahih; Al-Albani: Sahih; Zubair Ali Zai: Hasan _("Guarding the Tongue: The Etiquette of Speech", 2027-01-01)_
+  https://sunnah.com/nasai:4714
+- `story_muslim_2545` — Sahih Muslim • The Book of the Merits of the Companions • #2545 — Sahih Muslim (Sahih) _("Humility and Overcoming Arrogance (Tawadu' and Kibr)", 2027-01-01)_
+  https://sunnah.com/muslim:2545
 
 ### Stock refill
 Wrote 14 cards, kept 14. 0 needed a rewrite.
 
-- **Guarding the Tongue: The Etiquette of Speech**: kept 9 of 9. Hadith is the most under-represented category (94 cards), and the etiquette of speech is especially rich in short, powerful hadith such as 'let him speak good or remain silent', the warnings against backbiting, and the hadith on the tongue and Paradise, alongside strong Quranic ayat on gossip, mockery and kind words. It also offers Story and Dua material (companions restraining their speech, duas 
-- **Humility and Overcoming Arrogance (Tawadu' and Kibr)**: kept 1 of 1. Hadith is the most under-represented category (94 cards) and Ayah is also relatively low (187), so a theme rich in short, authentic hadith and Quranic verses is ideal. Humility versus arrogance has abundant hadith (e.g. 'no one with an atom's weight of pride will enter Paradise', the Prophet's humble conduct) and many Quranic verses (Luqman's advice, the walk of the servants of the Most Merciful, 
-- **Justice and Fairness: Upholding Adl Even Against Yourself**: kept 1 of 1. Hadith (94) is the most under-represented category, and justice is a theme rich in authentic prophetic narrations (fair dealing, just rulers, the prohibition of oppression, the Hadith Qudsi on zulm) alongside strong Quranic commands such as standing firm for justice even against oneself or kin. It has not been covered recently, as recent themes focused on character traits like humility, honesty, a
-- **The Virtue of Sabr: Patience Through Trials and Hardship**: kept 3 of 3. Hadith is the most under-represented category (94 cards) compared to Story (236), Ayah (187) and Dua (154), so a theme rich in authentic prophetic narrations is ideal. Patience in hardship has abundant hadith in Bukhari, Muslim, Tirmidhi and others about illness, loss, calamity and reward for endurance. It is also distinct from recent themes: Tawakkul, Raja', Shukr and Tawbah touch on related idea
+- **Gratitude to Allah: Shukr and Counting His Blessings**: kept 5 of 5. Shukr has not been covered recently and is a rich theme across all four categories. Hadith (95) is the most under-represented category, and shukr has abundant authentic hadith (e.g. the grateful servant, looking at those below you, gratitude for small favors). It also offers many ayat (e.g. Ibrahim 14:7, Ar-Rahman's refrain), stories (Prophet Sulayman, the Prophet's night prayers until his feet sw
+- **Repentance and Returning to Allah: Tawbah and Istighfar**: kept 6 of 6. Tawbah is a core dawah theme not covered by any recent theme (mercy/hope is adjacent but distinct from the act and etiquette of repentance). It lends itself well to Hadith (e.g., Hadith of the 100 killed, joy of Allah at repentance, Sayyid al-Istighfar) and Dua (Adam's dua, Yunus's dua, istighfar formulas), the two categories that are most under-represented relative to Story and Ayah, while still 
+- **Honoring Parents: Birr al-Walidayn and the Rights of Mothers and Fathers**: kept 2 of 2. Hadith is the most under-represented category (95 cards), and this theme is rich in authentic hadith (e.g. 'Your mother, then your mother, then your mother', 'Paradise lies at the feet of mothers', the three who were trapped in the cave) alongside clear Quranic ayat (17:23-24, 31:14, 46:15, 29:8) and Dua content (Rabbir-hamhuma kama rabbayani, Rabbi awzi'ni). It also offers stories (Uwais al-Qaran
+- **The Virtue of Forgiveness and Pardoning Others: Afw and Sulh**: kept 1 of 1. Hadith is the most under-represented category (95 vs 243 Story, 190 Ayah), and forgiveness is rich in concise, authentic hadith about pardoning, reconciling, and restraining anger, which will grow that category. It also pairs well with Ayah content (pardon and overlook, 42:40, 24:22, 3:134) and Story and Dua material (the Prophet's pardon at the conquest of Makkah, Yusuf forgiving his brothers, th
 
 | Call | Requests | Input tokens | Output tokens |
 |---|---|---|---|
-| Theme pick | 4 | 4072 | 1356 |
-| Source shortlist | 4 | 50985 | 182 |
-| Writing | 4 | 16161 | 4711 |
-| Fact-check | 4 | 15352 | 2784 |
+| Theme pick | 4 | 4056 | 1518 |
+| Source shortlist | 4 | 56152 | 170 |
+| Writing | 4 | 18134 | 4983 |
+| Fact-check | 4 | 16496 | 2839 |
 
 <details><summary>Cards dropped during the refill</summary>
 
