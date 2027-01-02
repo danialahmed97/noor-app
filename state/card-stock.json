@@ -3,272 +3,6 @@
   "cards": [
     {
       "card": {
-        "id": "dua_2_129",
-        "category": "Dua",
-        "arabic": "رَبَّنَا وَابْعَثْ فِيهِمْ رَسُولًا مِنْهُمْ يَتْلُو عَلَيْهِمْ آيَاتِكَ وَيُعَلِّمُهُمُ الْكِتَابَ وَالْحِكْمَةَ وَيُزَكِّيهِمْ",
-        "transliteration": "Rabbanā wa-bʿath fīhim rasūlan minhum yatlū ʿalayhim āyātika wa yuʿallimuhumul-kitāba wal-ḥikmata wa yuzakkīhim",
-        "translation": "\"Our Lord, send among them a messenger from themselves who will recite to them Your verses and teach them the Book and wisdom and purify them.\"",
-        "explanation": "This is the dua made while Ibrahim was raising the foundations of the House, with Ismail. Look at what they asked for their descendants: a messenger who recites Allah's verses, teaches the Book and wisdom, and purifies. Teaching and purification come together. Seek knowledge so that it cleanses the heart and not only informs the mind.",
-        "source": "Surah Al-Baqarah • 2:129",
-        "sourceType": "Dua",
-        "tag": "Teaching"
-      },
-      "links": [
-        "https://quran.com/2/129"
-      ],
-      "grade": null,
-      "theme": "The Virtue of Seeking Knowledge: Ilm and the Path to Understanding",
-      "addedOn": "2026-12-26"
-    },
-    {
-      "card": {
-        "id": "ayah_62_2",
-        "category": "Ayah",
-        "arabic": "هُوَ الَّذِي بَعَثَ فِي الْأُمِّيِّينَ رَسُولًا مِنْهُمْ يَتْلُو عَلَيْهِمْ آيَاتِهِ وَيُزَكِّيهِمْ وَيُعَلِّمُهُمُ الْكِتَابَ وَالْحِكْمَةَ",
-        "transliteration": "Huwal-ladhī baʿatha fil-ummiyyīna rasūlan minhum yatlū ʿalayhim āyātihī wa yuzakkīhim wa yuʿallimuhumul-kitāba wal-ḥikmah",
-        "translation": "\"It is He who has sent among the unlettered a Messenger from themselves, reciting to them His verses, purifying them, and teaching them the Book and wisdom.\"",
-        "explanation": "Allah sent a Messenger to people who had been unlettered and, as the verse says, in clear error before. His mission was to recite revelation, purify hearts, and teach the Book and wisdom. Knowledge changed a people completely. Whatever state you start from, learning Allah's guidance can transform you.",
-        "source": "Surah Al-Jumu'ah • 62:2",
-        "sourceType": "Quran",
-        "tag": "Revelation"
-      },
-      "links": [
-        "https://quran.com/62/2"
-      ],
-      "grade": null,
-      "theme": "The Virtue of Seeking Knowledge: Ilm and the Path to Understanding",
-      "addedOn": "2026-12-26"
-    },
-    {
-      "card": {
-        "id": "ayah_2_269",
-        "category": "Ayah",
-        "arabic": "يُؤْتِي الْحِكْمَةَ مَنْ يَشَاءُ ۚ وَمَنْ يُؤْتَ الْحِكْمَةَ فَقَدْ أُوتِيَ خَيْرًا كَثِيرًا ۗ وَمَا يَذَّكَّرُ إِلَّا أُولُو الْأَلْبَابِ",
-        "transliteration": "Yu'til-ḥikmata man yashā'. Wa man yu'tal-ḥikmata faqad ūtiya khayran kathīrā. Wa mā yadhdhakkaru illā ulul-albāb",
-        "translation": "\"He gives wisdom to whom He wills, and whoever has been given wisdom has certainly been given much good. And none will remember except those of understanding.\"",
-        "explanation": "Wisdom is a gift from Allah, and whoever receives it has received much good. Only those of understanding truly take heed and remember. This is a reminder to ask Allah for wisdom and to listen with a mind ready to reflect, not only to hear. Understanding is itself a blessing to be thankful for.",
-        "source": "Surah Al-Baqarah • 2:269",
-        "sourceType": "Quran",
-        "tag": "Wisdom"
-      },
-      "links": [
-        "https://quran.com/2/269"
-      ],
-      "grade": null,
-      "theme": "The Virtue of Seeking Knowledge: Ilm and the Path to Understanding",
-      "addedOn": "2026-12-26"
-    },
-    {
-      "card": {
-        "id": "ayah_38_29",
-        "category": "Ayah",
-        "arabic": "كِتَابٌ أَنْزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِيَدَّبَّرُوا آيَاتِهِ وَلِيَتَذَكَّرَ أُولُو الْأَلْبَابِ",
-        "transliteration": "Kitābun anzalnāhu ilayka mubārakun liyaddabbarū āyātihī wa liyatadhakkara ulul-albāb",
-        "translation": "\"[This is] a blessed Book which We have revealed to you, so that they might reflect upon its verses and that those of understanding would be reminded.\"",
-        "explanation": "Allah tells us why the Quran was revealed: so that people reflect on its verses and those of understanding are reminded. It is called a blessed Book, and its blessing is meant to be drawn out through reflection, not only recitation. Take a verse today, slow down, and ask what Allah is teaching you through it.",
-        "source": "Surah Sad • 38:29",
-        "sourceType": "Quran",
-        "tag": "Reflection"
-      },
-      "links": [
-        "https://quran.com/38/29"
-      ],
-      "grade": null,
-      "theme": "The Virtue of Seeking Knowledge: Ilm and the Path to Understanding",
-      "addedOn": "2026-12-26"
-    },
-    {
-      "card": {
-        "id": "hadith_tirmidhi_2685",
-        "category": "Hadith",
-        "arabic": "فَضْلُ الْعَالِمِ عَلَى الْعَابِدِ كَفَضْلِي عَلَى أَدْنَاكُمْ",
-        "transliteration": "Faḍlul-ʿālimi ʿalal-ʿābidi kafaḍlī ʿalā adnākum",
-        "translation": "\"The superiority of the scholar over the worshiper is like my superiority over the least of you.\"",
-        "explanation": "Abu Umamah Al-Bahili reported that two men were mentioned to the Prophet ﷺ, one a worshiper and the other a scholar. He then added that Allah, His angels, the inhabitants of the heavens and the earths, even the ant in its hole and the fish, send blessings upon the one who teaches people good. Knowledge that benefits others carries a great station.",
-        "source": "Jami' at-Tirmidhi • Chapters on Knowledge • #2685",
-        "sourceType": "Hadith",
-        "tag": "Scholars"
-      },
-      "links": [
-        "https://sunnah.com/tirmidhi:2685"
-      ],
-      "grade": "Ahmad Muhammad Shakir: Sahih; Al-Albani: Sahih; Bashar Awad Maarouf: Hasan Sahih; Zubair Ali Zai: Isnaad Hasan",
-      "theme": "The Virtue of Seeking Knowledge: Ilm and the Path to Understanding",
-      "addedOn": "2026-12-26"
-    },
-    {
-      "card": {
-        "id": "dua_23_94",
-        "category": "Dua",
-        "arabic": "رَبِّ فَلَا تَجْعَلْنِي فِي الْقَوْمِ الظَّالِمِينَ",
-        "transliteration": "Rabbi fa lā tajʿalnī fī l-qawmi ẓ-ẓālimīn",
-        "translation": "\"My Lord, then do not place me among the wrongdoing people.\"",
-        "explanation": "In this surah, Allah teaches His Prophet ﷺ to say this after speaking of the punishment promised to those who deny the truth. It is a plea to be kept far from the company and fate of the wrongdoers. Make it your own: ask Allah to protect you from injustice and from those who commit it.",
-        "source": "Surah Al-Mu'minun • 23:94",
-        "sourceType": "Dua",
-        "tag": "Protection"
-      },
-      "links": [
-        "https://quran.com/23/94"
-      ],
-      "grade": null,
-      "theme": "Kindness to Neighbors and the Rights of Good Neighborliness",
-      "addedOn": "2026-12-26"
-    },
-    {
-      "card": {
-        "id": "story_abudawud_985",
-        "category": "Story",
-        "arabic": null,
-        "transliteration": null,
-        "translation": "The Man Who Asked Forgiveness Through Allah's Oneness",
-        "explanation": "Mihjan ibn al-Adra' narrated that the Messenger of Allah ﷺ entered the mosque and saw a man who had finished his prayer and was reciting the tashahhud. In his supplication the man said: \"O Allah, I ask You, O Allah, the One, the eternally besought of all, He begets not, nor was He begotten, and there is none comparable unto Him, that You forgive me my sins; You are the Most Forgiving, the Merciful.\" The Prophet ﷺ said: \"He was forgiven,\" and he repeated it three times. This man asked for forgiveness while praising Allah's Oneness and calling on His beautiful names. The lesson is that when we ask Allah to forgive us, we should do it with humility and with words that honour Him. A sincere dua after prayer, made with Tawhid in the heart, is a path to forgiveness, and the Prophet ﷺ's threefold assurance shows how generously Allah answers those who turn to Him.",
-        "source": "Sunan Abu Dawud • Prayer (Kitab Al-Salat) • #985",
-        "sourceType": "Story",
-        "tag": "Forgiveness"
-      },
-      "links": [
-        "https://sunnah.com/abudawud:985"
-      ],
-      "grade": "Al-Albani: Sahih; Muhammad Muhyi Al-Din Abdul Hamid: Sahih; Shuaib Al Arnaut: Sahih; Zubair Ali Zai: Isnaad Sahih",
-      "theme": "Hope in Allah's Mercy and Avoiding Despair (Raja' and Ar-Rahman's Vast Mercy)",
-      "addedOn": "2026-12-26"
-    },
-    {
-      "card": {
-        "id": "dua_abudawud_1495",
-        "category": "Dua",
-        "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِأَنَّ لَكَ الْحَمْدَ لاَ إِلَهَ إِلاَّ أَنْتَ الْمَنَّانُ بَدِيعُ السَّمَوَاتِ وَالأَرْضِ يَا ذَا الْجَلاَلِ وَالإِكْرَامِ يَا حَىُّ يَا قَيُّومُ",
-        "transliteration": "Allāhumma innī asʾaluka bi-anna laka-l-ḥamd, lā ilāha illā anta-l-mannān, badīʿu-s-samāwāti wa-l-arḍ, yā dhā-l-jalāli wa-l-ikrām, yā Ḥayyu yā Qayyūm",
-        "translation": "\"O Allah, I ask You by virtue of the fact that all praise is Yours, there is no deity but You, the One who bestows favour, the Originator of the heavens and the earth, O Lord of Majesty and Splendour, O Ever-Living, O Eternal.\"",
-        "explanation": "Anas ibn Malik was sitting with the Messenger of Allah ﷺ when a man prayed and made this supplication. The Prophet ﷺ said that he had called on Allah by His Greatest Name, by which, when Allah is called, He answers, and when He is asked, He gives. Make this dua with hope, for it opens the heart to Allah's generosity.",
-        "source": "Sunan Abu Dawud • Prayer (Kitab Al-Salat): Detailed Injunctions about Witr • #1495",
-        "sourceType": "Dua",
-        "tag": "Hope"
-      },
-      "links": [
-        "https://sunnah.com/abudawud:1495"
-      ],
-      "grade": "Al-Albani: Sahih; Muhammad Muhyi Al-Din Abdul Hamid: Sahih; Shuaib Al Arnaut: Sahih; Zubair Ali Zai: Isnaad Hasan",
-      "theme": "Hope in Allah's Mercy and Avoiding Despair (Raja' and Ar-Rahman's Vast Mercy)",
-      "addedOn": "2026-12-26"
-    },
-    {
-      "card": {
-        "id": "story_nasai_4628",
-        "category": "Story",
-        "arabic": null,
-        "transliteration": null,
-        "translation": "The Honest Trader's Word — The Prophet ﷺ Defends His Trustworthiness",
-        "explanation": "'Aishah narrated that the Messenger of Allah ﷺ wore two Qitri garments which became heavy when he sat and sweated. A Jewish man had received some fabric from Ash-Sham, so she suggested that the Prophet ﷺ send word to buy two garments from him and pay when things became easier. He sent word, but the man said, 'I know what Muhammad wants; he wants to go away with my money and take the garments.' The Messenger of Allah ﷺ replied, 'He is lying; he knows that I am one of the ones who fear Allah the most, and most honest in fulfilling trusts.' Even when his honesty was doubted, the Prophet ﷺ spoke the truth about himself plainly. The lesson for us: let our dealings be so clean and trustworthy that fear of Allah, not suspicion, defines our name, and remember that being falsely accused never excuses us from fulfilling every trust.",
-        "source": "Sunan an-Nasa'i • The Book of Financial Transactions • #4628",
-        "sourceType": "Story",
-        "tag": "Trustworthiness"
-      },
-      "links": [
-        "https://sunnah.com/nasai:4628"
-      ],
-      "grade": "Abu Ghuddah: Sahih; Al-Albani: Sahih; Zubair Ali Zai: Isnaad Sahih",
-      "theme": "Truthfulness and Honesty: The Way of As-Siddiqin",
-      "addedOn": "2026-12-26"
-    },
-    {
-      "card": {
-        "id": "dua_7_89",
-        "category": "Dua",
-        "arabic": "رَبَّنَا افْتَحْ بَيْنَنَا وَبَيْنَ قَوْمِنَا بِالْحَقِّ وَأَنْتَ خَيْرُ الْفَاتِحِينَ",
-        "transliteration": "Rabbanā-ftaḥ baynanā wa bayna qawminā bil-ḥaqqi wa anta khayrul-fātiḥīn",
-        "translation": "\"Our Lord, decide between us and our people in truth, and You are the best of those who give decision.\"",
-        "explanation": "This is the plea of Shuʿayb and those who believed with him, after their people threatened to expel them unless they returned to their religion. They placed their trust in Allah and asked Him to judge in truth. When we stand for what is right and feel outnumbered, we can ask Allah to decide with the truth.",
-        "source": "Surah Al-A'raf • 7:89",
-        "sourceType": "Dua",
-        "tag": "Truth"
-      },
-      "links": [
-        "https://quran.com/7/89"
-      ],
-      "grade": null,
-      "theme": "Truthfulness and Honesty: The Way of As-Siddiqin",
-      "addedOn": "2026-12-26"
-    },
-    {
-      "card": {
-        "id": "story_nasai_2069",
-        "category": "Story",
-        "arabic": null,
-        "transliteration": null,
-        "translation": "Two Graves and a Palm Stalk — Gossip Is Not a Small Matter",
-        "explanation": "Ibn Abbas reported that the Messenger of Allah ﷺ passed by two graves and said that their occupants were being punished, though not for anything difficult to avoid. One used not to take care to avoid getting urine on his body or clothes, and the other used to walk about spreading gossip. Then he took a fresh palm stalk, broke it in half, and planted one half on each grave. The people asked why he had done that, and he said: may it be reduced for them so long as this does not dry out. The story shows that gossip is counted alongside a lapse in purity, and both were avoidable. What feels like harmless chatter about others can carry a real burden. Let this move us to guard our tongues and to be careful about cleanliness, two habits that cost little but matter greatly.",
-        "source": "Sunan an-Nasa'i • The Book of Funerals • #2069",
-        "sourceType": "Story",
-        "tag": "Gossip"
-      },
-      "links": [
-        "https://sunnah.com/nasai:2069"
-      ],
-      "grade": "Abu Ghuddah: Sahih; Al-Albani: Sahih; Zubair Ali Zai: Hasan",
-      "theme": "Guarding the Tongue: The Etiquette of Speech",
-      "addedOn": "2027-01-01"
-    },
-    {
-      "card": {
-        "id": "story_bukhari_6395",
-        "category": "Story",
-        "arabic": null,
-        "transliteration": null,
-        "translation": "Aisha and the Jews' Greeting — Answer with Gentleness",
-        "explanation": "Aisha narrated that some Jews used to greet the Prophet ﷺ by saying \"As-Samu alaika,\" meaning death be upon you. She understood what they said and replied, \"As-Samu alaikum wal-la'na,\" meaning death and Allah's curse be upon you. The Prophet ﷺ told her, \"Be gentle and calm, O Aisha, as Allah likes gentleness in all affairs.\" She asked whether he had not heard what they said, and he answered that she had not heard him reply with \"Alaikum,\" the same be upon you. The Prophet ﷺ answered the insult briefly and without cursing. When words are aimed at us, we can hold our tongue, choose a calm reply, and remember that Allah likes gentleness in all affairs.",
-        "source": "Sahih al-Bukhari • Invocations • #6395",
-        "sourceType": "Story",
-        "tag": "Gentleness"
-      },
-      "links": [
-        "https://sunnah.com/bukhari:6395"
-      ],
-      "grade": "Sahih al-Bukhari (Sahih)",
-      "theme": "Guarding the Tongue: The Etiquette of Speech",
-      "addedOn": "2027-01-01"
-    },
-    {
-      "card": {
-        "id": "story_bukhari_5388",
-        "category": "Story",
-        "arabic": null,
-        "transliteration": null,
-        "translation": "Dhatin-Nataqain — Answering Taunts with Honor",
-        "explanation": "Wahb bin Kaisan reported that the people of Sham taunted Abdullah bin Az-Zubair by calling him the son of Dhatin-Nataqain, the woman of the two waist-belts. His mother Asma said to him, \"O my son, they taunt you with Nataqain. Do you know what the Nataqain were?\" She explained that it was her waist-belt, which she had divided into two parts. With one part she tied the water skin of Allah's Messenger ﷺ, and with the other she tied his food container. What was meant as a taunt was in fact a mark of honor, a sign of her service to the Prophet ﷺ. Mockery says more about the speaker than the one mocked. When people ridicule us, we can answer with truth and dignity, and we should take care never to hurl such words at others.",
-        "source": "Sahih al-Bukhari • Food, Meals • #5388",
-        "sourceType": "Story",
-        "tag": "Dignity"
-      },
-      "links": [
-        "https://sunnah.com/bukhari:5388"
-      ],
-      "grade": "Sahih al-Bukhari (Sahih)",
-      "theme": "Guarding the Tongue: The Etiquette of Speech",
-      "addedOn": "2027-01-01"
-    },
-    {
-      "card": {
-        "id": "story_nasai_4714",
-        "category": "Story",
-        "arabic": null,
-        "transliteration": null,
-        "translation": "The Murdered Man at Khaibar — Justice Without Hasty Claims",
-        "explanation": "Sahl bin Abi Hathmah reported that Abdullah bin Sahl and Muhayysah went to Khaibar, where a peace treaty was in force. Muhayysah later found Abdullah lying dead in his blood, buried him, and came to Madinah. Abdur-Rahman, Huwayysah and Muhayysah came to the Messenger of Allah ﷺ, and Abdur-Rahman began to speak, but the Prophet ﷺ said, \"Let the elders speak first.\" He asked whether they would swear fifty oaths. They said they had not witnessed what happened, so how could they swear? He asked whether the Jews could then swear to their innocence, and they said the oath of a disbelieving people could not be accepted. So the Messenger of Allah ﷺ paid the blood money himself. The lesson for our speech is caution: do not swear to or accuse anyone of what you did not see.",
-        "source": "Sunan an-Nasa'i • The Book of Oaths (qasamah), Retaliation and Blood Money • #4714",
-        "sourceType": "Story",
-        "tag": "Justice"
-      },
-      "links": [
-        "https://sunnah.com/nasai:4714"
-      ],
-      "grade": "Abu Ghuddah: Sahih; Al-Albani: Sahih; Zubair Ali Zai: Hasan",
-      "theme": "Guarding the Tongue: The Etiquette of Speech",
-      "addedOn": "2027-01-01"
-    },
-    {
-      "card": {
         "id": "dua_23_97",
         "category": "Dua",
         "arabic": "رَبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ",
@@ -364,25 +98,6 @@
     },
     {
       "card": {
-        "id": "story_muslim_2545",
-        "category": "Story",
-        "arabic": null,
-        "transliteration": null,
-        "translation": "Asma' bint Abu Bakr Stands Firm Before Arrogant Power",
-        "explanation": "Abu Naufal reported that he saw the body of Abdullah b. Zubair hanging on the road of Medina. Abdullah b. Umar passed by, stood there and greeted him three times with peace. He said he had forbidden him from this, yet as far as he knew Abdullah b. Zubair had been devoted to fasting, prayer and keeping the ties of blood. When Abdullah b. Umar's words reached Hajjaj, the body was brought down and thrown into the graves of the Jews. Hajjaj then summoned Asma', the mother of Abdullah b. Zubair. She refused to come, even when he threatened to drag her by the hair. So he put on his shoes and walked quickly to her, swollen with vanity and pride. He asked how she found what he had done to the enemy of Allah. She answered that he had wronged her son in this world, while her son had spoiled Hajjaj's next life. She then recalled the Messenger of Allah ﷺ telling them that Thaqif would produce a great liar and a great murderer, and said she saw no murderer other than him. Hajjaj stood up and gave no reply. The lesson is that pride in power is empty before truth. The arrogant man who strode with vanity was left silent by a humble, steadfast believer, so let us never let authority or strength blind us to the truth.",
-        "source": "Sahih Muslim • The Book of the Merits of the Companions • #2545",
-        "sourceType": "Story",
-        "tag": "Arrogance"
-      },
-      "links": [
-        "https://sunnah.com/muslim:2545"
-      ],
-      "grade": "Sahih Muslim (Sahih)",
-      "theme": "Humility and Overcoming Arrogance (Tawadu' and Kibr)",
-      "addedOn": "2027-01-01"
-    },
-    {
-      "card": {
         "id": "story_muslim_1624",
         "category": "Story",
         "arabic": null,
@@ -456,6 +171,272 @@
       "grade": "Sahih al-Bukhari (Sahih)",
       "theme": "The Virtue of Sabr: Patience Through Trials and Hardship",
       "addedOn": "2027-01-01"
+    },
+    {
+      "card": {
+        "id": "story_bukhari_3340",
+        "category": "Story",
+        "arabic": null,
+        "transliteration": null,
+        "translation": "Noah, the Thankful Slave, and the Day All Mankind Seeks an Intercessor",
+        "explanation": "Abu Huraira narrated that while the Companions were with the Prophet ﷺ at a banquet, a cooked forearm was set before him, a piece he liked. After eating a morsel, he said he would be the chief of all people on the Day of Resurrection, when Allah gathers the first and the last on one level plain and the sun comes near. The people will ask Adam to intercede, and he will say his Lord is angrier than ever before and send them to Noah. They will say to Noah that Allah named him a thankful slave. He too will say, \"Myself! Myself!\" and send them to Muhammad ﷺ. Gratitude earned Noah a title from Allah Himself. Yet on that Day, every prophet fears for himself. Let us be thankful now, while we can still act.",
+        "source": "Sahih al-Bukhari • Prophets • #3340",
+        "sourceType": "Story",
+        "tag": "Gratitude"
+      },
+      "links": [
+        "https://sunnah.com/bukhari:3340"
+      ],
+      "grade": "Sahih al-Bukhari (Sahih)",
+      "theme": "Gratitude to Allah: Shukr and Counting His Blessings",
+      "addedOn": "2027-01-02"
+    },
+    {
+      "card": {
+        "id": "ayah_45_12",
+        "category": "Ayah",
+        "arabic": "اللَّهُ الَّذِي سَخَّرَ لَكُمُ الْبَحْرَ لِتَجْرِيَ الْفُلْكُ فِيهِ بِأَمْرِهِ وَلِتَبْتَغُوا مِنْ فَضْلِهِ وَلَعَلَّكُمْ تَشْكُرُونَ",
+        "transliteration": "Allāhu alladhī sakhkhara lakumu l-baḥra li-tajriya l-fulku fīhi bi-amrihi wa li-tabtaghū min faḍlihi wa laʿallakum tashkurūn",
+        "translation": "\"It is Allah who subjected to you the sea so that ships may sail upon it by His command and that you may seek of His bounty; and perhaps you will be grateful.\"",
+        "explanation": "The vast sea, which no one could master alone, was made serviceable by Allah so ships sail by His command. The verse names the goal plainly: that you may seek His bounty and perhaps be grateful. Each journey, trade and meal from the sea is a reminder to say thank you to Him.",
+        "source": "Surah Al-Jathiyah • 45:12",
+        "sourceType": "Quran",
+        "tag": "Gratitude"
+      },
+      "links": [
+        "https://quran.com/45/12"
+      ],
+      "grade": null,
+      "theme": "Gratitude to Allah: Shukr and Counting His Blessings",
+      "addedOn": "2027-01-02"
+    },
+    {
+      "card": {
+        "id": "ayah_28_73",
+        "category": "Ayah",
+        "arabic": "وَمِنْ رَحْمَتِهِ جَعَلَ لَكُمُ اللَّيْلَ وَالنَّهَارَ لِتَسْكُنُوا فِيهِ وَلِتَبْتَغُوا مِنْ فَضْلِهِ وَلَعَلَّكُمْ تَشْكُرُونَ",
+        "transliteration": "Wa min raḥmatihi jaʿala lakumu l-layla wa n-nahāra li-taskunū fīhi wa li-tabtaghū min faḍlihi wa laʿallakum tashkurūn",
+        "translation": "\"And out of His mercy He made for you the night and the day that you may rest therein and seek from His bounty, and perhaps you will be grateful.\"",
+        "explanation": "Night for rest and day for seeking provision are described here as a mercy from Allah. Just before this, the Qur'an asks what other deity could bring you light or a night to rest in if either were made endless. Every sunrise and every bedtime is a chance to be grateful.",
+        "source": "Surah Al-Qasas • 28:73",
+        "sourceType": "Quran",
+        "tag": "Gratitude"
+      },
+      "links": [
+        "https://quran.com/28/73"
+      ],
+      "grade": null,
+      "theme": "Gratitude to Allah: Shukr and Counting His Blessings",
+      "addedOn": "2027-01-02"
+    },
+    {
+      "card": {
+        "id": "ayah_30_46",
+        "category": "Ayah",
+        "arabic": "وَمِنْ آيَاتِهِ أَنْ يُرْسِلَ الرِّيَاحَ مُبَشِّرَاتٍ وَلِيُذِيقَكُمْ مِنْ رَحْمَتِهِ وَلِتَجْرِيَ الْفُلْكُ بِأَمْرِهِ وَلِتَبْتَغُوا مِنْ فَضْلِهِ وَلَعَلَّكُمْ تَشْكُرُونَ",
+        "transliteration": "Wa min āyātihi an yursila r-riyāḥa mubashshirātin wa li-yudhīqakum min raḥmatihi wa li-tajriya l-fulku bi-amrihi wa li-tabtaghū min faḍlihi wa laʿallakum tashkurūn",
+        "translation": "\"And of His signs is that He sends the winds as bringers of good tidings and to let you taste His mercy and so the ships may sail at His command and so you may seek of His bounty, and perhaps you will be grateful.\"",
+        "explanation": "The winds are called a sign of Allah: they bring good tidings, let us taste His mercy, and carry ships at His command. The verse ends again with the hope that we will be grateful. When a cool breeze touches your face, let it move you to thank Him.",
+        "source": "Surah Ar-Rum • 30:46",
+        "sourceType": "Quran",
+        "tag": "Gratitude"
+      },
+      "links": [
+        "https://quran.com/30/46"
+      ],
+      "grade": null,
+      "theme": "Gratitude to Allah: Shukr and Counting His Blessings",
+      "addedOn": "2027-01-02"
+    },
+    {
+      "card": {
+        "id": "hadith_bukhari_1130",
+        "category": "Hadith",
+        "arabic": "أَفَلاَ أَكُونُ عَبْدًا شَكُورًا",
+        "transliteration": "Afalā akūnu ʿabdan shakūrā",
+        "translation": "\"Should I not be a thankful slave?\"",
+        "explanation": "Al-Mughira reported that the Prophet ﷺ used to stand in prayer until his feet or legs swelled. When he was asked about it, this was his answer. For him, gratitude was not only words but worship offered with effort. Ask yourself what you can do today to show thanks to Allah.",
+        "source": "Sahih al-Bukhari • Prayer at Night (Tahajjud) • #1130",
+        "sourceType": "Hadith",
+        "tag": "Gratitude"
+      },
+      "links": [
+        "https://sunnah.com/bukhari:1130"
+      ],
+      "grade": "Sahih al-Bukhari (Sahih)",
+      "theme": "Gratitude to Allah: Shukr and Counting His Blessings",
+      "addedOn": "2027-01-02"
+    },
+    {
+      "card": {
+        "id": "story_nasai_4068",
+        "category": "Story",
+        "arabic": null,
+        "transliteration": null,
+        "translation": "The Man Who Regretted Leaving Islam — Is There Repentance for Me?",
+        "explanation": "Ibn 'Abbas narrated that a man from the Ansar accepted Islam, then apostatized and went back to Shirk. Then he regretted it. He did not despair or stay away; he sent word to his people, asking them to put a question to the Messenger of Allah ﷺ: is there any repentance for me? His people came and told the Messenger of Allah ﷺ that so and so regrets what he did and wants to know if there is repentance for him. Then the verses were revealed: 'How shall Allah guide a people who disbelieved after their belief,' up to His saying: 'Verily, Allah is Oft-Forgiving, Most Merciful.' The Prophet ﷺ sent word to the man, and he accepted Islam. The lesson: regret is the beginning of the road back. No matter how far someone has gone, the door of repentance is not shut for the one who turns back sincerely. Never let shame convince you that Allah will not receive you. Ask, return, and trust in His forgiveness and mercy.",
+        "source": "Sunan an-Nasa'i • The Book of Fighting [The Prohibition of Bloodshed] • #4068",
+        "sourceType": "Story",
+        "tag": "Hope"
+      },
+      "links": [
+        "https://sunnah.com/nasai:4068"
+      ],
+      "grade": "Abu Ghuddah: Sahih Isnaad; Al-Albani: Sahih Isnaad; Zubair Ali Zai: Isnaad Sahih",
+      "theme": "Repentance and Returning to Allah: Tawbah and Istighfar",
+      "addedOn": "2027-01-02"
+    },
+    {
+      "card": {
+        "id": "story_2_30_39",
+        "category": "Story",
+        "arabic": null,
+        "transliteration": null,
+        "translation": "Adam's Slip and the Words of Repentance",
+        "explanation": "Allah told the angels He would place a successive authority on the earth. He taught Adam the names of all things, and when Adam informed the angels of them, they acknowledged that they had knowledge only of what Allah had taught them. Allah then commanded the angels to prostrate before Adam. They did, except Iblees, who refused and was arrogant and became of the disbelievers. Allah told Adam and his wife to dwell in Paradise and eat from it in abundance, but not to approach one tree, lest they be among the wrongdoers. Satan caused them to slip and removed them from the condition they were in. Allah said: go down, as enemies to one another, with a place of settlement and provision on earth for a time. Then Adam received words from his Lord, and Allah accepted his repentance, for He is the Accepting of repentance, the Merciful. The lesson: to slip is human, but the difference lies in what comes after. Iblees met correction with arrogance, while Adam turned back to his Lord. When you err, do not harden your heart. Return to Allah, and you will find Him accepting of repentance.",
+        "source": "Surah Al-Baqarah • 2:30–39",
+        "sourceType": "Story",
+        "tag": "Tawbah"
+      },
+      "links": [
+        "https://quran.com/2/30-39"
+      ],
+      "grade": null,
+      "theme": "Repentance and Returning to Allah: Tawbah and Istighfar",
+      "addedOn": "2027-01-02"
+    },
+    {
+      "card": {
+        "id": "story_20_116_128",
+        "category": "Story",
+        "arabic": null,
+        "transliteration": null,
+        "translation": "Adam's Error and the Lord Who Turned to Him in Forgiveness",
+        "explanation": "Allah commanded the angels to prostrate to Adam; they did, except Iblees, who refused. Allah warned Adam that Iblees was an enemy to him and his wife, and told him not to let Iblees remove them from Paradise, where they would not be hungry, unclothed, thirsty, or hot from the sun. Then Satan whispered to Adam, offering to direct him to the tree of eternity and possession that will not deteriorate. Adam and his wife ate of it, their private parts became apparent to them, and they began to cover themselves with leaves of Paradise. The Quran says plainly that Adam disobeyed his Lord and erred. Then came the turning point: his Lord chose him, turned to him in forgiveness, and guided him. The lesson: even after a mistake, Allah's mercy comes first toward the one who returns. Do not let your slip define you. Return to your Lord, and He will turn to you, forgive you, and guide you.",
+        "source": "Surah Ta-Ha • 20:116–128",
+        "sourceType": "Story",
+        "tag": "Forgiveness"
+      },
+      "links": [
+        "https://quran.com/20/116-128"
+      ],
+      "grade": null,
+      "theme": "Repentance and Returning to Allah: Tawbah and Istighfar",
+      "addedOn": "2027-01-02"
+    },
+    {
+      "card": {
+        "id": "dua_3_16",
+        "category": "Dua",
+        "arabic": "رَبَّنَا إِنَّنَا آمَنَّا فَاغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ النَّارِ",
+        "transliteration": "Rabbanā innanā āmannā faghfir lanā dhunūbanā wa qinā ʿadhāba al-nār",
+        "translation": "\"Our Lord, indeed we have believed, so forgive us our sins and protect us from the punishment of the Fire.\"",
+        "explanation": "In this ayah, Allah describes those who say this dua. They come to their Lord holding their faith, and on that basis ask for two things: forgiveness of sins and protection from the Fire. Recite it when your sins weigh on you, asking Allah to forgive you and shield you from the Fire.",
+        "source": "Surah Aal-Imran • 3:16",
+        "sourceType": "Dua",
+        "tag": "Istighfar"
+      },
+      "links": [
+        "https://quran.com/3/16"
+      ],
+      "grade": null,
+      "theme": "Repentance and Returning to Allah: Tawbah and Istighfar",
+      "addedOn": "2027-01-02"
+    },
+    {
+      "card": {
+        "id": "dua_muslim_2696",
+        "category": "Dua",
+        "arabic": "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَارْزُقْنِي",
+        "transliteration": "Allāhumma ighfir lī warḥamnī wahdinī warzuqnī",
+        "translation": "\"O Allah, grant me pardon, have mercy upon me, direct me to righteousness and provide me sustenance.\"",
+        "explanation": "A desert Arab asked the Prophet ﷺ to teach him words to say. After the words of glorifying Allah, the man asked, 'What about me?' The Prophet ﷺ taught him this dua. Forgiveness comes first, followed by mercy, guidance and provision. Make it part of your daily asking.",
+        "source": "Sahih Muslim • The Book Pertaining to the Remembrance of Allah, Supplication, Repentance and Seeking Forgiveness • #2696",
+        "sourceType": "Dua",
+        "tag": "Istighfar"
+      },
+      "links": [
+        "https://sunnah.com/muslim:2696"
+      ],
+      "grade": "Sahih Muslim (Sahih)",
+      "theme": "Repentance and Returning to Allah: Tawbah and Istighfar",
+      "addedOn": "2027-01-02"
+    },
+    {
+      "card": {
+        "id": "dua_tirmidhi_3476",
+        "category": "Dua",
+        "arabic": "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي",
+        "transliteration": "Allāhumma ighfir lī warḥamnī",
+        "translation": "\"O Allah, forgive me, and have mercy upon me.\"",
+        "explanation": "Fadalah bin 'Ubaid narrated that a man prayed and said this dua. The Messenger of Allah ﷺ told him he had rushed, and taught him to first praise Allah as He deserves, then send Salat upon the Prophet ﷺ, then call upon Him. When another man did so, the Prophet ﷺ said: supplicate, and you shall be answered. Begin your dua with praise before you ask.",
+        "source": "Jami' at-Tirmidhi • Chapters on Supplication • #3476",
+        "sourceType": "Dua",
+        "tag": "Dua Etiquette"
+      },
+      "links": [
+        "https://sunnah.com/tirmidhi:3476"
+      ],
+      "grade": "Ahmad Muhammad Shakir: Sahih; Al-Albani: Sahih; Bashar Awad Maarouf: Hasan; Zubair Ali Zai: Hasan",
+      "theme": "Repentance and Returning to Allah: Tawbah and Istighfar",
+      "addedOn": "2027-01-02"
+    },
+    {
+      "card": {
+        "id": "story_19_41_50",
+        "category": "Story",
+        "arabic": null,
+        "transliteration": null,
+        "translation": "Ibrahim and His Father — Gentle Words, Firm Faith",
+        "explanation": "Allah tells us to mention Ibrahim, a man of truth and a prophet. He called his father again and again with the tender words \"O my father,\" asking why he worshipped what does not hear, see or benefit him. He said that knowledge had come to him, and invited his father to an even path. He warned him not to follow Satan and feared a punishment for him. His father answered with threats, saying he would stone him, and told him to keep away. Ibrahim replied, \"Peace will be upon you,\" promised to ask his Lord's forgiveness for him, and left them to worship Allah alone. Then Allah gave him Isaac and Jacob, made each a prophet, gave them of His mercy and granted them a reputation of high honor. The lesson: even when a parent rejects the truth, we can answer with gentleness, respect and peace, while holding firm to faith. Allah does not forget what we leave for His sake.",
+        "source": "Surah Maryam • 19:41–50",
+        "sourceType": "Story",
+        "tag": "Respect"
+      },
+      "links": [
+        "https://quran.com/19/41-50"
+      ],
+      "grade": null,
+      "theme": "Honoring Parents: Birr al-Walidayn and the Rights of Mothers and Fathers",
+      "addedOn": "2027-01-02"
+    },
+    {
+      "card": {
+        "id": "story_ibnmajah_1573",
+        "category": "Story",
+        "arabic": null,
+        "transliteration": null,
+        "translation": "A Bedouin Asks About His Father — A Hard Answer",
+        "explanation": "A Bedouin came to the Prophet ﷺ and said that his father used to uphold the ties of kinship, and asked where he was. The Prophet ﷺ said, \"In the Fire.\" It seemed hard for the man to bear, so he asked, \"O Messenger of Allah, where is your father?\" The Messenger of Allah ﷺ replied, \"Whenever you pass by the grave of an idolater, give him the tidings of Hell-fire.\" The Bedouin later became Muslim and said the Prophet ﷺ had given him a difficult task, for he never passed an idolater's grave without giving him that tidings. The narration shows that good deeds such as keeping family ties do not replace faith. It also shows that loving our parents must be matched by our concern for their faith. Let this move us to make dua for our parents while they live, and to call them gently to Allah, so that we and they may be saved.",
+        "source": "Sunan Ibn Majah • Chapters Regarding Funerals • #1573",
+        "sourceType": "Story",
+        "tag": "Faith"
+      },
+      "links": [
+        "https://sunnah.com/ibnmajah:1573"
+      ],
+      "grade": "Al-Albani: Sahih; Muhammad Fouad Abd al-Baqi: Sahih; Zubair Ali Zai: Daif",
+      "theme": "Honoring Parents: Birr al-Walidayn and the Rights of Mothers and Fathers",
+      "addedOn": "2027-01-02"
+    },
+    {
+      "card": {
+        "id": "story_muslim_2780",
+        "category": "Story",
+        "arabic": null,
+        "transliteration": null,
+        "translation": "The Hill of Murar — Forgiveness Offered, Yet Turned Away",
+        "explanation": "Jabir ibn Abdullah reported that the Messenger of Allah ﷺ said that whoever climbed the hill of Murar would have his sins obliterated, just as the sins of Bani Isra'il were obliterated. The first to hurry there on their horses were the people of Banu Khazraj. Then a ceaseless stream of people followed. The Prophet ﷺ told them: all of you have been pardoned, except the owner of a red camel. The companions went to that man and said, come along, so that the Messenger of Allah ﷺ may seek forgiveness for you. He replied: by Allah, finding my lost thing is dearer to me than your companion seeking forgiveness for me. He stayed busy searching for what he had lost. A second narration says the same, adding that he was a desert Arab looking for his lost thing. The lesson is sobering. Allah's pardon was being offered generously, and the prayer of the Prophet ﷺ himself was within reach, yet this man valued a lost possession above them. Reflect on how easily a worldly concern can crowd out the greatest opportunity: the forgiveness of our sins. May we never be too busy with our losses to seek Allah's pardon.",
+        "source": "Sahih Muslim • Characteristics of The Hypocrites And Rulings Concerning Them • #2780",
+        "sourceType": "Story",
+        "tag": "Forgiveness"
+      },
+      "links": [
+        "https://sunnah.com/muslim:2780"
+      ],
+      "grade": "Sahih Muslim (Sahih)",
+      "theme": "The Virtue of Forgiveness and Pardoning Others: Afw and Sulh",
+      "addedOn": "2027-01-02"
     }
   ]
 }
